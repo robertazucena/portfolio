@@ -147,3 +147,27 @@
 .nav .pill{background:none!important;border:0;padding:0;gap:4px;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav{transition:background-color .35s var(--ease),box-shadow .35s var(--ease)}
 .nav.is-scrolled{background:#fff;box-shadow:0 1px 0 var(--line)}
+
+/* case study counter dial: the case number in giant outline beside the next title; the changing digits roll up on click */
+.next.dial{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 clamp(28px,4.5vw,72px)}
+.dl-num{display:flex;align-items:flex-start;gap:.08em;font-family:var(--display);font-weight:500;font-size:clamp(7.5rem,19vw,19rem);line-height:1;letter-spacing:-.04em}
+.dl-d{display:flex;height:1.1em;padding:0 .06em;overflow:hidden;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .6s var(--ease)}
+.dl-c{display:flex;flex-direction:column}
+.dl-c>span{display:block;height:1.1em;line-height:1.1}
+.dl-c.roll{transition:transform .64s cubic-bezier(.7,0,.2,1) calc(var(--n) * 70ms)}
+.next.dial.tick .dl-c.roll{transform:translateY(-50%)}
+.next.dial:hover .dl-d,.next.dial.tick .dl-d{color:var(--ink)}
+.dl-num small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,2.2vw,2.2rem);letter-spacing:0;color:var(--mute);margin-top:.45em}
+.dl-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.next.dial .dl-copy .mono{margin-bottom:clamp(12px,1.4vw,20px)}
+.next.dial h2{font-size:clamp(2.6rem,6vw,6.6rem);max-width:11ch;line-height:.95}
+@media (max-width:760px){.next.dial{grid-template-columns:1fr;align-items:start;gap:20px}.dl-num{font-size:clamp(7rem,42vw,12rem)}}
+@media (prefers-reduced-motion:reduce){.dl-d,.dl-c.roll{transition:none}}
+/* the dial's go button: an ink disc; on hover its arrow slides out and a fresh one slides in */
+.dl-go{position:relative;display:inline-block;width:.72em;height:.72em;margin-left:.12em;vertical-align:-.04em;border-radius:50%;background:var(--ink);color:#fff;overflow:hidden;transition:transform .7s var(--ease)}
+.dl-go svg{position:absolute;left:50%;top:50%;width:.34em;height:.34em;margin:-.17em 0 0 -.17em;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.dl-go svg+svg{transform:translateX(-.72em)}
+.next.dial:hover .dl-go svg,.next.dial.tick .dl-go svg{transform:translateX(.72em)}
+.next.dial:hover .dl-go svg+svg,.next.dial.tick .dl-go svg+svg{transform:none}
+.next.dial:hover .dl-go{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.dl-go,.dl-go svg{transition:none}}
