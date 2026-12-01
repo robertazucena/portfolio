@@ -266,3 +266,14 @@
 
 /* contact heading matches the section headings (e.g. "Sixteen years of experience") */
 .contact h2{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.045em;line-height:1;max-width:none}
+
+/* counter dial: give the outlined digits room on every side so the stroke and glyph tops/edges are never clipped by the roll window */
+.dl-d{height:1.24em;padding:0 .12em 0 .08em;margin:0 -.04em}
+.dl-c>span{height:1.24em;line-height:1.24}
+.dl-num small{margin-top:.55em}
+/* the rolling digit is its own layer and gets cropped to its box; tight tracking pushed the glyph ~.04em past that box.
+   Give each digit column room for its full ink and pull it back with negative margin, so spacing is unchanged */
+.dl-c>span{letter-spacing:0;padding:0 .05em}
+.dl-c{margin:0 -.07em}
+/* next-case title matches the section headings (e.g. "Teams that raise the standard") */
+.next.dial h2{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.045em;line-height:1;max-width:18ch}
