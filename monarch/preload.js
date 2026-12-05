@@ -21,7 +21,7 @@
 
   /* the Wings: the hero's service photos (Unsplash, same URLs, so they also warm the cache for the letters)
      take turns inside the mark every 160ms while the panel is up */
-  const PHOTOS = "1592330772360-8392898d1010 1553949345-eb786bb3f7ba 1602979082099-7971376fce79 1771012205426-1da9cdcfd11f 1760113218007-c03ca6b1d949 1580566176138-daa588058b59 1592330804928-231e83180766 1613216512748-39895e7e9675 1631931931379-9dc037ac6a9d 1581084324492-c8076f130f86 1513624954087-ca7109c0f710 1597616756802-df5ef80fdd4c 1590508965885-90c5502bd6f4 1613216513114-fd1ba08f64c6 1585758942414-7a30b116f2af 1760113300254-b4b85e1b703b 1654714910041-c7c8125606a7 1537210121222-17be6deceff3".split(" ");
+  const PHOTOS = "1636690598773-c50645a47aeb 1694205116354-e2b3c9df820b 1636690619068-eb3849be82d1 1688141585058-50787735e064 1565502233712-f0c4a3343877 1674305281997-b6538532f388 1741447096121-e114354ef053 1665186096440-ebf0fad65c79 1652654223242-102cfbcdc6f5 1674371602318-5ee3e7ba28f8 1690382285917-73dfd2a22d07 1636690636968-4568d7e94fe7".split(" ");
   let shots = [];
   const build = () => { if (!shots.length) shots = PHOTOS.map(id => {
     const el = document.createElement("i");
@@ -113,29 +113,78 @@
   };
   if (!direct) requestAnimationFrame(tick);
 
-  /* leaving: a link to another page of the site wipes the panel in from the left, then navigates.
-     New tabs, modified clicks and the current page's own link are left alone. */
-  const leave = href => {
-    if (still) { location.href = href; return; }
-    pre.classList.remove("gone", "leave");
-    pre.classList.add("snap", "from-left");
+  /* the same page change without leaving the page (work.js: opening a project, back to its service): the panel wipes
+     in from the left exactly as for a link, task() draws the new view under it, the name decodes and the percentage
+     counts up while wait() (the project's live page) loads, at least MIN, at most MAX, then the panel wipes off
+     left to right as on arrival */
+  const cover = (task, wait) => new Promise(res => {
+    if (still) { task(); res(); return; }
+    pre.classList.remove("gone", "leave", "done");
+    pre.classList.add("snap", "from-left", "done");
     flick();
     num.hidden = false; num.textContent = "0%"; decode(0);
     void pre.offsetWidth;
     pre.classList.remove("snap");
     pre.classList.add("leave");
     requestAnimationFrame(() => pre.classList.remove("from-left", "done"));
-    setTimeout(() => { location.href = href; }, 950);
-  };
-  document.addEventListener("click", e => {
-    const a = e.target.closest("a[href]");
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-    const href = a.getAttribute("href");
-    if (!/^[\w./-]+\.html$/.test(href)) return;
-    e.preventDefault();
-    if (a.getAttribute("aria-current") === "page" || !pre.classList.contains("done")) return;
-    leave(a.href);
+    setTimeout(() => {
+      task();
+      let ok = false, shown = 0, lastD = 0;
+      const s0 = performance.now();
+      Promise.race([Promise.resolve(wait ? wait() : null), new Promise(r => setTimeout(r, MAX))]).then(() => { ok = true; });
+      const step = now => {
+        const t = now - s0, done = (ok && t >= MIN) || t >= MAX;
+        const target = done ? 1 : 0.9 * (1 - Math.exp(-t / 900));
+        shown += (target - shown) * (done ? 0.14 : 0.08);
+        if (done && 1 - shown < 0.004) shown = 1;
+        num.textContent = Math.round(shown * 100) + "%";
+        if (now - lastD > 55) { decode(shown); lastD = now; }
+        if (shown < 1) { requestAnimationFrame(step); return; }
+        decode(1);
+        setTimeout(() => {
+          pre.classList.remove("leave");
+          pre.classList.add("done");
+          res();
+          setTimeout(() => pre.classList.add("gone"), 1500);
+        }, 380);
+      };
+      requestAnimationFrame(step);
+    }, 950);
   });
+  window.MLPre = { cover };
+
+  /* the views: one page, #studio, #capabilities and #contact (#home, and anything else, #work-… included, is home). A link to
+     another view wipes the panel in from the left, swaps the view under it, then wipes off, as between pages. New
+     tabs, modified clicks and the current view's own link are left alone. Back / forward move between views the same way. */
+  const TITLES = { home: document.title, studio: "Studio — Monarch Labs", capabilities: "Capabilities — Monarch Labs", contact: "Contact — Monarch Labs" };
+  const viewOf = h => { const k = (h || "").replace(/^#/, ""); return TITLES[k] ? k : "home"; };
+  let view = "";
+  const setView = v => {
+    if (v !== "home" && window.MLWork) MLWork.shut();
+    Object.keys(TITLES).forEach(k => root.classList.toggle("v-" + k, k === v));
+    view = v; document.title = TITLES[v];
+    document.querySelectorAll('.bar a[href^="#"]').forEach(a => {
+      const on = a.getAttribute("href") === "#" + v;
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (a.classList.contains("btn")) { if (on) { a.setAttribute("aria-disabled", "true"); a.tabIndex = -1; } else { a.removeAttribute("aria-disabled"); a.removeAttribute("tabindex"); } }
+    });
+    document.dispatchEvent(new CustomEvent("ml:view", { detail: v }));
+  };
+  setView(viewOf(location.hash));
+  if (!location.hash) history.replaceState(null, "", "#home");   /* the address always names the view */
+  const goTo = v => { if (v !== view) cover(() => setView(v)); };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    const k = a.getAttribute("href").slice(1);
+    if (!TITLES[k]) return;
+    e.preventDefault();
+    if (k === view || !pre.classList.contains("done") || pre.classList.contains("leave")) return;
+    history.pushState(null, "", "#" + k);
+    goTo(k);
+  });
+  addEventListener("popstate", () => goTo(viewOf(location.hash)));
+
   /* back/forward from the page cache: lift the panel again instead of staying covered */
   addEventListener("pageshow", e => { if (e.persisted) { pre.classList.remove("leave", "from-left"); pre.classList.add("done"); } });
 })();
