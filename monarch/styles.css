@@ -1,0 +1,468 @@
+/* Monarch Labs — hero.
+   Editorial study built from three references: a hairline column grid with vertical edge labels and a
+   counter stack, a huge display word on a faded vertical reel, a description set in its own column, all in black, white
+   and grey; Monarch green only in a few small marks. One service at a time; everything that marks "which one" moves together.
+   Figtree for reading; DM Sans (the closest open match to the Wolf & Whale headline face) for the
+   services and the menu. Glass layer from the fourth reference: the page sits on a
+   frosted glass panel over soft grey light (black, white and grey only), with glossy pills. */
+:root{
+  --fg:#111;--lime:#c5ff5f;--muted:#666666;--rule:rgba(17,17,17,.14);--hair:rgba(17,17,17,.065);
+  --sans:"Figtree",system-ui,sans-serif;--display:"DM Sans",var(--sans);
+  --gut:clamp(20px,4.4vw,64px);--bar:108px;--edge:clamp(56px,6vw,96px);--frame:clamp(10px,1.6vw,24px);--radius:clamp(22px,2.4vw,36px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+/* one page, four views: html.v-home / .v-studio / .v-capabilities / .v-contact (set from the hash in the head, then by
+   preload.js) shows only the [data-v] blocks of that view */
+html:not(.v-home) [data-v="home"],html:not(.v-studio) [data-v="studio"],html:not(.v-capabilities) [data-v="capabilities"],html:not(.v-contact) [data-v="contact"]{display:none!important}
+html{height:100%;overflow:hidden;background:#e6e6e6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:linear-gradient(155deg,#f3f3f3 0%,#e7e7e7 48%,#d9d9d9 100%) fixed;color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;height:100%;overflow:hidden}  /* one screen, no scroll */
+h1,p,ol{margin:0}
+ol{padding:0;list-style:none}
+::selection{background:var(--lime);color:#111}
+
+/* grey light behind the glass: a charcoal, a mid-grey and a white field the frost picks up */
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(60px)}
+.aura i:nth-child(1){width:46vw;height:46vw;right:-8vw;top:-14vw;background:radial-gradient(circle,rgba(28,28,28,.42),rgba(28,28,28,0) 70%)}
+.aura i:nth-child(2){width:38vw;height:38vw;left:-10vw;bottom:-16vw;background:radial-gradient(circle,rgba(120,120,120,.5),rgba(120,120,120,0) 70%)}
+.aura i:nth-child(3){width:30vw;height:30vw;left:38%;top:30%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+
+/* the frosted panel the whole hero sits on */
+.frame{position:fixed;inset:var(--frame);z-index:0;border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34) 55%,rgba(255,255,255,.44));-webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),0 40px 90px -40px rgba(0,0,0,.28)}
+
+/* hairline columns: the hero's grid, drawn (5 lines → 6 columns between the edges) */
+.cols{position:fixed;inset:var(--frame) calc(var(--frame) + var(--edge));display:flex;justify-content:space-between;pointer-events:none;z-index:0}
+.cols i{width:1px;background:var(--hair)}
+.cols i:not(:first-child):not(:last-child){display:none}  /* only the left and right edge lines */
+
+/* buttons (presentational: this is a hero study, nothing links yet) */
+.btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px 0 32px;font:500 16px/1 var(--sans);border-radius:999px;white-space:nowrap;cursor:default}
+.btn i{font-style:normal;font-size:18px}
+.btn.dark i{color:var(--lime)}  /* Monarch green, kept to small marks: this arrow, the active nav dot, the active-service dot, selection */
+/* glossy ink pill: lit top edge, darker belly, soft drop */
+.btn.dark{color:#fff;background:linear-gradient(180deg,#363636 0%,#161616 52%,#0b0b0b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 8px rgba(0,0,0,.45),0 16px 30px -14px rgba(0,0,0,.5)}
+
+/* bar */
+.bar{position:absolute;inset:var(--frame) var(--frame) auto;z-index:4;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:0 calc(var(--edge) + 1px)}  /* same left line as the word, button and scroll circle */
+.mark{display:flex;align-items:center;gap:14px}
+.mark .sym{width:26.5px;height:22px;fill:currentColor;flex:none}  /* Wings: the M split into two halves */
+
+/* nav: the four links sit after the logo on the left; the current page (Labs) carries the glass pill and the
+   green dot. Start a project is the bar's right end, smaller than a hero pill so it fits the bar. */
+.nav{display:flex;align-items:center;gap:4px;margin-left:-8px;margin-right:auto}  /* bar gap 32 - 8 + pill padding 16 = 40px from the logo to the Labs pill text */
+.nav a{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:999px;font:500 14px/1 var(--sans);color:#5c5c5c;text-decoration:none;transition:color .3s ease,background-color .3s ease}
+.nav a:hover{color:var(--fg)}
+.nav a[aria-current="page"]{color:var(--fg);border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35)}
+.nav a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.nav a:focus-visible{outline:1.5px solid var(--fg);outline-offset:2px}
+.bar .btn{height:48px;padding:0 22px 0 24px;font-size:15px;gap:12px}
+/* the bar's Start a project is a link to the contact page */
+.bar a.btn{color:#fff;text-decoration:none;cursor:pointer}
+.bar a.btn:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
+.w-foot-row a.btn{color:#fff;text-decoration:none;cursor:pointer}
+.w-foot-row a.btn:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
+/* on the contact page itself the button is switched off: flat grey glass, muted text, no arrow colour, no clicks */
+.bar a.btn[aria-current="page"]{pointer-events:none;cursor:default;color:#5c5c5c;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar a.btn[aria-current="page"] i{color:#9a9a9a}
+
+/* edge labels: city line on the left, service counter on the right */
+.side{position:fixed;top:50%;z-index:2;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.side-l{left:calc(var(--frame) + var(--edge) / 2);transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap}
+.side-r{right:calc(var(--frame) + var(--edge) / 2);transform:translate(50%,-50%);display:flex;flex-direction:column;align-items:center;gap:22px}
+.count{display:block;height:13px;overflow:hidden;font:500 12px/13px var(--sans);letter-spacing:.1em;color:var(--fg)}
+.count b{display:block;font-weight:500}
+.ticks{display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:26px}
+.ticks i{display:block;height:1.5px;width:14px;background:rgba(17,17,17,.3);transition:width .6s var(--ease),background-color .6s}
+.ticks i.on{width:26px;background:var(--fg)}
+.lbl{writing-mode:vertical-rl;transform:rotate(180deg)}
+
+/* hero: sits between the edge columns */
+.hero{position:relative;z-index:1;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--frame) + var(--bar) + 24px) calc(var(--frame) + var(--edge) + 1px) calc(var(--frame) + var(--bar) + 96px)}
+
+/* the word: a vertical reel. The current service sits in the middle; the one before and the one after
+   peek in above and below, faded out by a top and bottom gradient mask. Each step the reel moves up a row.
+   --base is the size the layout is built around: .word keeps that footprint, so the description, button
+   and foot never move. The reel itself is set 40% larger (--big, held so the longest word still ends inside
+   the right edge column) and simply overlaps what is around it. */
+.word{--base:min(13vw,18vh,196px);--big:min(calc(var(--base) * 1.4),calc((100vw - var(--edge) - var(--frame) - 24px) / 5.9));
+  position:relative;z-index:0;height:calc(var(--base) * 2.2);margin:0;font:600 var(--big)/1.02 var(--display);letter-spacing:-.05em}
+.reel{position:absolute;left:0;top:50%;width:calc(100vw - var(--edge) - var(--frame));height:2.2em;transform:translateY(-50%);pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.2) 18%,#000 34%,#000 66%,rgba(0,0,0,.2) 82%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.2) 18%,#000 34%,#000 66%,rgba(0,0,0,.2) 82%,transparent 100%)}}
+.warp .reel{filter:url(#ml-smudge)}   /* hero.js: on all the time, at zero when still, so it never flickers on/off */
+.warp.work-open .reel{filter:none}   /* not while the word zooms in or out of the work view: the filter would stall the zoom */
+.warp.work-open.work-closing .reel{filter:url(#ml-smudge)}   /* closing: switched back on under the cover of the photo, so the hand-back to the hero never flashes */
+.reel>span{position:absolute;left:0;top:50%;white-space:nowrap;transform:translateY(calc(-50% + var(--p,0) * 1.02em));transition:transform 1s var(--ease)}
+.reel>span.jump{transition:none}
+/* --lsb = the first letter's side bearing in DM Sans 600 (measured), so every word's stem sits on the line */
+.t{position:relative;display:block;margin-left:calc(var(--lsb,0) * -1em)}
+/* image layers: the same word again, filled with a photo (background clipped to the letters). On the current
+   service they take turns; everywhere else they are invisible and the word is plain ink. Motion as in the Nowhere
+   hero: each photo drifts its own way (pan right, slow zoom in, pan left, zoom out, set per layer by hero.js as
+   --s0/--p0 → --s1/--p1) on a soft in-out curve, and crossfades with the next; the leaving photo keeps its place
+   while it fades, then resets unseen. */
+/* each photo layer carries two cuts; phones take the 1000px one (the letters are small there), so each device fetches one size only */
+.t>b{--img:var(--im)}
+@media (max-width:820px){.t>b{--img:var(--ims)}}
+.t>b{position:absolute;inset:0;z-index:1;font-weight:inherit;color:transparent;background:var(--img) no-repeat;background-size:var(--s0,112%) auto;background-position:var(--p0,50% 50%);
+  -webkit-background-clip:text;background-clip:text;opacity:0;
+  transition:opacity .2s linear 1.6s,background-size 0s linear 1.85s,background-position 0s linear 1.85s}   /* the leaving photo stays whole underneath until the new one covers it */
+.t>b.on{z-index:2;opacity:1;background-size:var(--s1,112%) auto;background-position:var(--p1,50% 50%);
+  transition:opacity 1.6s cubic-bezier(.37,0,.63,1),background-size 4s cubic-bezier(.37,0,.63,1),background-position 4s cubic-bezier(.37,0,.63,1)}
+
+/* button + description: a bottom band lifted well clear of the frame edge. Button on the left line,
+   description flush right on the bar's right line (the bar's right padding), bottoms aligned. */
+.row{position:absolute;z-index:2;left:calc(var(--frame) + var(--edge) + 1px);right:calc(var(--frame) + var(--edge) + 1px);bottom:calc(var(--frame) + clamp(44px,8vh,88px));display:flex;justify-content:flex-end;align-items:flex-end;gap:48px}
+.desc{display:grid;max-width:23em;font:400 clamp(17px,1.4vw,21px)/1.55 var(--sans);color:#3d3d3d;text-align:right}
+.desc span{grid-area:1/1;opacity:0;transform:translateY(.6em);transition:opacity .5s ease,transform .7s var(--ease)}
+.desc span.on{opacity:1;transform:none;transition-delay:.18s}
+.row .btn{flex:none}
+
+
+/* preloader: the same rounded panel as the glass frame, inside the same outer margin, everything centred. The
+   service photos flick through inside the Wings as the page loads; the name decodes letter by letter; the percentage
+   counts up under it. Exit: the content lifts away, then the panel is revealed away from left to right. If the script never runs, the panel removes itself after 6s (pre-fail). */
+.pre{position:fixed;inset:var(--frame);z-index:50;display:grid;place-items:center;border-radius:var(--radius);overflow:hidden;color:var(--fg);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.28);animation:pre-fail 0s linear 6s forwards}
+.pre.done{box-shadow:0 40px 90px -40px rgba(0,0,0,0)}
+/* exit: once loaded, the content lifts away and the panel is wiped off from left to right, revealing the
+   hero underneath (clip-path, rounded corners kept) */
+.pre{background:linear-gradient(160deg,#f8f8f8,#eeeeee 55%,#f1f1f1);clip-path:inset(0 0 0 0 round var(--radius));
+  transition:clip-path 1.1s cubic-bezier(.76,0,.24,1) .3s,box-shadow .6s ease .3s}
+.pre.done{clip-path:inset(0 0 0 100% round var(--radius))}
+/* leaving (a nav link to another page): the panel snaps to the left edge, wipes in left to right over the page,
+   the Wings and name fade back in, then the next page opens under the same closed panel and runs the preloader */
+.pre.from-left{clip-path:inset(0 100% 0 0 round var(--radius))}
+.pre.snap,.pre.snap .pre-core{transition:none!important}
+.pre.leave{transition:clip-path .9s cubic-bezier(.76,0,.24,1),box-shadow .6s ease}
+.pre.leave .pre-core{transition:opacity .5s ease .45s,transform .8s cubic-bezier(.2,.7,.2,1) .45s}
+.pre-core{z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .5s ease,transform .8s cubic-bezier(.76,0,.24,1)}
+.pre.done .pre-core{opacity:0;transform:translateY(-24px)}
+/* the Wings, 15% larger than the bar's, cut out of the service photos: the same images as the hero's letters
+   flick through inside the shape, much faster (preload.js), each drifting a little as it shows. Ink underneath, so
+   the mark reads before any photo has arrived */
+.pre-wings{position:relative;width:67px;height:55px;overflow:hidden;background:#161616;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 46 200 166'%3E%3Cpath d='M28 212V46l92 92v74H86v-52l-22-22v74zM228 212V46l-92 92v74h34v-52l22-22v74z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pre-wings i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;opacity:0;scale:1.25;transition:opacity .22s ease,scale 0s linear .25s}
+.pre-wings i.on{opacity:1;scale:1;transition:opacity .22s ease,scale .9s cubic-bezier(.2,.7,.2,1)}
+.pre-name{margin:0;font:500 12px/1 var(--sans);white-space:pre}
+.pre-name i{display:inline-block;width:1.4em;text-align:center;font-style:normal}  /* fixed slots: the decode never shifts the line */
+.pre-name b{font-weight:500;color:#9a9a9a}
+.pre-num{margin:-12px 0 0;font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}  /* under the name */
+
+/* intro after the preloader: everything starts hidden (html.pre-intro, set by preload.js), then each element
+   comes in as the reveal sweeps past it, left to right. The delay (--in) is worked out from each element's
+   own position, so the order is always the screen's order. Uses the separate translate / scale properties so
+   the elements' own transforms (rotated side label, centred counter) are untouched. */
+.pre-intro :is(.mark,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:0;translate:0 16px}
+.pre-intro .cols i{scale:1 0;transform-origin:50% 0}
+.pre-intro.in :is(.mark,.nav,.bar .btn,.side-l,.side-r,.word,.desc,.hero .see){opacity:1;translate:0 0;
+  transition:opacity .8s ease var(--in,0s),translate 1s cubic-bezier(.2,.7,.2,1) var(--in,0s)}
+.pre-intro.in .cols i{scale:1 1;transition:scale 1.2s cubic-bezier(.65,0,.25,1) var(--in,0s)}
+
+
+/* "See the work": under the description, a quiet glass pill with the study count; it lights up while the
+   pointer is on the current word too (html.hot), since the word opens the same view */
+.info{display:flex;flex-direction:column;align-items:flex-end;gap:20px}
+.see{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 6px 0 18px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(0,0,0,.35);font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;
+  transition:background-color .35s ease,box-shadow .35s ease}
+.see b{font-weight:500;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.see i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-style:normal;color:var(--lime);background:linear-gradient(180deg,#363636,#0b0b0b);transition:transform .45s var(--ease)}
+.see:hover,.hot .see{background:rgba(255,255,255,.75)}
+.see:hover i,.hot .see i{transform:translateX(3px)}
+.see:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
+.hot .word{cursor:zoom-in}
+
+/* zoom: the hero word blows up past the viewer while its photo grows out of it (the work layer); the rest fades */
+.word{transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity .9s ease}
+.zoom .word{transform:scale(3.2);opacity:0;transition-delay:0s,.2s}
+.measure .word{transform:none!important;transition:none!important}
+.row,.side{transition:opacity .5s ease}
+.zoom .row,.zoom .side{opacity:0}
+
+/* work view: covers the whole screen. Opening clips it from the word's box out to the full screen (clip-path set
+   by work.js) while the photo scales from the word's size; then the white sheet opens in the middle, and the
+   photo stays on as a border top, bottom, left and right */
+.work{position:fixed;inset:0;z-index:40;overflow:hidden;--rim:var(--frame);
+  transition:clip-path 1.15s cubic-bezier(.7,0,.2,1),opacity .6s ease;opacity:0}
+.work.full{opacity:1}
+.work[hidden]{display:none}
+.work.snap,.work-bg i.snap{transition:none!important}
+/* landing straight on the work view: it is simply there under the loader's wipe */
+.direct :is(.work,.work-bg i,.sheet,.work-top>*,.work-in,.w-intro>*){transition:none!important}
+.work-bg{position:absolute;inset:0;background:#222}
+.work-bg i{position:absolute;inset:0;background:var(--img) center/cover no-repeat;transform-origin:0 0;opacity:0;
+  transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity 1.2s ease}
+.work-bg i.on{opacity:1}
+.work:not([hidden]) .work-bg i{animation:work-drift 22s ease-in-out infinite alternate}   /* a slow breath on the border */
+@keyframes work-drift{to{scale:1.08}}
+
+.sheet{position:absolute;inset:var(--rim);display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:#fbfbfa;color:var(--fg);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5),0 40px 100px -30px rgba(0,0,0,.45);
+  clip-path:inset(7% 7% 7% 7% round var(--radius));opacity:0;transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .5s ease}
+.work.ready .sheet{clip-path:inset(0 0 0 0 round var(--radius));opacity:1}
+
+/* top bar: Back · the six services as tabs · close */
+.work-top{flex:none;position:relative;height:calc(var(--bar) - 12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 clamp(20px,calc(var(--edge) - var(--rim)),80px);
+  border-bottom:1px solid transparent;transition:border-color .4s ease}
+.work.under .work-top{border-color:var(--rule)}
+.work-top>*{opacity:0;translate:0 -8px;transition:opacity .5s ease,translate .7s var(--ease)}
+.work.ready .work-top>*{opacity:1;translate:0 0;transition-delay:.45s}
+.work-top button{font:500 14px/1 var(--sans);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.work-top button:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
+.work-back{justify-self:start;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 16px;border:1px solid var(--rule);border-radius:999px;background:#fff;transition:background-color .3s}
+.work-back:hover{background:#f1f1f0}
+.work-back i{font-style:normal;transition:transform .4s var(--ease)}
+.work-back:hover i{transform:translateX(-3px)}
+.work-tabs{display:flex;gap:2px;padding:4px;border-radius:999px;background:#efefee}
+.work-tabs button{height:36px;padding:0 16px;border:0;border-radius:999px;background:none;color:#5c5c5c;transition:background-color .35s ease,color .35s ease}
+.work-tabs button:hover{color:var(--fg)}
+.work-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#363636,#0b0b0b);color:#fff}
+.work-end{justify-self:end;display:flex;align-items:center;gap:10px}
+/* the live prototype link: Monarch green, right before the close button */
+.work-live{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 20px;border-radius:999px;background:var(--lime);color:#111;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);transition:background-color .35s var(--ease),box-shadow .35s var(--ease),translate .35s var(--ease)}
+.work-live[hidden]{display:none}
+.work-live i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#111;color:var(--lime);font-style:normal;font-size:13px;transition:transform .45s var(--ease)}
+.work-live:hover{background:#b4f23f;box-shadow:inset 0 0 0 1px rgba(17,17,17,.12),0 10px 22px -12px rgba(80,120,0,.55);translate:0 -1px}
+.work-live:hover i{transform:translate(2px,-2px) rotate(0deg)}
+.work-live:active{translate:0 0}
+.work-live:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+@media (max-width:480px){.work-live span{display:none}.work-live{padding:0 7px}}
+.work-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff}
+.work-x svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;transition:transform .45s var(--ease)}
+.work-x:hover svg{transform:rotate(90deg)}
+
+.work-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
+.work-scroll::-webkit-scrollbar{display:none}
+.work-in{--pad:clamp(20px,calc(var(--edge) - var(--rim)),80px);transition:opacity .35s ease}
+.work:not(.ready) .work-in,.work.swap .work-in{opacity:0}
+
+/* intro: the service name, filled with its own photo, as in the hero */
+/* intro: eyebrow, the service name set exactly like a project name (.s-name), then its line */
+.w-intro{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(16px,3vh,36px) var(--pad) clamp(32px,4.5vh,52px)}
+.w-intro>*{opacity:0;translate:0 26px;transition:opacity .3s ease,translate .3s ease}
+.work.ready:not(.swap) .w-intro>*{opacity:1;translate:0 0;transition:opacity .8s ease calc(.35s + var(--d) * 110ms),translate 1s var(--ease) calc(.35s + var(--d) * 110ms)}
+.w-eye{display:flex;align-items:center;gap:12px;font:500 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.w-word{margin:clamp(28px,3.4vw,48px) 0 0 -.05em;font:600 clamp(52px,5.6vw,96px)/.92 var(--display);letter-spacing:-.055em;color:var(--fg)}
+.w-desc{max-width:30em;margin:20px 0 0;font:400 clamp(16px,1.2vw,19px)/1.55 var(--sans);color:#3d3d3d}
+
+/* a study */
+/* project blocks (the robertazucena.com work grid): a light panel with the screens, then name, field and ( View → ) */
+.w-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,7vw,112px) clamp(24px,3vw,44px);padding:clamp(32px,4vw,64px) var(--pad) clamp(48px,6vw,96px);border-top:1px solid var(--rule)}
+.w-card button{display:grid;gap:18px;width:100%;padding:0;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.w-media{display:grid;place-items:center;aspect-ratio:16/11;border-radius:18px;border:1px solid var(--rule);background:linear-gradient(160deg,#fffc,#e6e8eb99);overflow:hidden}
+.w-shot{display:block;width:84%;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.w-shot img{display:block;width:100%;height:auto}
+.w-shot.win{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(17,17,17,.06),0 24px 48px -24px rgba(17,17,17,.35)}
+.w-bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hair);background:#f6f6f4}
+.w-bar i{width:8px;height:8px;border-radius:50%;background:#d6d6d3}
+.w-shot.phones{width:96%;mix-blend-mode:multiply}
+.w-card button:hover .w-shot{transform:translateY(-1.5%) scale(1.03)}
+.w-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline}
+.w-meta b{display:block;font:600 clamp(20px,1.7vw,26px)/1.15 var(--display);letter-spacing:-.03em}
+.w-meta small{display:block;margin-top:6px;font:400 14px/1.4 var(--sans);color:var(--muted)}
+.w-view{font:500 13px/1 var(--sans);color:#4a4a4a;white-space:nowrap}
+.w-view i{display:inline-block;font-style:normal;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.w-card button:hover .w-view{color:var(--fg)}
+.w-card button:hover .w-view i{transform:translateX(4px)}
+.w-card button:focus-visible{outline:2px solid var(--fg);outline-offset:6px;border-radius:20px}
+@media (max-width:700px){.w-grid{grid-template-columns:1fr}.w-view{display:none}}
+@media (prefers-reduced-motion:reduce){.w-shot,.w-view i{transition:none}}
+.rv{opacity:0;translate:0 28px;transition:opacity .8s ease calc(var(--d,0) * 90ms),translate 1s var(--ease) calc(var(--d,0) * 90ms)}
+.rv.seen{opacity:1;translate:0 0}
+/* service page cards wait for the view to finish opening (or a service switch to finish) before their one-by-one entrance */
+.work:not(.ready) .w-grid .rv,.work.swap .w-grid .rv{opacity:0;translate:0 28px;transition-delay:0s!important}
+
+
+
+/* end: the next service, set large in ink */
+.w-foot{padding:clamp(48px,6vw,96px) var(--pad) clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.w-next{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;padding:0;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;position:relative}
+.w-next small{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.w-next span{font:600 clamp(60px,9vw,150px)/1.2 var(--display);letter-spacing:-.05em;color:var(--fg);white-space:nowrap;margin-left:-.05em;transition:color .4s ease}
+.w-next:hover span{color:#3d3d3d}
+.w-next i{position:absolute;right:0;bottom:.4em;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:400 24px/1 var(--sans);font-style:normal;color:var(--lime);background:linear-gradient(180deg,#363636,#0b0b0b);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);transition:transform .5s var(--ease)}
+.w-next:hover i{transform:translateX(6px)}
+.w-next:focus-visible{outline:1.5px solid var(--fg);outline-offset:8px;border-radius:8px}
+.w-foot-row{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--rule)}
+.w-note{max-width:36em;font:400 14px/1.55 var(--sans);color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* responsive */
+@media (max-width:900px){
+  :root{--bar:76px;--edge:var(--gut);--frame:8px;--radius:20px}
+  .side{display:none}
+  .hero{height:100svh;justify-content:flex-start;padding-top:calc(var(--bar) + min(18vh,140px));padding-bottom:max(32px,5vh)}
+  .word{--base:calc((100vw - 2 * var(--gut)) / 6.2);--big:calc((100vw - var(--gut) - var(--frame) - 8px) / 5.9)}
+  .nav{display:none}
+  .row{position:relative;left:auto;right:auto;bottom:auto;flex-direction:column;align-items:flex-start;gap:28px;margin-top:32px}
+  .desc{padding-left:0;text-align:left}
+  .info{align-items:flex-start;gap:18px}
+  .work-top{grid-template-columns:1fr auto;padding:0 18px;height:68px}
+  .work-tabs{display:none}
+  .work-in{--pad:20px}
+  .w-next i{width:52px;height:52px}
+  .w-next span{font-size:calc((100vw - 2 * var(--rim) - 40px) / 7.4)}   /* the longest name still clears the arrow */
+  .w-foot-row{flex-direction:column;align-items:flex-start}
+  }
+@media (max-width:480px){
+  .btn{height:52px;padding:0 22px}
+}
+
+/* the screen viewer (studies with views): one full-width frame, view tabs that crossfade, a Desktop / Phone
+   toggle, and numbered callouts that match "What we built" */
+@keyframes s-ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.9);opacity:0}}
+/* callouts scale with the frame so they never cover the screen on a small display */
+
+/* ---------- a project: the study scrolls on the left, the live prototype holds the right ---------- */
+.w-study{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px);padding:clamp(20px,2.4vw,32px) var(--pad) clamp(48px,6vw,80px)}
+/* the study column */
+.s-info{position:relative;min-height:0}
+.s-rail{display:none}
+.s-more{display:none}
+.s-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:500 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.s-idx{display:flex;align-items:center;gap:12px}
+.s-name{margin:clamp(28px,3.4vw,48px) 0 0 -.05em;font:600 clamp(52px,5.6vw,96px)/.92 var(--display);letter-spacing:-.055em}
+.s-name:focus{outline:none}
+.s-field{margin-top:18px;font:500 12px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.s-title{margin-top:20px;font:500 clamp(20px,1.6vw,26px)/1.28 var(--display);letter-spacing:-.02em}
+.s-caps{margin-top:18px;font:400 14px/1.5 var(--sans);color:var(--muted)}
+.s-sec{margin-top:clamp(36px,3.4vw,52px);padding-top:22px;border-top:1px solid var(--rule)}
+.s-sec h4{margin:0 0 18px;font:500 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.s-lead{font:400 clamp(17px,1.25vw,19px)/1.6 var(--sans);color:#2a2a2a}
+.s-story,.s-steps,.s-built{display:grid;gap:22px;margin:0;padding:0;list-style:none}
+.s-story li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px}
+.s-story small{grid-row:span 2;padding-top:3px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--muted)}
+.s-story h5{margin:0 0 6px;font:600 17px/1.3 var(--display);letter-spacing:-.015em}
+.s-story p,.s-steps p,.s-built p{margin:0;font:400 15.5px/1.6 var(--sans);color:#4a4a4a}
+.s-story em{font-style:normal;font-weight:600;color:var(--fg)}
+.s-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s-steps li{padding:18px 18px 20px;border-radius:14px;background:#f1f1ef}
+.s-steps small{display:block;margin-bottom:12px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--muted)}
+.s-steps b,.s-built b{display:block;margin-bottom:6px;font:600 17px/1.3 var(--display);letter-spacing:-.015em;color:var(--fg)}
+.s-built li{padding-left:18px;border-left:1.5px solid var(--fg)}
+/* the prototype column */
+.s-live{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+.b-bench{display:flex;flex-direction:column;min-height:0}
+.b-stage{display:flex;align-items:center;justify-content:center;padding:clamp(16px,2.4vw,40px);border-radius:var(--radius);background:#efefed}
+.b-win{overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 30px 60px -34px rgba(17,17,17,.45),0 0 0 1px rgba(17,17,17,.06)}
+.b-chrome{display:flex;align-items:center;gap:14px;height:38px;padding:0 10px 0 14px;border-bottom:1px solid var(--hair);background:#f7f7f5}
+.b-chrome>span{display:flex;gap:7px}
+.b-chrome::after{content:"";flex:none;width:41px}   /* balances the three dots, so the address sits centred */
+.b-chrome>span i{width:9px;height:9px;border-radius:50%;background:#d6d6d4}
+.b-chrome em{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font:500 12px/1 var(--sans);font-style:normal;color:var(--fg)}
+.b-chrome em b{font-weight:400;color:#8a8a8a}
+.b-view{position:relative;overflow:hidden;background:#fff var(--poster) top center/100% auto no-repeat}   /* the first page's screenshot until the live page paints over it */
+.b-bench.is-phone .b-view{background-image:none}
+.b-view iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.b-shield{display:none}
+.b-bench.is-phone .b-win{border-radius:40px;border:9px solid #111;box-shadow:0 30px 60px -30px rgba(17,17,17,.5)}
+.b-bench.is-phone .b-chrome{display:none}
+.b-cap{display:flex;align-items:center;gap:12px;margin-top:12px}
+.b-cap p{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto;font:500 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.b-cap p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-cap b{font-weight:500;color:var(--fg)}
+.b-cap .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(17,17,17,.18)}
+.b-dev{display:flex;gap:3px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:#fff}
+.b-dev button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font:500 13px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background-color .25s,color .25s}
+.b-dev button:hover{color:var(--fg)}
+.b-dev [aria-pressed="true"]{background:var(--fg);color:#fff}
+.b-dev button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+.b-done{display:none;height:32px;padding:0 16px;border:0;border-radius:999px;background:var(--fg);font:500 12px/1 var(--sans);letter-spacing:.06em;color:#fff;cursor:pointer}
+/* four more screens: picking one loads it in the prototype, the open one is outlined */
+.s-four{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.s-four button{display:grid;gap:8px;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--fg);cursor:pointer}
+.s-four img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px rgba(17,17,17,.1);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.s-four button:hover img{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(17,17,17,.18),0 14px 24px -16px rgba(17,17,17,.45)}
+.s-four [aria-pressed="true"] img,.s-four [aria-pressed="true"]:hover img{box-shadow:0 0 0 2px var(--lime),0 0 0 3px rgba(17,17,17,.07),0 14px 28px -14px rgba(90,140,0,.6)}
+.s-four span{overflow:hidden;font:500 12.5px/1.25 var(--sans);text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.s-four [aria-pressed="true"] span{color:var(--fg)}
+.s-four button:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:8px}
+@media (hover:none),(pointer:coarse){
+  .b-shield{position:absolute;inset:0;z-index:1;display:grid;place-items:end center;padding:0 0 18px;border:0;background:linear-gradient(transparent 55%,rgba(17,17,17,.28));cursor:pointer}
+  .b-shield span{padding:12px 20px;border-radius:999px;background:var(--fg);font:500 13px/1 var(--sans);color:#fff}
+  .b-bench.on .b-shield{display:none}
+  .b-bench.on .b-done{display:inline-flex;align-items:center}
+}
+/* two columns: the article is exactly the height of the work view; the study scrolls inside its column */
+@media (min-width:1000px){
+  .w-study{display:flex;height:var(--sh,100vh);padding-bottom:clamp(20px,2.4vw,32px)}
+  .s-info{display:flex;flex-direction:column;flex:0 0 max(340px,36%);overflow:hidden;transition:flex-basis .7s cubic-bezier(.7,0,.2,1)}
+  .s-live{flex:1}
+  /* hide / show the study */
+  .s-min{position:absolute;top:0;right:0;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff;color:var(--fg);cursor:pointer;transition:background-color .25s,transform .7s cubic-bezier(.7,0,.2,1)}
+  .s-min svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+  .s-min:hover{background:#f1f1ef}
+  .s-min:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+  .s-head{padding-right:52px}
+  .s-tab{position:absolute;top:56px;bottom:0;right:0;z-index:2;width:40px;padding:0;border:0;border-radius:20px;background:#f1f1ef;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s,background-color .25s}
+  .s-tab span{display:block;writing-mode:vertical-rl;margin:18px auto 0;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .s-tab:hover{background:#e9e9e6}
+  .s-scroll,.s-rail{transition:opacity .3s ease .4s}
+  .w-study.min .s-info{flex-basis:40px}
+  .w-study.min :is(.s-scroll,.s-rail,.s-fade,.s-more){opacity:0!important;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+  .w-study.min .s-min svg{transform:rotate(180deg)}
+  .w-study.min .s-tab{opacity:1;visibility:visible;transition:opacity .4s ease .45s,visibility 0s .45s,background-color .25s}
+  /* with the study hidden the four screens stand in a column beside the prototype, so it can use the full height */
+  .w-study.min .s-live{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,14vw,230px);grid-template-rows:minmax(0,1fr);gap:clamp(14px,1.4vw,22px)}
+  .w-study.min .s-four{grid-template-columns:1fr;align-content:start;gap:14px;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 10px 20px;margin:-8px -10px 0}
+  .w-study.min .s-four::-webkit-scrollbar{display:none}
+  .s-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 0 8px 22px;scrollbar-width:none;contain:paint}
+  .s-scroll::-webkit-scrollbar{display:none}
+  /* soft edges: two still overlays in the sheet colour that fade in and out, so scrolling never repaints a mask */
+  .s-fade{display:block;position:absolute;left:22px;right:0;z-index:1;pointer-events:none;transition:opacity .35s ease;will-change:opacity}
+  .s-fade-t{top:0;height:32px;background:linear-gradient(#fbfbfa,rgba(251,251,250,0));opacity:0}
+  .s-fade-b{bottom:0;height:72px;background:linear-gradient(rgba(251,251,250,0),#fbfbfa)}
+  .s-scroll:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:6px}
+  /* the rail: a hairline on the column's left edge (beside the prototype) that fills as you read */
+  .s-rail{display:block;position:absolute;top:0;bottom:0;left:0;width:2px;border-radius:2px;background:var(--hair)}
+  .s-rail i{display:block;height:100%;border-radius:2px;background:var(--fg);transform-origin:top;transform:scaleY(.04);will-change:transform}
+  .s-more{display:flex;align-items:center;gap:8px;position:absolute;left:22px;bottom:0;z-index:2;margin:0;font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .4s}
+  .s-more{will-change:opacity}   /* its own layer: fading it must not repaint the page */
+  .s-more i{font-style:normal}
+  .s-live{order:-1;height:100%;min-width:0}
+  .w-foot-out{display:none}
+  .w-foot-in{margin-top:clamp(48px,5vw,72px);padding:28px 0 8px;border-top:1px solid var(--rule)}
+  .w-foot-in .w-next span{font-size:clamp(40px,4.2vw,68px)}
+  .w-foot-in .w-next i{width:52px;height:52px}
+  .w-foot-in .w-foot-row{flex-direction:column;align-items:flex-start;gap:18px;margin-top:28px}
+  .b-bench{flex:1}
+  .b-stage{flex:1;min-height:0;padding:clamp(12px,1.6vw,28px)}
+}
+@media (max-width:700px){
+  .b-stage{margin:0 -8px;padding:16px 12px}
+  .s-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s-steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.s-four img,.s-rail i{transition:none}}
+@media (max-width:999px){.s-fade,.w-foot-in{display:none}}
+.s-min,.s-tab{display:none}
+@media (min-width:1000px){.s-min{display:grid}.s-tab{display:block}}
+@media (prefers-reduced-motion:reduce){.s-info,.s-min svg{transition:none}}
+.w-study.snap :is(.s-info,.s-min svg,.s-tab,.s-scroll,.s-rail,.s-four){transition:none!important;animation:none!important}
+/* the screens' flight between the row and the column (see fly() in work.js) */
+.w-study{position:relative}
+.w-study.measure .s-info{transition:none!important}
+.w-study.flying .s-four li{visibility:hidden}
+/* during the flight the prototype column is a plain stack and the real screens step out of the flow; the stage is
+   sized by work.js from its start to its end size */
+@media (min-width:1000px){
+  .w-study.flying .s-live{display:flex;flex-direction:column}
+  .w-study.flying .s-four{position:absolute;left:0;right:0;bottom:0;visibility:hidden}
+  .w-study.flying .b-stage{flex:none;align-self:flex-start}
+}
+.s-fly{position:absolute;inset:0;z-index:4;pointer-events:none}
+.s-fly button{position:absolute;display:grid;gap:8px;margin:0;padding:0;border:0;background:none;text-align:left;color:var(--fg);transform-origin:0 0;will-change:transform}
+.s-fly img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px rgba(17,17,17,.1),0 18px 34px -18px rgba(17,17,17,.4)}
+.s-fly [aria-pressed="true"] img{box-shadow:0 0 0 2px var(--lime),0 0 0 3px rgba(17,17,17,.07),0 14px 28px -14px rgba(90,140,0,.6)}
+.s-fly span{overflow:hidden;font:500 12.5px/1.25 var(--sans);text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+/* settled: the work view is open and still. What is under it is not drawn, the clip masks are gone, and the
+   border photo stops breathing (see settleSoon in work.js) */
+html.work-still body>:not(.work):not(.pre){visibility:hidden}
+.work.settled .sheet{clip-path:none}
+.work.settled .work-bg i{animation-play-state:paused}
