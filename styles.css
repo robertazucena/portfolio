@@ -299,3 +299,20 @@
 .toc-list button{border-radius:8px}
 .cs-v em,.cs-v.word,.insight,.award b{font-style:normal}
 .sound-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:border-color .3s,color .3s}.sound-btn:hover,.sound-btn:focus-visible{border-color:var(--line-2)}.sound-btn[aria-pressed=false]{color:var(--mute)}@media (max-width:1080px){.sound-btn{width:44px;height:44px;border-radius:50%}}
+/* loader on the cloud: the sheet is clear so the live cloud canvas shows through; the page waits hidden and cross-fades in as the loader lifts */
+.js #loader{background:transparent}
+.js:not(.ready) main,.js:not(.ready) .site-foot,.js:not(.ready) .nav{opacity:0}
+.js.ready main,.js.ready .site-foot,.js.ready .nav{animation:pageIn .7s var(--ease) both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js.ready main,.js.ready .site-foot,.js.ready .nav{animation:none}}
+/* case hero and work cards as glass floating in the cloud: a clear, blurred pane with a bright rim, a light top edge and a soft lift shadow */
+.case-hero,.work-media{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.18));-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.18),0 1px 2px rgba(15,17,19,.04),0 18px 40px -12px rgba(15,17,19,.12),0 50px 100px -30px rgba(15,17,19,.14)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.case-hero,.work-media{background:rgba(255,255,255,.82)}}
+.work-media{border-radius:16px}
+/* scrolled nav as the same glass: clear frosted bar, bright bottom rim and a soft shadow so it floats over the cloud */
+.nav.is-scrolled{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(15,17,19,.05),0 12px 32px -16px rgba(15,17,19,.14)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav.is-scrolled{background:rgba(255,255,255,.9)}}
+/* experience side blocks as glass: Education and Tools clear like the cards, Recognition smoked so it stays the dark highlight */
+.edu,.tools{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.18));-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,17,19,.04),0 18px 40px -16px rgba(15,17,19,.12)}
+.award{background:linear-gradient(180deg,rgba(15,17,19,.78),rgba(15,17,19,.66));-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(15,17,19,.06),0 18px 40px -16px rgba(15,17,19,.24)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.edu,.tools{background:rgba(255,255,255,.82)}.award{background:var(--ink)}}

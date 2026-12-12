@@ -70,6 +70,8 @@
 
   const S = {
     hover: () => tone(1800, { d: 0.04, v: 0.07, type: "triangle" }),
+    // What I bring rows flip to ink: a soft low thock with a faint shimmer above it.
+    row: () => { tone(330, { f2: 220, d: 0.16, v: 0.22 }); tone(1320, { d: 0.12, v: 0.05, type: "triangle", at: 0.02 }); },
     click: () => tone(620, { f2: 400, d: 0.09, v: 0.35, type: "triangle" }),
     open:  () => { tone(440, { d: 0.12, v: 0.25 }); tone(660, { d: 0.16, v: 0.25, at: 0.07 }); },
     close: () => { tone(660, { d: 0.12, v: 0.25 }); tone(440, { d: 0.16, v: 0.25, at: 0.07 }); },
@@ -141,14 +143,15 @@
   }, true);
 
   // Hover: fine pointers only, throttled, once per element.
+  const ROWS = ".exp-list li";
   if (fine) document.addEventListener("pointerover", (e) => {
-    const el = e.target.closest(INTERACTIVE);
+    const el = e.target.closest(INTERACTIVE + "," + ROWS);
     if (!el || el === lastHoverEl) return;
     lastHoverEl = el;
     const now = performance.now();
     if (now - lastHover < 70) return;
     lastHover = now;
-    if (ctx) play("hover"); // only after the first click has unlocked audio
+    if (ctx) play(el.matches(ROWS) ? "row" : "hover"); // only after the first click has unlocked audio
   });
   document.addEventListener("pointerout", (e) => {
     if (lastHoverEl && !lastHoverEl.contains(e.relatedTarget)) lastHoverEl = null;
