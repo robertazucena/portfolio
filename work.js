@@ -1,7 +1,7 @@
 /* Work section. Every project gets its own small moving scene instead of a screenshot (the idea comes from mnrch-studio.com, cards.js).
    Markup, filters and placement here; looks and movement in work.css. Movement is CSS, paused until a scene is on screen (.run),
    and the resting styles are the finished picture, so reduced motion simply shows that. script.js calls PortfolioWork once. */
-window.PortfolioWork = ({ M, V, reveal }) => {
+window.PortfolioWork = ({ M }) => {
   const $ = s => document.querySelector(s), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pic = (f, c = "", now) => `<img src="assets/work/${f}.webp" alt=""${now ? "" : ' loading="lazy"'} decoding="async" draggable="false"${c ? ` class="${c}"` : ""}>`;
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -10,30 +10,104 @@ window.PortfolioWork = ({ M, V, reveal }) => {
   const email = `<span class="em-brief"><small>Your brief</small><b><u>A warm thank-you</u><u>to our Q3 customers</u></b><i>Write it</i></span>
     <span class="em-mail"><span class="em-b" style="--i:0">${pic("email-win", "", 1)}</span><b class="em-b" style="--i:1">We couldn’t have done it without you.</b><span class="em-b em-t" style="--i:2"><i></i><i></i><i></i></span><em class="em-b" style="--i:3">Read the full story →</em></span>`;
 
-  /* Great Eastern: the scan crosses the photo and prices the damage; with a mouse, the scan is yours */
-  const claims = `<span class="ge-in">${pic("claim")}<span class="ge-x">${pic("claim")}</span><i class="ge-line"></i></span>
-    <span class="ge-hit a"><b>Headlight crack</b>S$280</span><span class="ge-hit b"><b>Bumper scratch</b>S$120</span>
-    <span class="ge-sum"><span>Estimated repair</span><b>S$400</b></span>`;
+  /* Great Eastern: Sentron Ops' console (monarch-live, cards.js) with the real worklist in it; the steps and sums are the ones its own screens show */
+  const claims = `<span class="ge-win"><span class="ge-pane"><i></i><img src="assets/posters/great-eastern-claims-1.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="ge-scan"></span></span></span>
+    <span class="ge-feed">${[["Photos checked", "10 images", "a"], ["Damage found", "Left headlight, S$280", "b"], ["Estimate ready", "S$400 in total", "c"]].map(([t, d, c], i) => `<span class="${c}" style="--i:${i}"><i></i><b>${t}</b><small>${d}</small></span>`).join("")}</span>`;
 
-  /* Changi: passengers above, compute nodes below, rising and falling together */
-  const LOAD = [62, 50, 36, 24, 15, 10, 12, 22, 40, 60, 78, 88, 84, 78, 73, 76, 72, 75, 80, 88, 96, 94, 88, 90, 86];
-  const cx = i => 40 + i * 30, cy = v => 215 - v * 1.7;
-  const line = LOAD.map((v, i) => i ? `S${cx(i) - 12} ${cy(v)} ${cx(i)} ${cy(v)}` : `M${cx(i)} ${cy(v)}`).join("");
-  const changi = `<span class="cg-h"><b>Passengers in,</b><b>compute up.</b></span><span class="cg-lines"><svg viewBox="0 0 800 260" preserveAspectRatio="none"><defs><linearGradient id="cgf" x2="0" y2="1"><stop stop-color="#8f7bff" stop-opacity=".5"/><stop offset="1" stop-color="#8f7bff" stop-opacity="0"/></linearGradient></defs><path fill="url(#cgf)" d="${line}V260H40Z"/><path class="l" d="${line}"/></svg></span>
-    <span class="cg-bars">${LOAD.map((v, i) => `<i style="--i:${i};--v:${v}"></i>`).join("")}</span>`;
+  /* Changi: Halyard's laptop (monarch-live, .lg-mb) with the real console on it. White covers slide off so the charts draw themselves,
+     and the cursor opens ROI, then the Optimizer. The screens are the case study's own posters. */
+  const cgPic = n => `<img src="assets/posters/changi-oracle-cloud-${n}.webp" alt="" loading="lazy" decoding="async" draggable="false">`;
+  const changi = `<span class="lg-mb"><span class="lg-scr"><span class="cg-view">
+      ${cgPic(0)}<i class="cg-cov"></i>${each(5, i => `<i class="cg-bar" style="--i:${i}"></i>`)}
+      <span class="cg-s roi">${cgPic(2)}<i class="cg-cov"></i></span><span class="cg-s opt">${cgPic(4)}</span>
+      <svg class="cg-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.3L9.5 18.5z"/></svg></span></span><i class="lg-mb-base"></i></span>`;
 
   /* Tata Motors: one plain question, and the right model steps out of the library */
-  const tata = `<span class="tt-grid">${each(24, i => `<i${i === 9 ? ' class="on"' : ""} style="--i:${i % 7}"></i>`)}</span>
-    <span class="tt-ask"><u>Which battery models</u><u>are ready for production?</u></span>
-    <span class="tt-card"><small>In production</small><b>Battery Degradation Predictor</b><span><i></i></span><em>94.7% accuracy</em></span>`;
+  const clubvivre = `<video class="cv-film" src="assets/work/clubvivre.mp4" poster="assets/work/clubvivre.webp" muted loop playsinline preload="none"></video><span class="cv-t"><b>Club<em>vivre</em></b><span>A chef at your table,<br>a menu you’ll remember.</span></span>`;
 
-  /* Autonomous Database: a link breaks, the system finds it and heals it, and nothing goes offline */
-  const N = 9, pt = (i, r) => { const a = (i / N * 360 - 90) * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)].map(n => n.toFixed(1)); };
-  const adb = `<svg class="ad-net" viewBox="0 0 400 400"><circle class="ad-o" cx="200" cy="200" r="172"/><g class="ad-spin">${each(N, i => { const [x, y] = pt(i, 128), [a, b] = pt((i + 1) % N, 128); return `<path d="M200 200L${x} ${y}"/><path${i === 1 ? ' class="bad"' : ""} d="M${x} ${y}L${a} ${b}"/>`; })}${each(N, i => { const [x, y] = pt(i, 128); return `<circle${i === 1 || i === 2 ? ' class="hot"' : ""} cx="${x}" cy="${y}" r="9"/>`; })}</g><circle class="ad-core" cx="200" cy="200" r="30"/><circle class="ad-wave" cx="200" cy="200" r="30"/></svg>
-    <span class="ad-say"><b>Threat found</b><b>Patched. Still online.</b></span>`;
+  const tata = `<span class="ge-win"><span class="ge-pane"><i></i><span class="tt-v"><img src="assets/posters/tata-motors-ai-0.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="assets/posters/tata-motors-ai-1.webp" alt="" loading="lazy" decoding="async" draggable="false"></span></span></span>
+    <span class="tt-card"><small>Production</small><b>Battery Degradation Predictor</b><span><i></i></span><em>94.7% validation accuracy</em></span>`;
 
-  /* Customer Moments: a deck of cards, sent one by one */
-  const moments = `<span class="cm-deck">${each(4, i => `<span style="--i:${i}">${pic("moment-" + i)}</span>`)}</span><span class="cm-toast"><i>✓</i>Opened by Priya</span>`;
+  /* Autonomous Database: the four icons of its own site (prototype/oracle-ad, se() in script.js), each one reshaping into the next.
+     Every stroke is a closed run of K points, so a ring can flatten into a line. SMIL, because Safari cannot animate d in CSS. */
+  const K = 36, ring = (x, y, r) => each(K, i => `${i ? "L" : "M"}${(x + r * Math.sin(i / K * 2 * Math.PI)).toFixed(1)} ${(y - r * Math.cos(i / K * 2 * Math.PI)).toFixed(1)}`) + "Z";
+  const poly = (...p) => each(K, i => { const at = i / K * p.length, n = at | 0, [x, y] = p[n], [u, v] = p[(n + 1) % p.length]; return `${i ? "L" : "M"}${(x + (u - x) * (at - n)).toFixed(1)} ${(y + (v - y) * (at - n)).toFixed(1)}`; }) + "Z";
+  const R = "#e84a2e", C = "#3fd8e8", G = "#c14fe0", V2 = "#7c7cf5", T = "#5ce69e";
+  const legL = poly([170, 30], [110, 230]), legR = poly([170, 30], [230, 230]);
+  const morph = (attr, [a, b, c, d]) => `<animate attributeName="${attr}" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.17;.25;.42;.5;.67;.75;.92;1" keySplines="${Array(8).fill(".6 0 .15 1").join(";")}" values="${[a, a, b, b, c, c, d, d, a].join(";")}"/>`;
+  const STROKES = [
+    [[ring(170, 150, 26), poly([170, 40], [250, 90], [250, 190], [170, 240], [90, 190], [90, 90]), ring(120, 110, 46), poly([150, 150], [150, 215])], [R, C, G, V2]],
+    [[legL, poly([170, 0], [170, 300]), ring(210, 130, 34), poly([255, 40], [255, 150])], [R, C, C, V2]],
+    [[legR, poly([10, 140], [330, 140]), ring(140, 210, 30), poly([255, 150], [150, 150])], [R, C, G, T]],
+    [[legL, poly([60, 60], [280, 220]), ring(215, 215, 20), poly([150, 215], [70, 215])], [R, C, C, T]],
+    [[legR, poly([280, 60], [60, 220]), poly([160, 94], [166, 94], [166, 114], [160, 114]), poly([70, 215], [70, 255])], [R, C, G, V2]],
+    [[legR, poly([170, 0], [170, 300]), poly([150, 160], [170, 160], [170, 166], [150, 166]), poly([255, 40], [255, 150])], [R, C, C, V2]]
+  ];
+  const DOTS = [[170, 30, 6, 255, 40, 3.5, T], [110, 230, 7, 70, 255, 4, V2], [230, 230, 7, 255, 150, 5, V2], [170, 150, 10, 150, 150, 4, T], [90, 120, 3.5, 70, 215, 4, T], [255, 90, 3.5, 292, 230, 3, T], [245, 200, 4, 150, 215, 5, V2], [170, 150, 10, 118, 258, 3, T]];
+  const adb = `<canvas class="ad-neuro"></canvas><svg class="ad-net" viewBox="-30 -30 400 400"><defs><radialGradient id="adg"><stop stop-color="${R}" stop-opacity=".55">${morph("stop-color", [R, C, G, T])}</stop><stop offset="1" stop-color="${R}" stop-opacity="0">${morph("stop-color", [R, C, G, T])}</stop></radialGradient></defs><circle cx="170" cy="145" r="165" fill="url(#adg)"/>
+    ${STROKES.map(([d, c]) => `<path d="${d[0]}" stroke="${c[0]}">${morph("d", d)}${morph("stroke", c)}</path>`).join("")}
+    ${DOTS.map(([x, y, r, X, Y, S, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${R}">${morph("cx", [x, 170, 165, X])}${morph("cy", [y, 140, 160, Y])}${morph("r", [r, 7, 3, S])}${morph("fill", [R, C, "#ffffff", c])}</circle>`).join("")}
+    ${["Self-Patching", "Ever Vigilant", "No Human Error", "Machine Learning"].map((t, i) => { const s = i / 4, [k, v] = i ? [[0, s - .04, s, s + .17, s + .2, 1], "0;0;1;1;0;0"] : [[0, .17, .2, .96, 1], "1;1;0;0;1"]; return `<text x="170" y="345" opacity="${i ? 0 : 1}">${t}<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="${k.map(n => +n.toFixed(2)).join(";")}" values="${v}"/></text>`; }).join("")}</svg>`;
+
+  /* its background light: the site's own "neuro" shader, in the colour of the icon on show. Drawn only while the card is on screen. */
+  const FRAG = `precision highp float; varying vec2 vUv; uniform float u_time, u_ratio; uniform vec2 u_pointer; uniform vec3 u_color;
+  vec2 rotate(vec2 uv, float th){
+    return mat2(cos(th), sin(th), -sin(th), cos(th)) * uv;
+  }
+  float neuro(vec2 uv, float t, float p){
+    vec2 sine_acc = vec2(0.);
+    vec2 res = vec2(0.);
+    float scale = 8.;
+    for(int j=0;j<15;j++){
+      uv = rotate(uv, 1.0);
+      sine_acc = rotate(sine_acc, 1.0);
+      vec2 layer = uv * scale + float(j) + sine_acc - t;
+      sine_acc += sin(layer) + 2.4 * p;
+      res += (0.5 + 0.5*cos(layer)) / scale;
+      scale *= 1.2;
+    }
+    return res.x + res.y;
+  }
+  void main(){
+    vec2 uv = 0.5 * vUv; uv.x *= u_ratio;
+    vec2 pointer = vUv - u_pointer; pointer.x *= u_ratio;
+    float p = clamp(length(pointer), 0.0, 1.0); p = 0.5 * pow(1.0 - p, 2.0);
+    float noise = neuro(uv, 0.0009 * u_time, p);
+    noise = 1.2 * pow(noise, 3.0); noise += pow(noise, 10.0); noise = max(0.0, noise - 0.5);
+    noise *= (1.0 - length(vUv - 0.5));
+    gl_FragColor = vec4(u_color * noise, noise * 0.95);
+  }`;
+  const LIGHT = [[.91, .29, .18], [.25, .85, .91], [.76, .31, .88], [.36, .9, .62]];
+  let endNeuro = () => {};
+  const neuro = x => {
+    endNeuro(); endNeuro = () => {};
+    const cv = x && x.querySelector(".ad-neuro"), svg = x && x.querySelector(".ad-net"), gl = cv && cv.getContext("webgl"); if (!gl) return;
+    const pr = gl.createProgram();
+    [[gl.VERTEX_SHADER, "attribute vec2 a; varying vec2 vUv; void main(){ vUv = .5 * (a + 1.); gl_Position = vec4(a, 0., 1.); }"], [gl.FRAGMENT_SHADER, FRAG]].forEach(([t, src]) => { const sh = gl.createShader(t); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh); });
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const at0 = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(at0); gl.vertexAttribPointer(at0, 2, gl.FLOAT, false, 0, 0);
+    const u = n => gl.getUniformLocation(pr, "u_" + n), U = { t: u("time"), r: u("ratio"), p: u("pointer"), c: u("color") };
+    let id = 0, on = false, px = .5, py = .5;
+    const draw = () => {
+      const s = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * s), h = Math.round(cv.clientHeight * s);
+      if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      const at = svg.getCurrentTime() % 12 / 3, n = at | 0, k = Math.max(0, Math.min(1, (at - n - .68) / .32)), e = k * k * (3 - 2 * k), a = LIGHT[n], b = LIGHT[(n + 1) % 4];
+      px += (.5 + x.style.getPropertyValue("--mx") * .5 - px) * .05; py += (.5 - x.style.getPropertyValue("--my") * .5 - py) * .05;
+      gl.uniform1f(U.t, 9000 + svg.getCurrentTime() * 1000); gl.uniform1f(U.r, w / h || 1); gl.uniform2f(U.p, px, py); gl.uniform3f(U.c, ...a.map((v, i) => v + (b[i] - v) * e));
+      gl.drawArrays(gl.TRIANGLES, 0, 3); if (on) id = requestAnimationFrame(draw);
+    };
+    x.neuro = go => { if (go === on) return; on = go; cancelAnimationFrame(id); if (go) id = requestAnimationFrame(draw); };
+    endNeuro = () => { on = false; cancelAnimationFrame(id); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+    draw();
+  };
+
+  /* Customer Moments: the ending of Monarch's design system intro (monarch-live system.css, .wall and .wings). The eCards roll by
+     on a tilted wall, the wall folds to a line, and the app's own mark comes out of it. */
+  // per column: rows that never come into view, then its cards. 0 to 7 are the app's own eCards, 8 to 27 were drawn for this wall; none repeats
+  const WALL = [[0], [3, 20, 16, 8, 27], [1, 21, 10, 5, 6, 2, 19], [2, 26, 0, 7, 1, 17, 24], [2, 13, 3, 4, 22, 14], [3, 11, 15, 9, 25], [2, 12, 23, 18]];
+  const moments = `<span class="cm-fold"><span class="cm-wall">${WALL.map(([skip, ...c]) => `<span>${"<i></i>".repeat(skip)}${c.map(n => pic("moment-" + n)).join("")}</span>`).join("")}</span></span>
+    <span class="cm-logo"><svg viewBox="0 0 87 87" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H86.612V86.612H0V0Z" fill="#C74634"></path><path d="M35.478 56.816C31.9231 56.7734 28.5282 55.3313 26.0295 52.8024C23.5307 50.2735 22.1294 46.8616 22.1294 43.3065C22.1294 39.7513 23.5307 36.3394 26.0295 33.8105C28.5282 31.2816 31.9231 29.8395 35.478 29.7969H51.0096C54.5645 29.8395 57.9594 31.2816 60.4581 33.8105C62.9569 36.3394 64.3582 39.7513 64.3582 43.3065C64.3582 46.8616 62.9569 50.2735 60.4581 52.8024C57.9594 55.3313 54.5645 56.7734 51.0096 56.816H35.478ZM50.7553 52.0187C53.0656 52.0187 55.2814 51.1009 56.9151 49.4672C58.5488 47.8336 59.4666 45.6178 59.4666 43.3074C59.4666 40.9971 58.5488 38.7813 56.9151 37.1476C55.2814 35.5139 53.0656 34.5961 50.7553 34.5961H35.8566C33.5462 34.5961 31.3305 35.5139 29.6968 37.1476C28.0631 38.7813 27.1453 40.9971 27.1453 43.3074C27.1453 45.6178 28.0631 47.8336 29.6968 49.4672C31.3305 51.1009 33.5462 52.0187 35.8566 52.0187H50.7553Z" fill="white"></path></svg><b>Customer Moments</b></span>`;
 
   /* Grab: scattered tools fall into one place */
   const grab = `<img class="gr-logo" src="assets/logos/grab.png" alt="" loading="lazy"><span class="gr-tiles">${[["My activity", -42, 30, -24], ["Timesheets", 6, -34, 18], ["Payslips", 44, 20, 30], ["Connections", -34, 26, 22], ["Leave", 10, 34, -28], ["Skill Center", 40, -36, -16]].map(([t, x, y, r], i) => `<span style="--i:${i};--x:${x}cqw;--y:${y}cqw;--r:${r}deg">${pic("grab-" + i)}<b>${t}</b></span>`).join("")}</span>${pic("grab-skyline", "gr-sky")}`;
@@ -44,15 +118,7 @@ window.PortfolioWork = ({ M, V, reveal }) => {
   const mufg = `<svg class="mu-rib" viewBox="0 0 1600 500" preserveAspectRatio="none"><defs><linearGradient id="mug"><stop stop-color="#ff3b30"/><stop offset=".5" stop-color="#ff8a7a"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs>${each(3, i => `<path style="--i:${i}" d="M0 ${230 + i * 26}C200 ${90 + i * 40} 300 ${90 + i * 40} 400 ${230 + i * 14}S600 ${390 - i * 20} 800 ${230 + i * 26}S1100 ${90 + i * 40} 1200 ${230 + i * 14}S1400 ${390 - i * 20} 1600 ${230 + i * 26}V${300 + i * 20}C1400 ${430 - i * 10} 1300 ${420 - i * 10} 1200 ${280 + i * 14}S1000 ${130 + i * 40} 800 ${300 + i * 20}S500 ${420 - i * 10} 400 ${280 + i * 14}S200 ${130 + i * 40} 0 ${300 + i * 20}Z"/>`)}</svg>
     <b class="mu-h">One bank,<br>seven clocks.</b><span class="mu-c">${CITY.map(([c, z], i) => `<span style="--i:${i}"><i></i><b data-z="${z}">${now(z)}</b>${c}</span>`).join("")}</span>`;
 
-  /* Sulyap: many outlets, one short brief (headlines and outlet count as they ran on the site) */
-  const HEAD = ["UP beats FEU 89-85 in Game 1", "PHLPost suspends mail bound for the United States", "San Beda beats JRU 82-75", "Bicameral committee begins 2027 budget", "Identity document now valid for 10 years"];
-  const sulyap = `<span class="su-rows">${each(5, i => `<span style="--i:${i}">${[0, 1].map(() => [0, 1, 2].map(n => `<b>${HEAD[(i * 2 + n) % 5]}</b>`).join("")).join("")}</span>`)}</span>
-    <span class="su-card"><small>Sports <em>8 outlets, one brief</em></small><b>UP beats FEU 89‑85 in Game 1 of the UAAP Finals</b><span class="su-dots">${each(8, i => `<i style="--i:${i}"></i>`)}</span></span>`;
-
   /* Kahera: tap, tap, tap, and the change is already worked out */
-  const kahera = `<span class="ka-top">${[["Pancit", "₱18", "#f08a24"], ["Mami", "₱15", "#1f8a4c"], ["Cola", "₱20", "#7c1d1d"]].map(([n, p, c], i) => `<span style="--i:${i};--c:${c}"><i>${n}</i><b>${p}</b></span>`).join("")}</span>
-    <span class="ka-slot"></span><span class="ka-mask"><span class="ka-rec"><small>Tindahan ni Aling Nena</small>${[["Pancit canton", "18.00"], ["Beef mami", "15.00"], ["Cola", "20.00"]].map(([a, b]) => `<span>${a}<b>${b}</b></span>`).join("")}<span class="t">Total<b>₱53.00</b></span><span>Bayad<b>100.00</b></span><span class="s">Sukli<b>₱47.00</b></span></span></span>`;
-
   const courtly = `<span class="ct-in"><svg class="ct-court" viewBox="0 0 500 500"><g><path pathLength="1" d="M20 20H480V480H20Z"/><path pathLength="1" d="M176 20V195H324V20"/><path pathLength="1" d="M195 195A55 55 0 0 0 305 195"/><path pathLength="1" d="M47.6 20V157A218 218 0 0 0 452.4 157V20"/><path pathLength="1" d="M190 480A60 60 0 0 1 310 480"/><path pathLength="1" d="M222 58H278"/></g><circle class="ct-ring" cx="250" cy="76" r="17"/><path class="ct-path" pathLength="1" d="M96 392Q120 130 250 76"/></svg>
     <span class="ct-ball"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/><path d="M1 20H39M20 1V39M6.500 6.500Q18 20 6.500 33.500M33.500 6.500Q22 20 33.500 33.500"/></svg></span></span>
     <span class="ct-slot"><b>7:00 PM</b><em><u>Open</u><u>Booked</u></em></span>`;
@@ -60,36 +126,37 @@ window.PortfolioWork = ({ M, V, reveal }) => {
   const steady = `${["morning", "lunch", "dinner", "midnight"].map((t, i) => `<span class="sd-sky" style="--i:${i}">${pic("st-" + t)}</span>`).join("")}<span class="sd-arc"><i></i></span>
     <span class="sd-say">${["Good morning, Sarah.", "Time for a proper meal.", "The day slows down.", "Rested, mostly."].map((t, i) => `<b style="--i:${i}">${t}</b>`).join("")}</span>`;
 
-  /* ON Engineers: listening to a live cable; the discharges show up where the wave peaks */
-  const wave = Array.from({ length: 81 }, (_, i) => `${i ? "L" : "M"}${i * 10} ${(125 - 78 * Math.sin(i / 80 * Math.PI * 2)).toFixed(1)}`).join("");
-  const dots = each(90, i => { const r = k => { const s = Math.sin(i * k + k) * 43758.5; return s - Math.floor(s); }, up = i % 2, x = (up ? 200 : 600) + (r(12.9) + r(7.3) - 1) * 130, y = (up ? 47 : 203) + (r(3.7) + r(5.1) - 1) * 44; return `<circle style="--d:${(x / 800).toFixed(3)}" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(2.5 + r(9.1) * 4).toFixed(1)}"/>`; });
-  const oneng = `<svg class="on-w" viewBox="0 0 800 250"><path class="ax" d="M0 125H800"/><path class="wv" d="${wave}"/>${dots}</svg><i class="on-sweep"></i><span class="on-h"><b>Hear the fault</b><b>before it fails.</b></span><span class="on-n">No shutdown required</span>`;
-
-  /* Greed: the car turns by itself; with a mouse, you turn it */
-  const greed = `<b class="gd-w">GREED</b><span class="gd-car"><i>${pic("greed-turn")}</i></span><span class="gd-t">Turn it</span>`;
+  /* Greed: the car turns by itself; and with a mouse, only while you hover. A film of the scene: its 72 rendered angles, with five more filled in
+     between each two (14 s, 30 pictures a second) */
+  const greed = `<video class="gd-film" src="assets/work/greed-spin.mp4" poster="assets/work/greed-spin.webp" muted loop playsinline preload="none" tabindex="-1"></video>`;
 
   /* Aurora: the window shade goes up on the day, and later on the night */
   const aurora = `<span class="au-win"><span class="au-v">${pic("aurora-day")}${pic("aurora-night", "n")}</span><i class="au-shade"></i></span><span class="au-say"><b>Singapore</b><i></i><b>Tokyo</b></span>`;
 
-  const charity = `${each(3, i => `<span class="oc-bg" style="--i:${i}"></span>`)}<span class="oc-h">Give time.<br>Change lives.</span>${each(3, i => `<span class="oc-p" style="--i:${i}">${pic("vol-" + i)}</span>`)}<span class="oc-n"><b>20</b>paid hours a year,<br>for each colleague</span>`;
+  const charity = `${each(3, i => `<span class="oc-p" style="--i:${i}">${pic("charity-" + i)}</span>`)}<span class="oc-l"><i></i>Charity</span>
+    <span class="oc-t"><b>Give time.<br>Change lives.</b><span>${["Food from the Heart", "Kopi with seniors", "Coastal clean-up"].map((t, i) => `<u style="--i:${i}">${t}</u>`).join("")}</span></span>`;
 
   const club = `${["pool", "lanterns", "court", "laps"].map((f, i) => `<span class="ac-pic" style="--i:${i}">${pic("ac-" + f)}</span>`).join("")}<b class="ac-year">1948</b>${pic("ac-logo", "ac-logo")}`;
   const howely = `<svg viewBox="0 0 48 48"><path class="hw-p a" d="M10 10h6.5v28H10z"/><path class="hw-p b" d="M31.5 10H38v28h-6.5z"/><rect class="hw-box" x="18.5" y="18.5" width="11" height="11" rx="1.5"/></svg>`;
 
-  /* Clubvivre: the chef's dishes come to the table */
-  const clubvivre = ["Osso buco", "Black pepper crab", "Beef stroganoff"].map((n, i) => `<span class="cv-d" style="--i:${i}">${pic("dish-" + i)}</span><b class="cv-n" style="--i:${i}">${n}</b>`).join("");
-
-  /* Vocanic: the two dots of its Ö are somebody typing */
-  const vocanic = `${pic("vocanic-pair")}<span class="vo-o">O<i></i><i></i></span><span class="vo-b a">Brands talk.</span><span class="vo-b b">People answer.</span>`;
+  /* Vocanic: a customer gets a real answer (lines from the site's own sample chat); the two dots of the brand's Ö are somebody typing */
+  const vocanic = `${pic("vocanic-think")}<span class="vo-c"><span class="vo-b">wait really?</span><span class="vo-b us"><u><i></i><i></i></u><em>Really. And it’s on the house.</em></span><span class="vo-b">ok wow</span></span>`;
 
   const PIN = [["Work", "M4 8h16v11H4zM9 8V5h6v3M4 13h16"], ["Parents", "M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5"], ["School", "M2 9l10-5 10 5-10 5zM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5"]];
   const nowhere = `<span class="nw-pins">${PIN.map(([t, d], i) => `<span class="p${i}"><i><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i>${t}</span>`).join("")}</span><span class="nw-rank"><b>1</b><b>2</b><b>3</b></span>
     ${[["tiong", "Tiong Bahru", [98, 94, 73]], ["kallang", "Kallang", [96, 98, 82]], ["toa", "Toa Payoh", [93, 96, 85]]].map(([f, n, s]) => `<span class="nw-home ${f}">${pic("nw-" + f)}<b>${n}</b><em>Fit ${s.map((v, i) => `<u class="f${i}">${v}</u>`).join("")}</em></span>`).join("")}`;
 
-  /* Aztec: the jargon is struck out and said again in plain words */
-  const aztec = `<i class="az-orb"></i>${[["Network fee", "What it costs to send."], ["Volatility", "How much the price moves."], ["Wallet", "Where your money lives."]].map(([a, b], i) => `<span class="az-t" style="--i:${i}"><s>${a}</s><b>${b}</b></span>`).join("")}<span class="az-f"><b>$0</b>surprises</span>`;
-
   const helio = `<span class="he-sky"></span><span class="he-sky k"></span><span class="he-sky n"></span><span class="he-orb"><i></i><u></u></span><span class="he-isl"><span>${pic("he-island")}${pic("he-island", "dark")}${pic("he-lit", "lit")}</span></span>`;
+
+  /* Real interfaces, in one of three frames. Screens: the case studies' posters, and phone screens in assets/work.
+     lap: Halyard's laptop; the cursor (x, y in % of the screen) clicks through from the first page to the second.
+     win: Sentron Ops' window running off the card; one piece of the page (x, y, w, h on its 1200 x 750) lifts out to dx, dy (% of the window's width).
+     phones: two phones; the front one swipes on to a third screen. */
+  const shot = f => `<img src="assets/posters/${f}.webp" alt="" loading="lazy" decoding="async" draggable="false">`;
+  const lap = (a, b, x, y) => `<span class="lg-mb"><span class="lg-scr"><span class="ui-view" style="--x:${x}cqw;--y:${(y * .625).toFixed(1)}cqw">${shot(a)}<span class="ui-b">${shot(b)}</span>
+      <svg class="ui-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.3L9.5 18.5z"/></svg></span></span><i class="lg-mb-base"></i></span>`;
+  const win = (f, [x, y, w, h], dx, dy) => `<span class="ui-win"><span class="ui-pane"><i></i>${shot(f)}</span><span class="ui-lift" style="--x:${x};--y:${y};--w:${w};--h:${h};--dx:${dx}cqw;--dy:${dy}cqw">${shot(f)}</span></span>`;
+  const phones = f => `<span class="ph-b">${pic(`ph-${f}-1`)}</span><span class="ph-a"><span>${pic(`ph-${f}-0`)}${pic(`ph-${f}-2`)}</span></span>`;
 
   /* slug: [shape, scene, one line, result]. A result is a number Robert has confirmed, or one already on the case study. */
   const SHOW = {
@@ -101,88 +168,89 @@ window.PortfolioWork = ({ M, V, reveal }) => {
     "oracle-autonomous-db": ["square", adb, "A database that repairs itself, shown instead of explained.", "30% faster time to first insight"],
     "tata-motors-ai": ["tall", tata, "Ask in plain language, and get the right AI model back.", "Helped move the deal to its next stage"],
     "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific."],
-    sulyap: ["wide", sulyap, "Philippine news in short briefs, each linked to its source."],
-    kahera: ["tall", kahera, "Sell, give change and restock, in Tagalog or English."],
+    sulyap: ["wide", lap("sulyap-0", "sulyap-3", 43.3, 16), "Philippine news in short briefs, each linked to its source."],
+    kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English."],
     courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps."],
     steady: ["wide", steady, "Your health in one calm view that follows the time of day."],
-    "on-engineers": ["wide", oneng, "Fault detection for live power equipment, made clear."],
+    "on-engineers": ["wide", win("on-engineers-1", [606, 337, 240, 158], -4, -6), "Fault detection for live power equipment, made clear."],
     greed: ["wide", greed, "An electric hypercar you can turn, light and question."],
     "aurora-airlines": ["tall", aurora, "A long-haul airline designed around the night."],
     howely: ["square", howely, "One parcel carries you from port to porch."],
     "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen."],
     clubvivre: ["square", clubvivre, "Book a private chef, and the menu comes with them."],
     vocanic: ["square", vocanic, "A social agency built on one idea: people answer when brands listen."],
-    aztec: ["tall", aztec, "Digital finance that explains every fee before you tap."],
+    aztec: ["tall", phones("aztec"), "Digital finance that explains every fee before you tap."],
     nowhere: ["wide", nowhere, "Homes ranked by your week, not by their price."],
     "oracle-charity": ["tall", charity, "Find a cause and sign up to volunteer in two taps."],
     "helion-energy": ["wide", helio, "One day of sunlight, from the roof to the peso saved."]
   };
-  /* a loose collage on 12 columns: first column, columns, row (steps of --u, work.css), drift against the scroll; last value = rows used */
-  const PLACE = [
-    [["oracle-ai-email", 1, 7, 1, .03], ["great-eastern-claims", 9, 4, 6, -.06], ["oracle-customer-moments", 2, 4, 24, .06], ["changi-oracle-cloud", 7, 6, 31, -.03], ["grab-employee-portal", 1, 4, 46, .03], ["oracle-autonomous-db", 6, 3, 52, -.06], ["tata-motors-ai", 10, 3, 52, .04], ["mufg-asia-pacific", 2, 6, 71, -.03], 91],
-    [["sulyap", 1, 7, 1, .03], ["kahera", 9, 4, 6, -.06], ["courtly", 2, 4, 24, .06], ["steady", 7, 6, 31, -.03], ["on-engineers", 1, 5, 46, .04], 65],
-    [["greed", 1, 7, 1, .03], ["aurora-airlines", 9, 4, 6, -.06], ["howely", 2, 4, 24, .06], ["american-club", 7, 6, 31, -.03], ["clubvivre", 1, 4, 46, .03], ["vocanic", 6, 3, 52, -.06], ["aztec", 10, 3, 52, .04], ["nowhere", 1, 6, 71, -.03], ["oracle-charity", 9, 4, 78, .05], ["helion-energy", 2, 6, 92, -.03], 112]
+  /* one loose collage on 12 columns. A block is six cards: first column, columns, row (steps of --u, work.css), drift against the scroll.
+     The home page shows the first block; the Work page carries on with the same block, mirrored every other time, and closes on five.
+     The first block ends on a wider card, so everything after it starts 5 rows later. */
+  const BLOCK = [[1, 7, 1, .1], [9, 4, 5, -.13], [2, 4, 24, .16], [7, 6, 33, -.08], [1, 6, 48, .1], [9, 3, 57, .05]], END = [[1, 7, 1, .1], [9, 4, 5, -.13], [1, 4, 30, .1], [5, 4, 34, .04], [9, 4, 31, -.1]], STEP = 74;
+  const ROWS = [
+    ["oracle-ai-email", "great-eastern-claims", "oracle-customer-moments", "changi-oracle-cloud", "mufg-asia-pacific", "grab-employee-portal"],
+    ["sulyap", "tata-motors-ai", "courtly", "steady", "on-engineers", "oracle-autonomous-db"],
+    ["greed", "kahera", "howely", "american-club", "nowhere", "aurora-airlines"],
+    ["helion-energy", "oracle-charity", "clubvivre", "vocanic", "aztec"]
   ];
-  const TABS = [["Oracle work", [0]], ["Products & clients", [1]], ["Concepts", [2]], ["All", [0, 1, 2]]];
-  const cards = k => { let y = 0; return TABS[k][1].flatMap(g => { const c = PLACE[g].slice(0, -1).map(([s, ...p]) => [s, p[0], p[1], p[2] + y, p[3]]); y += PLACE[g].at(-1); return c; }); };
+  const CARDS = ROWS.flatMap((row, b) => row.map((slug, i) => { const [c, s, y, z] = !b && i === 5 ? [9, 4, 57, .05] : (row.length < 6 ? END : BLOCK)[i]; return [slug, b % 2 ? 14 - c - s : c, s, y + b * STEP + (b && 5), z, b > 0]; }));
 
-  /* the case studies follow the same order as the section */
-  const order = cards(3).map(c => c[0]);
+  /* the case studies follow the same order */
+  const order = CARDS.map(c => c[0]);
   M.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
   const by = Object.fromEntries(M.map(e => [e.slug, e]));
 
-  const card = ([slug, c, s, y, z]) => {
+  const card = ([slug, c, s, y, z, wk]) => {
     const e = by[slug], [shape, scene, line, result] = SHOW[slug];
-    return `<article class="work x-card x-${shape} rv" style="--c:${c};--s:${s};--y:${y}"><a class="work-link" href="#${slug}" data-case="${slug}" data-z="${z}">
+    return `<article class="work x-card x-${shape}${wk ? " wk" : ""} rv" style="--c:${c};--s:${s};--y:${y}"><a class="work-link" href="#${slug}" data-case="${slug}" data-z="${z}">
       <span class="x x-${slug}" aria-hidden="true">${scene}</span>
-      <h3 class="x-name">${e.title}<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">${line}</span>${result ? `<span class="x-res">${result}</span>` : ""}<span class="x-tags">${e.sector}</span></a></article>`;
+      <h3 class="x-name">${e.title}<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">${line}</span>${result ? `<span class="x-res">${result}</span>` : ""}<span class="x-tags">${(/^Concept/.test(e.status) || e.client === "Concept project") && !/Concept/.test(e.sector) ? "Concept · " : ""}${e.sector}</span></a></article>`;
   };
 
-  const grid = $("#workGrid"), more = $(".more"), wide = matchMedia("(min-width:1101px)");
-  const io = still ? null : new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("run", e.isIntersecting && e.intersectionRatio > .2)), { threshold: [0, .25, .5] });
-
+  const work = $("#work"), grid = $("#workGrid"), wide = matchMedia("(min-width:1101px)");
+  /* Greed's film: up to speed in .7 s, and it rolls to a stop over 1.1 s, on one of the rendered angles (one every .2 s) */
+  const hovers = matchMedia("(hover:hover)").matches;
+  const drive = (film, on) => {
+    cancelAnimationFrame(film.raf); if (on) { if (film.paused) film.playbackRate = .1; film.play().catch(() => {}); } else if (film.paused) return;
+    const from = film.playbackRate, t0 = performance.now(), ms = on ? 700 : 1100;
+    const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = k * k * (3 - 2 * k); film.playbackRate = Math.max(on ? .1 : .25, from + ((on ? 1 : 0) - from) * e); if (k < 1 || (!on && film.currentTime % .2 > .04)) film.raf = requestAnimationFrame(step); else if (!on) { film.pause(); film.currentTime = Math.round(film.currentTime * 5) / 5 + .005; } };
+    film.raf = requestAnimationFrame(step);
+  };
+  const play = (x, on) => {
+    x.classList.toggle("run", on); if (on && x.matches(".x-oracle-autonomous-db") && !x.neuro) neuro(x); const v = x.querySelector(".ad-net");
+    if (v) { on ? v.unpauseAnimations() : v.pauseAnimations(); x.neuro?.(on); }
+    const film = x.querySelector("video"); if (film) { film.muted = true; film.preload = "auto"; if (film.matches(".cv-film")) { if (on) film.play().catch(() => {}); else film.pause(); } else if (!on || !hovers) drive(film, on); }
+  };
+  const io = still ? null : new IntersectionObserver(es => es.forEach(e => {
+    play(e.target, e.isIntersecting && e.intersectionRatio > .2);
+  }), { threshold: [0, .25, .5] });
   /* scroll drift: each card runs a little ahead of the page or behind it */
   let drift = [], raf = 0;
   const step = () => {
     raf = 0; let go = false; if (!wide.matches) { drift.forEach(d => d.el.style.translate = ""); return; }
-    const to = drift.map(d => { const r = d.el.parentElement.getBoundingClientRect(); return r.height ? Math.max(-28, Math.min(28, (r.top + r.height / 2 - innerHeight / 2) * d.z)) : 0; });
-    drift.forEach((d, i) => { d.at ??= to[i]; const k = to[i] - d.at; d.at += Math.abs(k) < .1 ? k : k * .12; go ||= Math.abs(k) >= .1; d.el.style.translate = `0 ${d.at.toFixed(2)}px`; });
+    const to = drift.map(d => { const r = d.el.parentElement.getBoundingClientRect(); return r.height ? Math.max(-90, Math.min(90, (r.top + r.height / 2 - innerHeight / 2) * d.z)) : 0; });
+    drift.forEach((d, i) => { d.at ??= to[i]; const k = to[i] - d.at; d.at += Math.abs(k) < .1 ? k : k * .15; go ||= Math.abs(k) >= .1; d.el.style.translate = `0 ${d.at.toFixed(2)}px`; });
     if (go) ask();
   };
   const ask = () => { if (!raf && !still) raf = requestAnimationFrame(step); };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
 
   const pointer = x => {
-    const turn = x.classList.contains("x-greed") && !still && x.querySelector(".gd-car img");
+    const film = !still && x.querySelector(".gd-film"), card = x.closest("a");
+    if (film) { card.addEventListener("pointerenter", () => drive(film, true)); card.addEventListener("pointerleave", () => drive(film, false)); }
     x.addEventListener("pointermove", e => {
       const r = x.getBoundingClientRect(), px = (e.clientX - r.left) / r.width;
       x.style.setProperty("--mx", (px * 2 - 1).toFixed(3)); x.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-      const a = turn && turn.getAnimations()[0]; if (a) { a.pause(); a.currentTime = Math.max(0, Math.min(.999, px)) * 9600; }
     });
-    x.addEventListener("pointerleave", () => { x.style.setProperty("--mx", 0); x.style.setProperty("--my", 0); const a = turn && turn.getAnimations()[0]; if (a) a.play(); });
+    x.addEventListener("pointerleave", () => { x.style.setProperty("--mx", 0); x.style.setProperty("--my", 0); });
   };
 
-  const show = k => {
-    const list = cards(k), rest = M.filter(e => !list.some(c => c[0] === e.slug));
-    grid.innerHTML = list.map(card).join("");
-    more.hidden = !rest.length; $("#moreCount").textContent = rest.length + " projects";
-    $("#moreGrid").innerHTML = rest.map((e, i) => `<a class="mrow rv" href="#${e.slug}" data-case="${e.slug}" data-k="${i}"><span class="t">${e.title}</span><span class="d">${e.sector}</span><span class="s">${e.status || ""}</span><span class="go" aria-hidden="true">→</span></a>`).join("");
-    const track = $("#mfTrack"); if (track) track.innerHTML = rest.map(e => `<div class="mf-item">${V(e)}</div>`).join("");
-    if (io) { io.disconnect(); grid.querySelectorAll(".x").forEach(x => io.observe(x)); }
-    if (matchMedia("(hover:hover)").matches) grid.querySelectorAll(".x").forEach(pointer);
-    drift = [...grid.querySelectorAll(".work-link")].map(el => ({ el, z: +el.dataset.z })); ask();
-  };
-
-  const tabs = $("#workTabs");
-  tabs.innerHTML = TABS.map(([t], k) => `<button type="button" aria-pressed="${!k}" data-k="${k}">${t} <span class="num">${cards(k).length}</span></button>`).join("");
-  let timer;
-  tabs.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b || b.getAttribute("aria-pressed") === "true") return;
-    tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    clearTimeout(timer); grid.classList.add("swap");
-    timer = setTimeout(() => { show(+b.dataset.k); reveal(); grid.classList.remove("swap"); }, still ? 0 : 140);
-  });
-  setInterval(() => grid.querySelectorAll("[data-z*='/']").forEach(b => { b.textContent = now(b.dataset.z); }), 3e4);
+  grid.innerHTML = CARDS.map(card).join("");
+  work.querySelector(".ad-net")?.pauseAnimations();
+  if (io) work.querySelectorAll(".x").forEach(x => io.observe(x));
+  if (hovers) work.querySelectorAll(".x").forEach(pointer);
+  drift = [...grid.querySelectorAll(".work-link")].map(el => ({ el, z: +el.dataset.z })); ask();
+  setInterval(() => work.querySelectorAll("[data-z*='/']").forEach(b => { b.textContent = now(b.dataset.z); }), 3e4);
   $("#workCount").textContent = M.length + " projects";
-  show(0);
 };
