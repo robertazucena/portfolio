@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css?v=202612121800">
+<link rel="stylesheet" href="work.css?v=202612231400">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -507,8 +508,6 @@
       </dl>
       <div class="intro-cta">
         <a class="btn" href="#work" data-sec="work">See selected work</a>
-        <a class="btn ghost" href="Robert_Azucena_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-        <a class="btn ghost" href="#contact" data-sec="contact"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let’s talk</a>
       </div>
     </div>
   </section>
@@ -519,7 +518,15 @@
     <div class="sec-title">
       <h2>Enterprise AI, cloud and digital <span class="it">products.</span></h2>
     </div>
-    <div class="works" id="workGrid"></div>
+    <ul class="logos" aria-label="Clients">
+      <li><img src="assets/logos/great-eastern.svg" alt="Great Eastern" width="89" height="34"></li>
+      <li><img src="assets/logos/changi.webp" alt="Changi Airport Group" width="126" height="34"></li>
+      <li><img src="assets/logos/tata-motors.svg" alt="Tata Motors" width="157" height="16"></li>
+      <li><img src="assets/logos/grab.png" alt="Grab" width="79" height="30"></li>
+      <li><img src="assets/logos/mufg.svg" alt="MUFG" width="140" height="50"></li>
+    </ul>
+    <div class="tabs" id="workTabs" role="group" aria-label="Filter projects"></div>
+    <div class="x-grid" id="workGrid"></div>
 
     <div class="more">
       <div class="sec-top"><h3 class="more-h">More work</h3><span class="eyebrow num" id="moreCount"></span></div>
@@ -654,7 +661,8 @@
     <p>Contact: <a href="mailto:robertazucena@gmail.com">robertazucena@gmail.com</a></p>
   </section>
 </noscript>
-<script src="script.js?v=202612140330"></script>
+<script src="work.js?v=202612231400"></script>
+<script src="script.js?v=202612231300"></script>
 <script src="sound.js?v=202612121830"></script>
 </body>
 </html>
