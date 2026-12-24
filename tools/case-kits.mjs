@@ -391,7 +391,7 @@ const SPEC = {
     pale: "#EFE4F2",
     tiles: [["Changi plum", "#7B2D8B"], ["White", "#FFFFFF"], ["Deep plum", "#5E2069"], ["Soft plum", "#F4EEF6"], ["Ink", "#1A0F1F"]],
     intro: ["A live mission control for Changi’s move to Oracle Cloud. Spend and capacity rise and fall with the passengers.", "Behind it is one cost model. Change any input and the price on four clouds, the five-year savings and the payback all update."],
-    shots: [{ bit: "clouds" }, ["jewel", "The waterfall and the train inside Jewel, at Changi Airport"], { phone: "phone-pricing", alt: "The four-cloud price comparison on a phone", pale: 1 }, ["stripe", "The return on investment page on a laptop, in striped sunlight"]],
+    shots: [{ bit: "clouds" }, ["jewel", "The waterfall and the train inside Jewel, at Changi Airport"], { phone: "phone-pricing", alt: "The four-cloud price comparison on a phone", pale: 1 }, ["pinkdesk", "The return on investment page on a desktop computer, with the Cloud Optimizer on a tablet beside it"]],
     story: [
       ["The challenge", ["Cloud cost comparisons lived in spreadsheets that were hard to explain. People trust a number more when they can change the inputs."], "wide", ["walk", "Mission Control on a phone, held on a moving walkway at an airport", "50% 50%", "53% 50%"]],
       ["How I worked", ["I agreed the cost model and its assumptions with sales and solution engineers first, so every page could share it.", "Then I designed comparisons that stay readable across four clouds and five years, and a configurator to use live in the meeting."], "wide", ["garden", "The Configure page on a desktop computer, beside a garden window", "50% 50%", "57% 50%"]],
@@ -578,7 +578,7 @@ const SPEC = {
     intro: ["A booking app for sports courts. Find a court nearby, pick a time, bring friends or join a game that needs players.", "I designed the flow, the look and the system behind it, then built all six pages by hand."],
     shots: [{ bit: "balls" }, ["court", "A badminton court, seen through a racket"], { phone: "phone-profile", alt: "A player’s profile on a phone, with bookings and hours played", pale: 1 }, ["white", "Community games on a laptop, on a desk with plants"]],
     story: [
-      ["The challenge", ["Booking a court usually means calls, chat groups and guessing what is free. People don’t want a court. They want a game tonight."], "wide", ["grass", "Nearby courts on a phone, lying in the grass", "50% 50%", "50% 50%"]],
+      ["The challenge", ["Booking a court usually means calls, chat groups and guessing what is free. People don’t want a court. They want a game tonight."], "wide", ["sunset", "Friends playing volleyball at sunset, one jumping to hit the ball", "50% 50%", "50% 50%"]],
       ["How I worked", ["I started with the shortest path from “I want to play” to a confirmed slot, and cut every step that didn’t help.", "Then I set the colours, type and spacing once, so all six pages share them."], "wide", ["desk", "Picking a time slot on a monitor, with the checkout on the laptop beside it", "50% 42%", "62% 50%"]],
       ["Six pages, one flow", ["Find a court, check it, book it, then come back for the next game. The menu stays in the same place all the way."], "tablets", [
         [["tab-home", "Dashboard"], ["tab-court", "One court"], ["tab-booking", "Checkout"]],
