@@ -94,7 +94,7 @@ p{text-wrap:pretty}
 
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
-  font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);
+  font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-hover);
 }
 .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
 .eyebrow--plain::before{display:none}
@@ -432,7 +432,7 @@ p{text-wrap:pretty}
 
 .milestone{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:400px}
 .milestone__body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:14px}
-.milestone__tag{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.milestone__tag{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-hover)}
 .milestone h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.035em;line-height:1.04;font-size:clamp(1.9rem,1.3rem + 2vw,3rem);color:var(--ink)}
 .milestone p{color:var(--ink-3)}
 .milestone__meta{margin-top:auto;padding-top:20px;font-size:.88rem;color:var(--graphite)}
@@ -489,7 +489,7 @@ p{text-wrap:pretty}
 @media (hover:hover){.footer-col a:hover{color:var(--red)}}
 .footer-bottom{border-top:1px solid var(--line)}
 .footer-bottom__inner{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:center;padding-block:22px;font-size:.88rem;color:var(--graphite)}
-.footer-bottom__inner .conf{color:var(--red);font-weight:600}
+.footer-bottom__inner .conf{color:var(--red-hover);font-weight:600}
 .footer-bottom__inner a{color:var(--ink);font-weight:600}
 .footer-legal{display:flex;gap:24px;flex-wrap:wrap}
 .sep{display:inline-block;width:1px;height:14px;background:var(--line-2);vertical-align:middle;margin-inline:14px}
@@ -879,7 +879,7 @@ p{text-wrap:pretty}
 /* ---- v2 fixes ---- */
 .stage__title{font-size:clamp(3rem,1.2rem + 6.2vw,6.8rem);max-width:9.6em}
 .stage__title--md{font-size:clamp(2.6rem,1.2rem + 4.4vw,5.2rem);max-width:12em}
-.pill{display:inline-flex;align-items:center;align-self:flex-start;height:26px;padding:0 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);background:var(--red-tint)}
+.pill{display:inline-flex;align-items:center;align-self:flex-start;height:26px;padding:0 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-hover);background:var(--red-tint)}
 .posted{font-size:.88rem;color:var(--graphite)}
 .posted b{color:var(--ink);font-weight:600}
 .nr__grid{grid-template-columns:repeat(12,1fr);grid-auto-flow:row}

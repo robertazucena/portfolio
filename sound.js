@@ -187,10 +187,11 @@
   // Nav switch.
   const btn = document.createElement("button");
   btn.id = "soundBtn"; btn.type = "button"; btn.className = "txt sound-btn";
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 5.2 7.4 8.500H5A1.5 1.5 0 0 0 3.5 10v4A1.5 1.5 0 0 0 5 15.500h2.400l4.1 3.300a.6.6 0 0 0 1-.5V5.700a.6.6 0 0 0-1-.5Z"/><path class="wave" d="M15.7 9.300a3.9 3.9 0 0 1 0 5.4"/><path class="wave" d="M18.3 6.800a7.4 7.4 0 0 1 0 10.4"/><path class="mute" d="m16.3 9.8 4.4 4.400m0-4.4-4.4 4.4"/></svg>';
   const paint = () => {
     btn.setAttribute("aria-pressed", String(on));
     btn.setAttribute("aria-label", on ? "Sound on, turn off" : "Sound off, turn on");
-    btn.textContent = on ? "Sound on" : "Sound off";
+    btn.title = on ? "Sound on" : "Sound off";
   };
   btn.addEventListener("click", () => {
     on = !on;

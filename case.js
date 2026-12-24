@@ -21,7 +21,7 @@ window.PortfolioCase = (() => {
           [["tab-manufacturers", "Manufacturers worklist"], ["tab-final-report", "Final report"], ["tab-settings", "Settings"]]]],
         ["AI assessment", ["Damage is found part by part, with how serious it is, how sure the AI is, and what the repair should cost."], "pair", [{ photo: "head", alt: "A car headlight", pos: "42% 50%", bit: "find" }, { phone: "phone-ai-results", alt: "AI results on a phone" }]],
         ["Type and colour", ["One typeface does everything. Great Eastern Blue marks the main action, and quiet greys let the claims stand out."], "tiles"],
-        ["What changed", ["Explainability is a UX problem. The words around an AI score decide whether people act on it."], "pair", [{ phone: "phone-claims", alt: "The vehicle worklist on a phone", pale: 1, cap: "Anomalies visible at queue level instead of buried in documents" }, { bit: "types", cap: "One consistent workflow across four claim types" }]]],
+        ["What changed", ["Explainability is a UX problem. The words around an AI score decide whether people act on it.", "<b>Claim reviews are about 67% faster.</b>"], "pair", [{ phone: "phone-claims", alt: "The vehicle worklist on a phone", pale: 1, cap: "Anomalies visible at queue level instead of buried in documents" }, { bit: "types", cap: "One consistent workflow across four claim types" }]]],
       chip: [".chip", "active"],
       /* small real parts that float over the pictures (same drawing as parts, below) */
       bits: {

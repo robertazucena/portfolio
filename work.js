@@ -197,7 +197,7 @@ window.PortfolioWork = ({ M }) => {
      a row below 1 climbs into the space the block above leaves free on its side. */
   const FIRST = [[1, 7, 1, .1], [9, 4, 6, -.13], [2, 4, 24, .16], [7, 6, 30, -.08], [1, 5, 49, .06], [9, 4, 54, .05]],
     BLOCK = [[1, 7, 1, .1], [9, 4, 3, -.13], [2, 4, 24, .16], [7, 6, 33, -.08], [1, 5, 51, .06], [9, 4, 57, .05]],
-    TIGHT = [[1, 7, 1, .1], [9, 4, -5, -.1], [1, 5, 24, .16], [7, 6, 25, -.08], [1, 5, 47, .06], [8, 5, 47, .05]],
+    TIGHT = [[1, 7, 1, .1], [9, 4, -5, -.1], [1, 5, 24, .16], [7, 6, 28, -.08], [1, 5, 48, .06], [8, 5, 47, .05]],
     END = [[1, 7, 1, .1], [9, 4, -6, -.1], [1, 4, 25, .1], [5, 4, 29, .04], [9, 4, 22, -.1]], PLAN = [FIRST, TIGHT, BLOCK, END], AT = [0, 75, 141, 221];
   const ROWS = [
     ["oracle-ai-email", "great-eastern-claims", "oracle-customer-moments", "oracle-autonomous-db", "mufg-asia-pacific", "grab-employee-portal"],

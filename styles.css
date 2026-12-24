@@ -162,8 +162,8 @@
 /* the dial's go button: an ink disc; on hover its arrow slides out and a fresh one slides in */
 
 /* leaving for another page: everything fades out, then the preloader opens */
-.js.ready.case-out :is(main,.site-foot,.nav){animation:pageOut .42s var(--ease) both;pointer-events:none}
-.case-out .toc{opacity:0;transition:opacity .42s var(--ease);pointer-events:none}
+.js.ready.case-out :is(main,.site-foot,.nav){animation:pageOut .26s var(--ease) both;pointer-events:none}
+.case-out .toc{opacity:0;transition:opacity .26s var(--ease);pointer-events:none}
 @keyframes pageOut{to{opacity:0}}
 
 /* hero hint: a quiet line icon + plain sentence, no ring */
@@ -311,10 +311,10 @@
 .nav .txt{display:inline-grid;align-items:center;padding:5px 20px;border:0;border-radius:6px;background:none;color:var(--mute);font:inherit;font-size:14px;line-height:inherit;letter-spacing:inherit;white-space:nowrap;cursor:pointer;transition:color .3s}
 .nav .txt:hover,.nav .txt:focus-visible{color:var(--ink)}.nav .txt:is(:hover,:focus-visible) .roll>span:first-child{transform:translateY(100%)}.nav .txt:is(:hover,:focus-visible) .roll>span+span{transform:none}
 .nav .txt.on{color:var(--ink)}.nav :is(.pill a,a.txt){position:relative}.nav :is(.pill a,a.txt):after{content:"";position:absolute;left:20px;right:20px;bottom:3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}.nav :is(.pill a,a.txt).on:after{transform:none}.mobile-menu a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
-.nav-r{gap:4px}.nav .sound-btn{min-width:102px;justify-items:center}.nav .txt:is(a,.menu-btn){margin-right:-20px}
+.nav-r{gap:4px}.nav .txt:is(a,.menu-btn){margin-right:-20px}
 .nav .menu-btn{display:none;width:auto;height:44px;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}.menu-btn>span{grid-area:1/1;justify-self:end}.menu-btn>span+span,.menu-open .menu-btn>span{visibility:hidden}.menu-open .menu-btn>span+span{visibility:visible}
 @media (min-width:1081px){.nav .pill{margin-left:auto;margin-right:-13px}}
-@media (max-width:1080px){.nav a.txt{display:none}.nav .menu-btn{display:inline-grid}.nav .sound-btn{height:44px}.nav .txt{padding:5px 14px;font-size:15px}.nav .txt:is(a,.menu-btn){margin-right:-14px}}
+@media (max-width:1080px){.nav a.txt{display:none}.nav .menu-btn{display:inline-grid}.nav .txt{padding:5px 14px;font-size:15px}.nav .txt:is(a,.menu-btn){margin-right:-14px}}
 @media (prefers-reduced-motion:reduce){.nav .txt .roll>span:first-child{transform:none!important}.nav a:after{transition:none!important}}
 
 /* one arrow everywhere: the same → as the LinkedIn link, turned up for Back to top and left for All work */
