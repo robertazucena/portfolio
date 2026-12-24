@@ -18,14 +18,12 @@ html.at-work #work{padding-top:clamp(120px,13vw,180px)}
 html:not(.at-work) #work{position:relative;padding-top:clamp(120px,18vh,190px)}
 html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 
-/* header icons: a speaker for sound, and a speech bubble for "Let's talk" whose dots type on hover */
-.nav :is(.sound-btn,a.txt.talk){place-content:center;width:44px;height:44px;padding:0;color:var(--ink)}
+/* header icons: WhatsApp, and a speech bubble for "Let's talk" whose dots type on hover */
+.nav a.txt:is(.wa,.talk){place-content:center;width:44px;height:44px;padding:0;color:var(--ink)}
 .nav a.txt.talk{margin-right:-12px}
-.sound-btn svg{display:block}
-.sound-btn :is(.wave,.mute){transition:opacity .2s,transform .3s var(--ease);transform-origin:12px 12px}
-.sound-btn[aria-pressed=true] .mute,.sound-btn[aria-pressed=false] .wave{opacity:0;transform:scale(.8)}
+.nav a.txt.wa{display:inline-grid;margin-right:0} /* stays in the header on phones too */
 .nav a.txt.talk:after{left:11px;right:11px;bottom:4px}
-.talk svg{display:block}
+:is(.wa,.talk) svg{display:block}
 .talk .dot{stroke-width:2.1}
 @media (prefers-reduced-motion:no-preference){.talk:is(:hover,:focus-visible) .dot{animation:talk-dot .9s var(--ease) infinite both}.talk .dot:nth-of-type(3){animation-delay:.12s}.talk .dot:nth-of-type(4){animation-delay:.24s}}
 @keyframes talk-dot{0%,60%,100%{transform:none}30%{transform:translateY(-2.5px)}}
