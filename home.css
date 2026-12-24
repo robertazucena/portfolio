@@ -163,3 +163,10 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 @media (max-width:760px),(max-width:1100px) and (max-height:500px){.k-hs>div:has(>.btn.big),.intro .intro-cta{display:none}}
 /* on phones the bar is there from the start, but it waits for the preloader to finish, and steps aside for the menu */
 html:is(.case-out,:has(#loader:not(.done))) .toc,.menu-open .toc.toc{opacity:0;pointer-events:none;transition-duration:.15s}
+
+/* project pages: the result, straight after the title */
+.k-hs .k-hl{display:grid;gap:clamp(10px,1vw,14px)}
+.k-hl .k-won{font-weight:500;color:var(--ink)}
+
+/* section titles carry no margin; the content below brings its own space, the same as the Work cards (.x-grid) */
+:is(#process,#experience) .sec-title+*{margin-top:clamp(32px,3.4vw,52px)}

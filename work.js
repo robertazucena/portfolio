@@ -166,38 +166,38 @@ window.PortfolioWork = ({ M }) => {
   /* A photo from the case study, where it says more than a drawn frame would: it settles into place as it comes in */
   const photo = slug => pic(`photo-${slug}`, "x-photo");
 
-  /* slug: [shape, scene, one line, result]. A result is a number Robert has confirmed, or one already on the case study. */
+  /* slug: [shape, scene, one line, result]. A result is a number Robert has confirmed (it must match his CV), or a fact already on the case study. */
   const SHOW = {
     "oracle-ai-email": ["wide", photo("oracle-ai-email"), "Say what the email is for, and an on-brand one builds itself.", "100+ emails made, 1–2 days saved on each"],
     "great-eastern-claims": ["square", claims, "AI reads the damage photos, so people can decide faster.", "~67% faster claim reviews"],
     "oracle-customer-moments": ["square", moments, "Personal cards that help teams stay close to their customers.", "~66% of the sales team uses it"],
     "changi-oracle-cloud": ["wide", photo("changi-oracle-cloud"), "Cloud cost and capacity that follow the airport’s passengers.", "Helped move the deal to its next stage"],
     "grab-employee-portal": ["square", grab, "Scattered tools, news and tasks, brought to one front door.", "~73% less time finding things"],
-    "oracle-autonomous-db": ["wide", photo("oracle-autonomous-db"), "A database that repairs itself, shown instead of explained.", "30% faster time to first insight"],
+    "oracle-autonomous-db": ["wide", photo("oracle-autonomous-db"), "A database that repairs itself, shown instead of explained.", "~30% faster time to first insight"],
     "tata-motors-ai": ["wide", photo("tata-motors-ai"), "Ask in plain language, and get the right AI model back.", "Helped move the deal to its next stage"],
-    "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific."],
-    sulyap: ["wide", photo("sulyap"), "Philippine news in short briefs, each linked to its source."],
-    kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English."],
-    courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps."],
-    steady: ["wide", steady, "Your health in one calm view that follows the time of day."],
-    "on-engineers": ["wide", listen, "Fault detection for live power equipment, made clear."],
-    greed: ["wide", greed, "An electric hypercar you can turn, light and question."],
-    "aurora-airlines": ["tall", aurora, "A long-haul airline designed around the night."],
-    howely: ["square", howely, "One parcel carries you from port to porch."],
-    "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen."],
-    clubvivre: ["square", clubvivre, "Book a private chef, and the menu comes with them."],
-    vocanic: ["square", vocanic, "A social agency built on one idea: people answer when brands listen."],
-    aztec: ["tall", photo("aztec"), "Digital finance that explains every fee before you tap."],
-    nowhere: ["wide", photo("nowhere"), "Homes ranked by your week, not by their price."],
-    "oracle-charity": ["tall", charity, "Find a cause and sign up to volunteer in two taps."],
-    "helion-energy": ["wide", helio, "One day of sunlight, from the roof to the peso saved."]
+    "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific.", "5 pages, designed and built by one person"],
+    sulyap: ["wide", photo("sulyap"), "Philippine news in short briefs, each linked to its source.", "One place for national, regional and government news"],
+    kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English.", "Sales and estimated profit, with nothing to add up"],
+    courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps.", "4 steps from choosing a date to paying"],
+    steady: ["wide", steady, "Your health in one calm view that follows the time of day.", "1 tap to the AI companion, from any page"],
+    "on-engineers": ["wide", listen, "Fault detection for live power equipment, made clear.", "8 field cases, each with its own evidence"],
+    greed: ["wide", greed, "An electric hypercar you can turn, light and question.", "Concept, renders, motion, sound and code by one person"],
+    "aurora-airlines": ["tall", aurora, "A long-haul airline designed around the night.", "25+ screens, designed and tested for day and night"],
+    howely: ["square", howely, "One parcel carries you from port to porch.", "A list of services that follows you to the booking form"],
+    "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen.", "13 pages, designed and built"],
+    clubvivre: ["square", clubvivre, "Book a private chef, and the menu comes with them.", "Nothing charged until the chef accepts"],
+    vocanic: ["square", vocanic, "A social agency built on one idea: people answer when brands listen.", "1 page that sounds like a conversation"],
+    aztec: ["tall", photo("aztec"), "Digital finance that explains every fee before you tap.", "8 money terms put into plain English"],
+    nowhere: ["wide", photo("nowhere"), "Homes ranked by your week, not by their price.", "3 homes compared side by side on daily life"],
+    "oracle-charity": ["tall", charity, "Find a cause, and see the year colleagues gave.", "2 taps to join a volunteering morning"],
+    "helion-energy": ["wide", helio, "One day of sunlight, from the roof to the peso saved.", "From a bill to a free assessment in 3 short steps"]
   };
   /* one loose collage on 12 columns. A block is five or six cards: first column, columns, row (steps of --u, work.css), drift against the scroll.
      The home page shows the first block; the Work page carries on, mirrored every other time. AT is the row each block starts on; a card with
      a row below 1 climbs into the space the block above leaves free on its side. */
   const FIRST = [[1, 7, 1, .1], [9, 4, 6, -.13], [2, 4, 24, .16], [7, 6, 30, -.08], [1, 5, 49, .06], [9, 4, 54, .05]],
     BLOCK = [[1, 7, 1, .1], [9, 4, 3, -.13], [2, 4, 24, .16], [7, 6, 33, -.08], [1, 5, 51, .06], [9, 4, 57, .05]],
-    TIGHT = [[1, 7, 1, .1], [9, 4, -5, -.1], [1, 5, 24, .16], [7, 6, 28, -.08], [1, 5, 48, .06], [8, 5, 47, .05]],
+    TIGHT = [[1, 7, 1, .1], [9, 4, -5, -.1], [1, 5, 24, .16], [7, 6, 28, -.08], [1, 5, 48, .06], [8, 5, 50, .05]],
     END = [[1, 7, 1, .1], [9, 4, -6, -.1], [1, 4, 25, .1], [5, 4, 29, .04], [9, 4, 22, -.1]], PLAN = [FIRST, TIGHT, BLOCK, END], AT = [0, 75, 141, 221];
   const ROWS = [
     ["oracle-ai-email", "great-eastern-claims", "oracle-customer-moments", "oracle-autonomous-db", "mufg-asia-pacific", "grab-employee-portal"],
@@ -220,9 +220,9 @@ window.PortfolioWork = ({ M }) => {
 
   const card = ([slug, c, s, y, z, wk]) => {
     const e = by[slug], [shape, scene, line, result] = SHOW[slug];
-    return `<article class="work x-card x-${shape}${wk ? " wk" : ""} rv" style="--c:${c};--s:${s};--y:${y}"><a class="work-link" href="#${slug}" data-case="${slug}" data-z="${z}">
+    return `<article class="work x-card x-${shape}${wk ? " wk" : ""} rv" style="--c:${c};--s:${s};--y:${y}"><a class="work-link" href="work/${slug}/" data-case="${slug}" data-z="${z}">
       <span class="x x-${slug}" aria-hidden="true">${scene}</span>
-      <h3 class="x-name">${e.title}<span class="w-view" aria-hidden="true">Open <i>→</i></span></h3><span class="x-line">${line}</span>${result ? `<span class="x-res">${result}</span>` : ""}<span class="x-tags">${(/^Concept/.test(e.status) || e.client === "Concept project") && !/Concept/.test(e.sector) ? "Concept · " : ""}${e.sector}</span></a></article>`;
+      <h3 class="x-name">${e.title}<span class="w-view" aria-hidden="true">Open <i>→</i></span></h3><span class="x-res">${result}</span><span class="x-line">${line}</span><span class="x-tags">${(/^Concept/.test(e.status) || e.client === "Concept project") && !/Concept/.test(e.sector) ? "Concept · " : ""}${e.sector}</span></a></article>`;
   };
 
   const work = $("#work"), grid = $("#workGrid"), wide = matchMedia("(min-width:1101px)");
@@ -230,7 +230,7 @@ window.PortfolioWork = ({ M }) => {
   const play = (x, on) => {
     x.classList.toggle("run", on); if (on && x.matches(".x-oracle-autonomous-db") && !x.neuro) neuro(x); const v = x.querySelector(".ad-net");
     if (v) { on ? v.unpauseAnimations() : v.pauseAnimations(); x.neuro?.(on); }
-    const film = x.querySelector("video"); if (film) { film.muted = true; film.preload = "auto"; if (on) film.play().catch(() => {}); else film.pause(); }
+    const film = x.querySelector("video"); if (film) { film.muted = true; if (on) film.play().catch(() => {}); else film.pause(); }
   };
   const io = still ? null : new IntersectionObserver(es => es.forEach(e => {
     play(e.target, e.isIntersecting && e.intersectionRatio > .2);

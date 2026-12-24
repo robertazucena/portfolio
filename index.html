@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="./">
+<script>/* every file is found from the site's root, also after the address changes to /work/… */(b=>{b.href=new URL(b.getAttribute("href")+(location.protocol==="file:"?"index.html":""),location.href).href})(document.querySelector("base"));document.documentElement.classList.add("js");if(!location.hash&&!/\/work\//.test(location.pathname))try{history.replaceState(null,"","#home")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robert Azucena, Senior UX &amp; Product Design Lead in Singapore and Manila</title>
 <meta name="description" content="Robert Azucena is a senior UX and product design lead based in Singapore and Manila, with 15+ years in product design, frontend development and design leadership, including a decade at Oracle. Case studies in enterprise AI, cloud and digital products.">
@@ -35,16 +37,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest">
 
-<script>document.documentElement.classList.add("js");if(!location.hash)try{history.replaceState(null,"","#home")}catch(e){}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without holding up the first paint -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=202612251800">
-<link rel="stylesheet" href="work.css?v=202612242003">
-<link rel="stylesheet" href="home.css?v=202612260010">
+<link rel="stylesheet" href="styles.css?v=202612260400">
+<link rel="stylesheet" href="work.css?v=202612260400">
+<link rel="stylesheet" href="home.css?v=202612260400">
 <link rel="stylesheet" href="case.css?v=202612242003">
 <script type="application/ld+json">
 {
@@ -101,7 +103,7 @@
       "name": "Aztec",
       "description": "A digital finance website and app preview that explains every word, fee and risk before you tap.",
       "genre": "Website & App · Digital Finance",
-      "url": "https://robertazucena.com/#aztec",
+      "url": "https://robertazucena.com/work/aztec/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -115,7 +117,7 @@
       "name": "Greed",
       "description": "A concept hypercar and its launch site: turn it, light it, ask it anything, and reserve one of twelve.",
       "genre": "Web Experience · Concept Hypercar",
-      "url": "https://robertazucena.com/#greed",
+      "url": "https://robertazucena.com/work/greed/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -129,7 +131,7 @@
       "name": "Aurora Airlines",
       "description": "A long-haul airline designed around the night: calm booking, honest fares, and every step from search to boarding pass, in a day and a night theme.",
       "genre": "Web App · Airline Booking",
-      "url": "https://robertazucena.com/#aurora-airlines",
+      "url": "https://robertazucena.com/work/aurora-airlines/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -143,7 +145,7 @@
       "name": "Oracle Charity",
       "description": "Oracle Singapore’s volunteering home, built around one morning: find a cause, sign up in two taps, and see the year colleagues gave.",
       "genre": "Web Experience · Employee Volunteering",
-      "url": "https://robertazucena.com/#oracle-charity",
+      "url": "https://robertazucena.com/work/oracle-charity/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -157,7 +159,7 @@
       "name": "Kahera",
       "description": "A simple, beautiful store system for sari-sari stores: sell, give sukli, restock and see your sales, in Tagalog or English.",
       "genre": "Web App · Store System for Sari-sari Stores",
-      "url": "https://robertazucena.com/#kahera",
+      "url": "https://robertazucena.com/work/kahera/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -171,7 +173,7 @@
       "name": "Great Eastern Claims AI Portal",
       "description": "An AI-powered claims control centre for faster, smarter insurance processing.",
       "genre": "Web App · AI Insurance Claims Platform",
-      "url": "https://robertazucena.com/#great-eastern-claims",
+      "url": "https://robertazucena.com/work/great-eastern-claims/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -185,7 +187,7 @@
       "name": "Oracle Autonomous Database",
       "description": "Experience the power of autonomous innovation. An interactive campaign for Oracle Autonomous Database, and the OCI dashboards DBAs use every day.",
       "genre": "Web Experience · Enterprise Software Campaign",
-      "url": "https://robertazucena.com/#oracle-autonomous-db",
+      "url": "https://robertazucena.com/work/oracle-autonomous-db/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -199,7 +201,7 @@
       "name": "Oracle AI Email Generator",
       "description": "Create personalised email templates effortlessly. An AI platform that turns simple prompts into professional, ready-to-send HTML emails.",
       "genre": "Web & Mobile · AI Email Platform",
-      "url": "https://robertazucena.com/#oracle-ai-email",
+      "url": "https://robertazucena.com/work/oracle-ai-email/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -213,7 +215,7 @@
       "name": "Changi Airport Group × Oracle Cloud",
       "description": "A live mission control for Changi’s cloud estate: spend and capacity that scale with passengers, compared across four clouds.",
       "genre": "Web App · Cloud Mission Control Dashboard",
-      "url": "https://robertazucena.com/#changi-oracle-cloud",
+      "url": "https://robertazucena.com/work/changi-oracle-cloud/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -227,7 +229,7 @@
       "name": "Tata Motors AI Workspace",
       "description": "An AI-powered workspace for discovering, evaluating and deploying machine learning models across Tata Motors’ engineering teams.",
       "genre": "Web App · Enterprise AI Model Discovery Platform",
-      "url": "https://robertazucena.com/#tata-motors-ai",
+      "url": "https://robertazucena.com/work/tata-motors-ai/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -241,7 +243,7 @@
       "name": "MUFG Asia Pacific",
       "description": "An intuitive and trustworthy experience for MUFG Asia Pacific, designed and hand-built for desktop and mobile.",
       "genre": "Web App · Financial Services",
-      "url": "https://robertazucena.com/#mufg-asia-pacific",
+      "url": "https://robertazucena.com/work/mufg-asia-pacific/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -255,7 +257,7 @@
       "name": "The American Club Singapore",
       "description": "A warmer front door for a club founded in 1948: walk through its rooms, see this week, and book a tour.",
       "genre": "Website · Private Members’ Club",
-      "url": "https://robertazucena.com/#american-club",
+      "url": "https://robertazucena.com/work/american-club/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -269,7 +271,7 @@
       "name": "Sulyap",
       "description": "Philippine news in one place: short briefs from every corner of the country, each linking back to the publishers who reported it.",
       "genre": "Web App · Philippine News Platform",
-      "url": "https://robertazucena.com/#sulyap",
+      "url": "https://robertazucena.com/work/sulyap/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -283,7 +285,7 @@
       "name": "Clubvivre",
       "description": "Book a private chef in Singapore, and the menu comes with them.",
       "genre": "Product Design · Private Dining",
-      "url": "https://robertazucena.com/#clubvivre",
+      "url": "https://robertazucena.com/work/clubvivre/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -297,7 +299,7 @@
       "name": "Grab Employee Portal",
       "description": "A card-based company-wide portal that brings scattered internal tools, news and resources into one place.",
       "genre": "Product Design · Employee Portal",
-      "url": "https://robertazucena.com/#grab-employee-portal",
+      "url": "https://robertazucena.com/work/grab-employee-portal/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -311,7 +313,7 @@
       "name": "Oracle Customer Moments",
       "description": "A clean, modern and engaging way for employees to discover and share personalised customer moments.",
       "genre": "Systems Design · Customer Engagement",
-      "url": "https://robertazucena.com/#oracle-customer-moments",
+      "url": "https://robertazucena.com/work/oracle-customer-moments/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -325,7 +327,7 @@
       "name": "Nowhere",
       "description": "Homes in Singapore, ranked by your week: door-to-door minutes and the cash you pay after CPF.",
       "genre": "Product Design · Singapore Property",
-      "url": "https://robertazucena.com/#nowhere",
+      "url": "https://robertazucena.com/work/nowhere/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -339,7 +341,7 @@
       "name": "Courtly",
       "description": "Your all-in-one platform for sports court bookings.",
       "genre": "Product Design · Sports Court Booking",
-      "url": "https://robertazucena.com/#courtly",
+      "url": "https://robertazucena.com/work/courtly/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -353,7 +355,7 @@
       "name": "Steady",
       "description": "A calmer, smarter way to stay on top of your wellbeing.",
       "genre": "Product Design · Health & Wellness",
-      "url": "https://robertazucena.com/#steady",
+      "url": "https://robertazucena.com/work/steady/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -367,7 +369,7 @@
       "name": "ON Engineers",
       "description": "A corporate and field-assessment platform for ON Engineers’ non-intrusive condition monitoring of switchgear, transformers, cables, motors and generators.",
       "genre": "Website · Electrical Asset Sensing & Analytics",
-      "url": "https://robertazucena.com/#on-engineers",
+      "url": "https://robertazucena.com/work/on-engineers/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -381,7 +383,7 @@
       "name": "Vocanic",
       "description": "A one-page site for a social media agency, built around one idea: people answer when brands listen.",
       "genre": "Website · Social Media Agency",
-      "url": "https://robertazucena.com/#vocanic",
+      "url": "https://robertazucena.com/work/vocanic/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -395,7 +397,7 @@
       "name": "Helio Energy",
       "description": "A solar website that follows one day of sunlight, from the panel on the roof to the peso saved.",
       "genre": "Website · Solar Energy, Philippines",
-      "url": "https://robertazucena.com/#helion-energy",
+      "url": "https://robertazucena.com/work/helion-energy/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -409,7 +411,7 @@
       "name": "Howely",
       "description": "A logistics website where one parcel carries you from port to porch.",
       "genre": "Website · Logistics, Singapore",
-      "url": "https://robertazucena.com/#howely",
+      "url": "https://robertazucena.com/work/howely/",
       "creator": {
        "@id": "https://robertazucena.com/#person"
       }
@@ -431,7 +433,7 @@
       <span>Robert Azucena <small>Senior UX &amp; Product Design Lead</small></span>
     </a>
     <nav class="pill" aria-label="Primary">
-      <a href="#work" data-sec="work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+      <a href="work/" data-sec="work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
       <a href="#leadership" data-sec="leadership"><span class="roll"><span>Leadership</span><span aria-hidden="true">Leadership</span></span></a>
       <a href="#process" data-sec="process"><span class="roll"><span>Process</span><span aria-hidden="true">Process</span></span></a>
       <a href="#experience" data-sec="experience"><span class="roll"><span>Experience</span><span aria-hidden="true">Experience</span></span></a>
@@ -444,7 +446,7 @@
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#work" data-sec="work">Work</a>
+  <a href="work/" data-sec="work">Work</a>
   <a href="#leadership" data-sec="leadership">Leadership</a>
   <a href="#process" data-sec="process">Process</a>
   <a href="#experience" data-sec="experience">Experience</a>
@@ -460,12 +462,12 @@
       <span class="ln"><span>and <span class="w cx">complexity</span> <span class="it">simple.</span></span></span>
     </h1>
     <ul class="logos clients" aria-label="Clients I have worked for">
-      <li><a href="#oracle-ai-email" data-case="oracle-ai-email" aria-label="Oracle AI Email Generator case study"><img src="assets/logos/oracle.svg" alt="Oracle" width="135" height="17"></a></li>
-      <li><a href="#changi-oracle-cloud" data-case="changi-oracle-cloud" aria-label="Changi Airport Group case study"><img src="assets/logos/changi.webp" alt="Changi Airport Group" width="126" height="34"></a></li>
-      <li><a href="#great-eastern-claims" data-case="great-eastern-claims" aria-label="Great Eastern case study"><img src="assets/logos/great-eastern.svg" alt="Great Eastern" width="89" height="34"></a></li>
-      <li><a href="#grab-employee-portal" data-case="grab-employee-portal" aria-label="Grab case study"><img src="assets/logos/grab.png" alt="Grab" width="79" height="30"></a></li>
-      <li><a href="#mufg-asia-pacific" data-case="mufg-asia-pacific" aria-label="MUFG case study"><img src="assets/logos/mufg.svg" alt="MUFG" width="140" height="50"></a></li>
-      <li><a href="#tata-motors-ai" data-case="tata-motors-ai" aria-label="Tata Motors case study"><img src="assets/logos/tata-motors.svg" alt="Tata Motors" width="157" height="16"></a></li>
+      <li><a href="work/oracle-ai-email/" data-case="oracle-ai-email" aria-label="Oracle AI Email Generator case study"><img src="assets/logos/oracle.svg" alt="Oracle" width="135" height="17"></a></li>
+      <li><a href="work/changi-oracle-cloud/" data-case="changi-oracle-cloud" aria-label="Changi Airport Group case study"><img src="assets/logos/changi.webp" alt="Changi Airport Group" width="126" height="34"></a></li>
+      <li><a href="work/great-eastern-claims/" data-case="great-eastern-claims" aria-label="Great Eastern case study"><img src="assets/logos/great-eastern.svg" alt="Great Eastern" width="89" height="34"></a></li>
+      <li><a href="work/grab-employee-portal/" data-case="grab-employee-portal" aria-label="Grab case study"><img src="assets/logos/grab.png" alt="Grab" width="79" height="30"></a></li>
+      <li><a href="work/mufg-asia-pacific/" data-case="mufg-asia-pacific" aria-label="MUFG case study"><img src="assets/logos/mufg.svg" alt="MUFG" width="140" height="50"></a></li>
+      <li><a href="work/tata-motors-ai/" data-case="tata-motors-ai" aria-label="Tata Motors case study"><img src="assets/logos/tata-motors.svg" alt="Tata Motors" width="157" height="16"></a></li>
     </ul>
     <div class="intro-foot">
       <dl class="facts">
@@ -492,7 +494,7 @@
       <h2><span class="on-home">Enterprise AI, cloud and digital <span class="it">products.</span></span><span class="on-work">All work.</span></h2>
     </div>
     <div class="x-grid" id="workGrid"></div>
-    <p class="all-work"><a class="btn big" href="#work" data-sec="work">View all 23 projects</a></p>
+    <p class="all-work"><a class="btn big" href="work/" data-sec="work">View all 23 projects</a></p>
 
   </section>
 
@@ -551,7 +553,7 @@
   <div class="foot-grid">
     <ul class="foot-index">
       <li><a href="#home" data-sec="home">Intro</a></li>
-      <li><a href="#work" data-sec="work">Work</a></li>
+      <li><a href="work/" data-sec="work">Work</a></li>
       <li><a href="#leadership" data-sec="leadership">Leadership</a></li>
       <li><a href="#process" data-sec="process">Process</a></li>
       <li><a href="#experience" data-sec="experience">Experience</a></li>
@@ -574,38 +576,38 @@
   <section class="wrap" style="padding:140px 0 60px;position:relative;z-index:2">
     <h2>Case studies</h2>
     <ul>
-      <li><a href="#sulyap"><b>Sulyap</b></a>: Philippine news in one place: short briefs from every corner of the country, each linking back to the publishers who reported it.</li>
-      <li><a href="#kahera"><b>Kahera</b></a>: A simple, beautiful store system for sari-sari stores: sell, give sukli, restock and see your sales, in Tagalog or English.</li>
-      <li><a href="#aztec"><b>Aztec</b></a>: A digital finance website and app preview that explains every word, fee and risk before you tap.</li>
-      <li><a href="#greed"><b>Greed</b></a>: A concept hypercar and its launch site: turn it, light it, ask it anything, and reserve one of twelve.</li>
-      <li><a href="#aurora-airlines"><b>Aurora Airlines</b></a>: A long-haul airline designed around the night: calm booking, honest fares, and every step from search to boarding pass, in a day and a night theme.</li>
-      <li><a href="#oracle-charity"><b>Oracle Charity</b></a>: Oracle Singapore’s volunteering home, built around one morning: find a cause, sign up in two taps, and see the year colleagues gave.</li>
-      <li><a href="#great-eastern-claims"><b>Great Eastern Claims AI Portal</b></a>: An AI-powered claims control centre for faster, smarter insurance processing.</li>
-      <li><a href="#oracle-autonomous-db"><b>Oracle Autonomous Database</b></a>: Experience the power of autonomous innovation. An interactive campaign for Oracle Autonomous Database, and the OCI dashboards DBAs use every day.</li>
-      <li><a href="#oracle-ai-email"><b>Oracle AI Email Generator</b></a>: Create personalised email templates effortlessly. An AI platform that turns simple prompts into professional, ready-to-send HTML emails.</li>
-      <li><a href="#changi-oracle-cloud"><b>Changi Airport Group × Oracle Cloud</b></a>: A live mission control for Changi’s cloud estate: spend and capacity that scale with passengers, compared across four clouds.</li>
-      <li><a href="#tata-motors-ai"><b>Tata Motors AI Workspace</b></a>: An AI-powered workspace for discovering, evaluating and deploying machine learning models across Tata Motors’ engineering teams.</li>
-      <li><a href="#mufg-asia-pacific"><b>MUFG Asia Pacific</b></a>: An intuitive and trustworthy experience for MUFG Asia Pacific, designed and hand-built for desktop and mobile.</li>
-      <li><a href="#american-club"><b>The American Club Singapore</b></a>: A warmer front door for a club founded in 1948: walk through its rooms, see this week, and book a tour.</li>
-      <li><a href="#clubvivre"><b>Clubvivre</b></a>: Book a private chef in Singapore, and the menu comes with them.</li>
-      <li><a href="#grab-employee-portal"><b>Grab Employee Portal</b></a>: A card-based company-wide portal that brings scattered internal tools, news and resources into one place.</li>
-      <li><a href="#oracle-customer-moments"><b>Oracle Customer Moments</b></a>: A clean, modern and engaging way for employees to discover and share personalised customer moments.</li>
-      <li><a href="#nowhere"><b>Nowhere</b></a>: Homes in Singapore, ranked by your week: door-to-door minutes and the cash you pay after CPF.</li>
-      <li><a href="#courtly"><b>Courtly</b></a>: Your all-in-one platform for sports court bookings.</li>
-      <li><a href="#steady"><b>Steady</b></a>: A calmer, smarter way to stay on top of your wellbeing.</li>
-      <li><a href="#on-engineers"><b>ON Engineers</b></a>: A corporate and field-assessment platform for ON Engineers’ non-intrusive condition monitoring of switchgear, transformers, cables, motors and generators.</li>
-      <li><a href="#vocanic"><b>Vocanic</b></a>: A one-page site for a social media agency, built around one idea: people answer when brands listen.</li>
-      <li><a href="#helion-energy"><b>Helio Energy</b></a>: A solar website that follows one day of sunlight, from the panel on the roof to the peso saved.</li>
-      <li><a href="#howely"><b>Howely</b></a>: A logistics website where one parcel carries you from port to porch.</li>
+      <li><a href="work/sulyap/"><b>Sulyap</b></a>: Philippine news in one place: short briefs from every corner of the country, each linking back to the publishers who reported it.</li>
+      <li><a href="work/kahera/"><b>Kahera</b></a>: A simple, beautiful store system for sari-sari stores: sell, give sukli, restock and see your sales, in Tagalog or English.</li>
+      <li><a href="work/aztec/"><b>Aztec</b></a>: A digital finance website and app preview that explains every word, fee and risk before you tap.</li>
+      <li><a href="work/greed/"><b>Greed</b></a>: A concept hypercar and its launch site: turn it, light it, ask it anything, and reserve one of twelve.</li>
+      <li><a href="work/aurora-airlines/"><b>Aurora Airlines</b></a>: A long-haul airline designed around the night: calm booking, honest fares, and every step from search to boarding pass, in a day and a night theme.</li>
+      <li><a href="work/oracle-charity/"><b>Oracle Charity</b></a>: Oracle Singapore’s volunteering home, built around one morning: find a cause, sign up in two taps, and see the year colleagues gave.</li>
+      <li><a href="work/great-eastern-claims/"><b>Great Eastern Claims AI Portal</b></a>: An AI-powered claims control centre for faster, smarter insurance processing.</li>
+      <li><a href="work/oracle-autonomous-db/"><b>Oracle Autonomous Database</b></a>: Experience the power of autonomous innovation. An interactive campaign for Oracle Autonomous Database, and the OCI dashboards DBAs use every day.</li>
+      <li><a href="work/oracle-ai-email/"><b>Oracle AI Email Generator</b></a>: Create personalised email templates effortlessly. An AI platform that turns simple prompts into professional, ready-to-send HTML emails.</li>
+      <li><a href="work/changi-oracle-cloud/"><b>Changi Airport Group × Oracle Cloud</b></a>: A live mission control for Changi’s cloud estate: spend and capacity that scale with passengers, compared across four clouds.</li>
+      <li><a href="work/tata-motors-ai/"><b>Tata Motors AI Workspace</b></a>: An AI-powered workspace for discovering, evaluating and deploying machine learning models across Tata Motors’ engineering teams.</li>
+      <li><a href="work/mufg-asia-pacific/"><b>MUFG Asia Pacific</b></a>: An intuitive and trustworthy experience for MUFG Asia Pacific, designed and hand-built for desktop and mobile.</li>
+      <li><a href="work/american-club/"><b>The American Club Singapore</b></a>: A warmer front door for a club founded in 1948: walk through its rooms, see this week, and book a tour.</li>
+      <li><a href="work/clubvivre/"><b>Clubvivre</b></a>: Book a private chef in Singapore, and the menu comes with them.</li>
+      <li><a href="work/grab-employee-portal/"><b>Grab Employee Portal</b></a>: A card-based company-wide portal that brings scattered internal tools, news and resources into one place.</li>
+      <li><a href="work/oracle-customer-moments/"><b>Oracle Customer Moments</b></a>: A clean, modern and engaging way for employees to discover and share personalised customer moments.</li>
+      <li><a href="work/nowhere/"><b>Nowhere</b></a>: Homes in Singapore, ranked by your week: door-to-door minutes and the cash you pay after CPF.</li>
+      <li><a href="work/courtly/"><b>Courtly</b></a>: Your all-in-one platform for sports court bookings.</li>
+      <li><a href="work/steady/"><b>Steady</b></a>: A calmer, smarter way to stay on top of your wellbeing.</li>
+      <li><a href="work/on-engineers/"><b>ON Engineers</b></a>: A corporate and field-assessment platform for ON Engineers’ non-intrusive condition monitoring of switchgear, transformers, cables, motors and generators.</li>
+      <li><a href="work/vocanic/"><b>Vocanic</b></a>: A one-page site for a social media agency, built around one idea: people answer when brands listen.</li>
+      <li><a href="work/helion-energy/"><b>Helio Energy</b></a>: A solar website that follows one day of sunlight, from the panel on the roof to the peso saved.</li>
+      <li><a href="work/howely/"><b>Howely</b></a>: A logistics website where one parcel carries you from port to porch.</li>
     </ul>
     <p>Contact: <a href="mailto:robertazucena@gmail.com">robertazucena@gmail.com</a></p>
   </section>
 </noscript>
-<script src="work.js?v=202612242003"></script>
-<script src="case-kits.js?v=202612251100"></script><script src="case.js?v=202612242003"></script>
+<script src="work.js?v=202612261100"></script>
+<script src="case-kits.js?v=202612260100"></script><script src="case.js?v=202612261000"></script>
 <script src="loader.js?v=202612251800"></script>
 <script src="hero.js?v=202612250100"></script>
-<script src="process.js?v=202612252100"></script>
-<script src="script.js?v=202612252359"></script>
+<script src="process.js?v=202612261000"></script>
+<script src="script.js?v=202612261000"></script>
 </body>
 </html>

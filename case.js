@@ -146,7 +146,7 @@ window.PortfolioCase = (() => {
   const story = e => {
     const k = KITS[e.slug];
     return `<div class="kase v2" style="--kb:${k.main};--kt:${k.tint};--kp:${k.pale || "#DCE7FB"};--kf:${k.stack || `'${k.family}'`}">
-    <section class="k-intro"><div class="rv">${k.intro.map(p => `<p>${p}</p>`).join("")}</div><dl class="rv">${[["Role", e.role], ["Delivered", e.deliverables], ["Status", e.status], ["Result", `<strong>${k.stats[0][0]}</strong> ${k.stats[0][1].toLowerCase()}`]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></section>
+    <section class="k-intro"><div class="rv">${k.intro.map(p => `<p>${p}</p>`).join("")}</div><dl class="rv">${[["Role", e.role], ["Delivered", e.deliverables], ["Status", e.status], ...(WON[e.slug] ? [] : [["Result", `<strong>${k.stats[0][0]}</strong> ${k.stats[0][1].toLowerCase()}`]])].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></section>
     <div class="s-shots">${k.shots.map(o => `<div class="rv${o.pale ? " pale" : ""}${o.scene ? " s-scene" : ""}"${o.scene ? ' aria-hidden="true"' : ""}>${o.scene ? "" : o.bit ? bit(e, o.bit) : o.phone ? phone(e, o.phone, o.alt) : pic(e, ...o)}</div>`).join("")}</div>
     ${k.story.map(([t, ps, kind, o]) => `<section class="s-part" data-toc="${t}"><h2 class="k-h rv">${t}</h2>${ps.map(p => `<p class="rv">${p}</p>`).join("")}${MEDIA[kind](e, o)}</section>`).join("")}</div>`;
   };
@@ -193,10 +193,20 @@ window.PortfolioCase = (() => {
       </div><p class="k-said" role="status"></p></dialog>`;
   };
 
+  /* a measured result, matching the CV; only projects that have one. It takes the place of the "Result" fact lower down */
+  const WON = {
+    "oracle-ai-email": "100+ emails made, 1–2 days saved on each",
+    "great-eastern-claims": "About 67% faster claim reviews",
+    "grab-employee-portal": "About 73% less time finding things",
+    "oracle-customer-moments": "Used by about 66% of the sales team",
+    "oracle-autonomous-db": "About 30% faster time to first insight",
+    "changi-oracle-cloud": "Helped move the deal to its next stage",
+    "tata-motors-ai": "Helped move the deal to its next stage",
+  };
   /* the opening of a page: title, one line, a full-width picture. "next" is the same opening, waiting at the end of the page before it */
   const opening = (e, next) => {
     const k = KITS[e.slug], h = k.hero, t = next ? "h2" : "h1";
-    return `<${next ? `a href="#${e.slug}" data-case="${e.slug}"` : `section data-toc="Overview"`} class="k-hero${next ? " k-next" : ""}"><div class="k-hw">${next ? '<p class="k-nl">Next case study</p>' : `<a class="k-back" href="#work" data-sec="work"><span class="lf" aria-hidden="true">→</span>All work</a>`}<${t} class="k-ht">${e.title}${next ? ' <i class="ar" aria-hidden="true">→</i>' : ""}</${t}>${next ? "" : `<div class="k-hs"><p>${e.summary}</p><div>${e.live ? `<a class="btn big" href="${e.live}" target="_blank" rel="noopener">${/robertazucena\.com/.test(e.live) ? "View live prototype" : "View live site"}</a>` : ""}</div></div>`}</div><div class="k-pic"><img src="assets/case/${e.slug}-${h.photo}.webp" alt="${next ? "" : h.alt}" style="--pos:${h.pos};--small:${h.small}" decoding="async" draggable="false"${next ? ' loading="lazy"' : ""}></div></${next ? "a" : "section"}>`;
+    return `<${next ? `a href="work/${e.slug}/" data-case="${e.slug}"` : `section data-toc="Overview"`} class="k-hero${next ? " k-next" : ""}"><div class="k-hw">${next ? '<p class="k-nl">Next case study</p>' : `<a class="k-back" href="work/" data-sec="work"><span class="lf" aria-hidden="true">→</span>All work</a>`}<${t} class="k-ht">${e.title}${next ? ' <i class="ar" aria-hidden="true">→</i>' : ""}</${t}>${next ? "" : `<div class="k-hs"><div class="k-hl">${WON[e.slug] ? `<p class="k-won">${WON[e.slug]}</p>` : ""}<p>${e.summary}</p></div><div>${e.live ? `<a class="btn big" href="${e.live}" target="_blank" rel="noopener">${/robertazucena\.com/.test(e.live) ? "View live prototype" : "View live site"}</a>` : ""}</div></div>`}</div><div class="k-pic"><img src="assets/case/${e.slug}-${h.photo}.webp" alt="${next ? "" : h.alt}" style="--pos:${h.pos};--small:${h.small}" decoding="async" draggable="false"${next ? ' loading="lazy"' : ""}></div></${next ? "a" : "section"}>`;
   };
   /* the next opening slides up and becomes the page: the title keeps its place, the label leaves, the rest fades in */
   const fly = (from, e, done) => {

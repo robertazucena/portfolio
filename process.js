@@ -59,7 +59,7 @@
     list.classList.toggle("pr-steps", !phone.matches);
     if (phone.matches) { items.forEach((li, i) => li.prepend(stage(i).el)); return; }
     const st = stage(still ? 2 : 0), cap = document.createElement("figcaption"), note = document.createElement("span");
-    cap.append(note); cap.insertAdjacentHTML("beforeend", '<a href="#changi-oracle-cloud" data-case="changi-oracle-cloud">Changi × Oracle Cloud <span aria-hidden="true">→</span></a>');
+    cap.append(note); cap.insertAdjacentHTML("beforeend", '<a href="work/changi-oracle-cloud/" data-case="changi-oracle-cloud">Changi × Oracle Cloud <span aria-hidden="true">→</span></a>');
     fig.replaceChildren(st.el, cap); list.before(fig);
     const go = (s, auto) => { clearTimeout(timer); st.show(s); note.textContent = NOTES[s];
       items.forEach((li, i) => { li.classList.toggle("on", i === s); li.classList.remove("run"); heads[i].firstChild.setAttribute("aria-pressed", i === s); });

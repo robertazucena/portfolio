@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /v1/assets/files/
 
 Sitemap: https://robertazucena.com/sitemap.xml
