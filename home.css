@@ -159,7 +159,7 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
   .toc-live:active{scale:.97}
 }
 @media (max-width:560px){.toc:has(.toc-live) .toc-pill{padding-inline:14px}.toc:has(.toc-live) .toc-pill .tn{display:none}.toc:has(.toc-live) .bar{width:28px}.toc-live{padding:0 13px;font-size:13px}}
-/* phones: the bar above carries the live link, so the one under the title goes (script.js still reads its address) */
-@media (max-width:760px),(max-width:1100px) and (max-height:500px){.k-hs>div:has(>.btn.big){display:none}}
+/* phones: the bar above carries the live link, so the one under the title goes (script.js still reads its address); Home goes without its button too */
+@media (max-width:760px),(max-width:1100px) and (max-height:500px){.k-hs>div:has(>.btn.big),.intro .intro-cta{display:none}}
 /* on phones the bar is there from the start, but it waits for the preloader to finish, and steps aside for the menu */
 html:is(.case-out,:has(#loader:not(.done))) .toc,.menu-open .toc.toc{opacity:0;pointer-events:none;transition-duration:.15s}
