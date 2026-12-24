@@ -505,6 +505,7 @@ p{text-wrap:pretty}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
 
 /* ---------------------------------------------------------------- responsive */
+@media (max-width:1300px){.user-pill > span,.menu-btn .menu-label{display:none}.menu-btn{padding:0 14px}}
 @media (max-width:1180px){
   .brand-region{display:none}
   .bento-card{grid-column:span 6}

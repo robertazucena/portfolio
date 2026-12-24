@@ -170,3 +170,7 @@ html:is(.case-out,:has(#loader:not(.done))) .toc,.menu-open .toc.toc{opacity:0;p
 
 /* section titles carry no margin; the content below brings its own space, the same as the Work cards (.x-grid) */
 :is(#process,#experience) .sec-title+*{margin-top:clamp(32px,3.4vw,52px)}
+
+/* "View live site" (a product already out in the world, not a prototype): post-it yellow and black */
+.btn.live-site,.toc-live.live-site{background:#FFE885;border-color:#FFE885;color:var(--ink)}
+.btn.live-site:before{background:#FFDC4A}

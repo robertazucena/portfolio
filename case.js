@@ -206,7 +206,7 @@ window.PortfolioCase = (() => {
   /* the opening of a page: title, one line, a full-width picture. "next" is the same opening, waiting at the end of the page before it */
   const opening = (e, next) => {
     const k = KITS[e.slug], h = k.hero, t = next ? "h2" : "h1";
-    return `<${next ? `a href="work/${e.slug}/" data-case="${e.slug}"` : `section data-toc="Overview"`} class="k-hero${next ? " k-next" : ""}"><div class="k-hw">${next ? '<p class="k-nl">Next case study</p>' : `<a class="k-back" href="work/" data-sec="work"><span class="lf" aria-hidden="true">→</span>All work</a>`}<${t} class="k-ht">${e.title}${next ? ' <i class="ar" aria-hidden="true">→</i>' : ""}</${t}>${next ? "" : `<div class="k-hs"><div class="k-hl">${WON[e.slug] ? `<p class="k-won">${WON[e.slug]}</p>` : ""}<p>${e.summary}</p></div><div>${e.live ? `<a class="btn big" href="${e.live}" target="_blank" rel="noopener">${/robertazucena\.com/.test(e.live) ? "View live prototype" : "View live site"}</a>` : ""}</div></div>`}</div><div class="k-pic"><img src="assets/case/${e.slug}-${h.photo}.webp" alt="${next ? "" : h.alt}" style="--pos:${h.pos};--small:${h.small}" decoding="async" draggable="false"${next ? ' loading="lazy"' : ""}></div></${next ? "a" : "section"}>`;
+    return `<${next ? `a href="work/${e.slug}/" data-case="${e.slug}"` : `section data-toc="Overview"`} class="k-hero${next ? " k-next" : ""}"><div class="k-hw">${next ? '<p class="k-nl">Next case study</p>' : `<a class="k-back" href="work/" data-sec="work"><span class="lf" aria-hidden="true">→</span>All work</a>`}<${t} class="k-ht">${e.title}${next ? ' <i class="ar" aria-hidden="true">→</i>' : ""}</${t}>${next ? "" : `<div class="k-hs"><div class="k-hl">${WON[e.slug] ? `<p class="k-won">${WON[e.slug]}</p>` : ""}<p>${e.summary}</p></div><div>${e.live ? `<a class="btn big${/robertazucena\.com/.test(e.live) ? "" : " live-site"}" href="${e.live}"${/robertazucena\.com/.test(e.live) ? ` data-view="${e.title}"` : ""} target="_blank" rel="noopener">${/robertazucena\.com/.test(e.live) ? "View live prototype" : "View live site"}</a>` : ""}</div></div>`}</div><div class="k-pic"><img src="assets/case/${e.slug}-${h.photo}.webp" alt="${next ? "" : h.alt}" style="--pos:${h.pos};--small:${h.small}" decoding="async" draggable="false"${next ? ' loading="lazy"' : ""}></div></${next ? "a" : "section"}>`;
   };
   /* the next opening slides up and becomes the page: the title keeps its place, the label leaves, the rest fades in */
   const fly = (from, e, done) => {
@@ -401,6 +401,53 @@ window.PortfolioCase = (() => {
     const ok = await copy(b.dataset.copy, b.parentElement), code = b.querySelector("code"); b.focus({ preventScroll: true });
     code.textContent = ok ? "Copied" : b.dataset.copy; b.closest(".book").querySelector(".k-said").textContent = ok ? `${b.dataset.copy} copied` : "";
     clearTimeout(b.t); b.t = setTimeout(() => { code.textContent = b.dataset.copy; }, 1600);
+  });
+  /* the prototype opens over the project page, in a slim bar of our own. Back steps through the prototype's pages, then closes; Close goes straight back to the project */
+  const icon = (size, d) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const view = (name, live, from) => {
+    const src = live.replace(/^https:\/\/robertazucena\.com\//, ""), box = document.createElement("dialog"), page = document.documentElement;
+    box.className = "pv"; box.setAttribute("aria-label", name + ", live prototype");
+    box.innerHTML = `<div class="pv-bar"><p>${name}</p><div class="pv-size" role="group" aria-label="Screen size"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">iPad</button><button type="button" aria-pressed="false">Mobile</button></div>
+      <div class="pv-do"><button type="button" class="pv-again" aria-label="Start again" title="Start again">${icon(22, "M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 4v4.5h-4.5")}</button><button type="button" class="pv-x" aria-label="Close" autofocus>${icon(16, "M5 5l14 14M19 5L5 19")}<span>Close</span></button></div></div><div class="pv-stage"><p role="status">Opening the prototype…</p></div>`;
+    const stage = box.querySelector(".pv-stage"), sizes = [...box.querySelectorAll(".pv-size button")];
+    new ResizeObserver(() => stage.style.setProperty("--fit", Math.min(1, (stage.clientHeight - 136) / 768, (stage.clientWidth - 80) / 1024))).observe(stage); /* the whole iPad stays in view */
+    let frame, step = 0, tip = 0, len, gone = false; /* step: how many moves into the prototype we are; tip: the furthest one */
+    const load = () => {
+      frame?.remove(); step = 0; box.classList.remove("on"); frame = document.createElement("iframe"); frame.title = name + " prototype"; frame.src = src; const f = frame; let first = true;
+      const ready = () => { box.classList.add("on");
+        try { const w = f.contentWindow; if (w.pvOn) return; w.pvOn = true; /* once for every page of the prototype. Opened as a file, the browser keeps us out: only the plain Close is left */
+          const h = w.history, push = h.pushState.bind(h), swap = h.replaceState.bind(h);
+          /* a page with no number is new: a real step if history grew, or if we had gone back; otherwise the prototype only swapped its address */
+          const mark = () => { if (h.state?.pv == null) { if (!first && (h.length !== len || step < tip)) tip = ++step; swap({ ...h.state, pv: step }, ""); } step = h.state.pv; len = h.length; first = false; };
+          h.pushState = (st, ...a) => { push({ ...st, pv: tip = ++step }, ...a); len = h.length; }; h.replaceState = (st, ...a) => swap({ ...st, pv: step }, ...a);
+          mark(); w.addEventListener("hashchange", mark); w.addEventListener("popstate", mark);
+          w.addEventListener("beforeunload", e => { if (gone) e.stopImmediatePropagation(); }, true); /* no "Leave site?" question on Close */
+          let own = false; const open = () => [...w.document.querySelectorAll("[role=dialog],dialog[open]")].some(d => d.getClientRects().length);
+          w.addEventListener("keydown", e => { if (e.key === "Escape") own = open(); }, true); /* Esc closes the prototype's own panel first */
+          w.addEventListener("keydown", e => { if (e.key === "Escape" && !own) close(); });
+        } catch {} };
+      /* show a page as soon as it can be read, not when its last picture is in */
+      const look = () => { if (gone || f !== frame) return; try { const d = f.contentDocument; if (d.URL !== "about:blank" && d.readyState !== "loading" && !f.contentWindow.pvOn) ready(); } catch {} setTimeout(look, 120); };
+      f.addEventListener("load", ready); stage.append(f); look();
+    };
+    /* one browser-run slide each way. The heavy parts wait for it: the prototype loads after the slide up, history tidies itself after the slide down */
+    const slide = (keys, ms, easing) => box.animate({ transform: keys }, { duration: matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : ms, easing, fill: "both" }).finished.catch(() => {});
+    const shut = back => { if (gone) return; gone = true; removeEventListener("popstate", left);
+      try { const w = frame.contentWindow; w.requestAnimationFrame = () => 0; w.document.getAnimations().forEach(a => a.pause()); } catch {} /* the prototype holds still, so the slide has the computer to itself */
+      slide(["none", "translateY(100%)"], 480, "cubic-bezier(.6,0,.2,1)").then(() => { box.close(); page.classList.remove("pv-open"); if (back) history.go(-step - 1); setTimeout(() => box.remove(), 300);
+        from.focus({ preventScroll: true, focusVisible: false }); /* Safari does not go back to the button by itself */ }); };
+    const left = () => shut(false), close = () => shut(true);
+    history.pushState({ pv: 1 }, ""); addEventListener("popstate", left);
+    box.addEventListener("cancel", e => { e.preventDefault(); close(); });
+    box.addEventListener("close", close); /* a browser may close it by itself on a second Esc */
+    box.querySelector(".pv-x").addEventListener("click", close);
+    box.querySelector(".pv-again").addEventListener("click", () => { if (step) history.go(-step); setTimeout(() => gone || load(), step ? 120 : 0); });
+    sizes.forEach((b, i) => b.addEventListener("click", () => { sizes.forEach(x => x.setAttribute("aria-pressed", x === b)); stage.className = "pv-stage" + ["", " ipad", " phone"][i]; }));
+    document.body.append(box); box.showModal(); slide(["translateY(100%)", "none"], 520, "cubic-bezier(.32,.72,0,1)").then(() => { if (gone) return; page.classList.add("pv-open"); load(); });
+  };
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest("a[data-view]"); if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || !window.HTMLDialogElement) return;
+    ev.preventDefault(); view(a.dataset.view, a.href, a);
   });
   return { has: e => !!KITS[e.slug], collage: e => !!KITS[e.slug]?.story, hero: e => !!KITS[e.slug]?.hero, opening, fly, body, mount }; /* collage: the new page in full, without the big viewer */
 })();
