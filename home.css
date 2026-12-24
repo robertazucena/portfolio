@@ -149,3 +149,13 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 /* open menu: nothing of the page shows through; in a sideways phone the links sit in two columns under the name */
 .mobile-menu{background:#fff}
 @media (max-height:500px){.mobile-menu{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;align-content:end;gap:4px 64px}}
+
+/* case pages on phones and tablets: the live link sits right after the progress bar */
+.toc-live{display:none}
+@media (max-width:1100px){
+  .toc.show{display:flex;gap:8px;max-width:calc(100vw - 2*var(--gutter))}
+  .toc .toc-pill{min-width:0;min-height:44px}.toc-pill .lb{min-width:0;overflow:hidden;text-overflow:ellipsis}.toc-pill>:not(.lb){flex:none}
+  .toc-live{display:flex;align-items:center;flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:6px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:0 20px 40px -18px rgba(15,17,19,.55);transition:scale .16s ease-out}
+  .toc-live:active{scale:.97}
+}
+@media (max-width:560px){.toc:has(.toc-live) .toc-pill{padding-inline:14px}.toc:has(.toc-live) .toc-pill .tn{display:none}.toc:has(.toc-live) .bar{width:28px}.toc-live{padding:0 13px;font-size:13px}}
