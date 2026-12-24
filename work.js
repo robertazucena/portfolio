@@ -141,7 +141,8 @@ window.PortfolioWork = ({ M }) => {
   const charity = `${each(3, i => `<span class="oc-p" style="--i:${i}">${pic("charity-" + i)}</span>`)}<span class="oc-l"><i></i>Charity</span>
     <span class="oc-t"><b>Give time.<br>Change lives.</b><span>${["Food from the Heart", "Kopi with seniors", "Coastal clean-up"].map((t, i) => `<u style="--i:${i}">${t}</u>`).join("")}</span></span>`;
 
-  const club = `${["pool", "lanterns", "court", "laps"].map((f, i) => `<span class="ac-pic" style="--i:${i}">${pic("ac-" + f)}</span>`).join("")}<b class="ac-year">1948</b>${pic("ac-logo", "ac-logo")}`;
+  /* like the Club's own opening: three cut-corner panels between two rules, each a photo ahead of the last */
+  const rooms = [["pool", 50], ["court", 48], ["lanterns", 72], ["laps", 56]], club = `${[0, 1, 2].map(p => `<span class="ac-room" style="--p:${p}">${rooms.map((_, i) => rooms[(i + p) % 4]).map(([f, x], i) => `<span class="ac-pic" style="--i:${i};--x:${x}%">${pic("ac-" + f)}</span>`).join("")}</span>`).join("")}${pic("ac-logo", "ac-logo")}`;
   const howely = `<svg viewBox="0 0 48 48"><path class="hw-p a" d="M10 10h6.5v28H10z"/><path class="hw-p b" d="M31.5 10H38v28h-6.5z"/><rect class="hw-box" x="18.5" y="18.5" width="11" height="11" rx="1.5"/></svg>`;
 
   /* Vocanic: a customer gets a real answer (lines from the site's own sample chat); the two dots of the brand's Ö are somebody typing */

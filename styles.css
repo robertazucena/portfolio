@@ -329,7 +329,7 @@
 
 /* preloader: name and short line (loader.js) */
 #loader{display:none}
-.js #loader{display:block;position:fixed;inset:0;z-index:90}
+.js #loader{display:block;position:fixed;inset:0;z-index:90;overflow:clip}
 .js #loader.done{pointer-events:none}
 /* left edge, and the name itself exactly halfway down; the small line sits above it and the bar below */
 .cl-in{position:absolute;top:47%;left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));right:var(--gutter)}
@@ -341,6 +341,20 @@
 .cl-still{animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
 .js.ready .nav .brand:has(.cl-still),.js.ready #work h2:has(.cl-still){animation:none!important;opacity:1!important;transform:none!important;translate:none!important;transition:none!important}
 .cl-wait{visibility:hidden}
+/* the drafting layer: grey guides, darker dimensions, one pen; drawn by loader.js */
+#loader .cl-board{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.cl-board :is(line,circle){fill:none;stroke:rgba(15,17,19,.2);stroke-dasharray:1;stroke-dashoffset:1;animation:cl-draw calc(var(--ms)*.4) cubic-bezier(.4,0,.2,1) calc(var(--d) + var(--ms)*var(--at)) forwards}
+.cl-board .v{stroke:rgba(15,17,19,.13)}.cl-board .d{stroke:rgba(15,17,19,.6)}.cl-board .p{fill:none;stroke:var(--ink);stroke-width:1}.cl-board .sq{stroke:rgba(15,17,19,.38)}
+.cl-board .c{stroke:rgba(15,17,19,.34);stroke-dasharray:14 4 2 4;stroke-dashoffset:0;opacity:0;animation-name:cl-show}
+.cl-board text{font:500 11px/1 var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums;opacity:0;animation:cl-show calc(var(--ms)*.15) linear calc(var(--d) + var(--ms)*var(--at)) forwards}
+#loader .cl-name{position:relative} /* the ink goes over the outline */
+#loader .cl-ghost{position:absolute;left:0;top:0;color:#fff!important;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.cl-board .k{fill:var(--mute)}.cl-board .s{font-size:10px}
+.cl-board .t{stroke:rgba(15,17,19,.45);stroke-width:5;stroke-dasharray:1 9;stroke-dashoffset:0;opacity:0;animation-name:cl-show}
+.cl-board .big{fill:none;stroke:var(--ink);stroke-width:1;opacity:1;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:cl-draw calc(var(--ms)*.6) cubic-bezier(.4,0,.2,1) calc(var(--d) + var(--ms)*var(--at)) forwards}
+.cl-board .f{stroke:rgba(15,17,19,.45)}.cl-board .a{fill:var(--ink);opacity:0;animation:cl-show calc(var(--ms)*.1) linear calc(var(--d) + var(--ms)*var(--at)) forwards}
+#loader .cl-ghost span{display:block}#loader .cl-hatch{position:absolute;inset:.14em 0 auto;-webkit-text-stroke:0;color:transparent;background:repeating-linear-gradient(135deg,rgba(15,17,19,.5) 0 1px,transparent 1px 5px);-webkit-background-clip:text;background-clip:text}
+@keyframes cl-draw{to{stroke-dashoffset:0}}@keyframes cl-show{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.js #loader{display:none!important}}
 
 /* the header never leaves between pages */
