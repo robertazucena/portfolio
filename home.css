@@ -107,7 +107,7 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 .pr-stage .pr-top p{margin:0;color:inherit;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em}.pr-top small{display:block;margin-top:3px;font-size:14px;font-weight:400;letter-spacing:0;color:#5f5668}
 .pr-set{display:flex;align-items:center;padding:4px;border-radius:6px;background:#F4EEF6}
 .pr-set output{min-width:2.6em;text-align:center;font-size:18px;font-weight:600}
-.pr-set button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:#fff;color:#5E2069;font:500 22px/1 inherit;font-family:inherit;cursor:pointer;transition:scale .16s ease-out,opacity .2s}
+.pr-set button{touch-action:manipulation;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:#fff;color:#5E2069;font:500 22px/1 inherit;font-family:inherit;cursor:pointer;transition:scale .16s ease-out,opacity .2s}
 .pr-set button:last-child{background:#7B2D8B;color:#fff}.pr-set button:active{scale:.94}.pr-set button:disabled{opacity:.4;cursor:default}
 .pr-bar{display:grid;grid-template-columns:124px 1fr 92px;align-items:center;gap:16px;height:48px;font-size:17px}
 .pr-bar em{height:20px;border-radius:3px;background:var(--c);transform-origin:0 50%;transition:transform .5s var(--ease)}
@@ -125,7 +125,7 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 .pr-steps h3 button:after{content:"";position:absolute;inset:0}
 .pr-steps h3 button:focus-visible{outline:none}.pr-steps li:has(button:focus-visible){outline:2px solid var(--ink);outline-offset:8px;border-radius:2px}
 .pr-steps :is(h3,p){transition:opacity .3s ease}.pr-steps li:not(.on):not(:hover) :is(h3,p){opacity:.62}
-@media (max-width:760px){
+@media (max-width:760px),(max-height:500px){
   #process .steps{row-gap:48px}#process .steps li{border-top:0;padding-top:0}
   .pr-stage{aspect-ratio:1/1.02;min-height:0;margin-bottom:6px}
   .pr-sheet{font-size:9.5px}.pr-r{grid-template-columns:20px 1.75fr repeat(4,1fr)}.pr-r>*{padding:0 5px}.pr-r>i{font-size:8px}
@@ -135,3 +135,17 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
   .pr-done img{object-position:57% 50%}
 }
 @media (prefers-reduced-motion:reduce){.pr-stage *,.pr-steps li:before{transition:none!important;animation:none!important}}
+
+/* fingers need about 44px: roomier links on touch screens, same look */
+@media (pointer:coarse){
+  .ch .act{min-height:44px}
+  .ch .v a,.pr-fig figcaption a,.nav .brand{display:inline-flex;align-items:center;min-height:44px}
+  .ch:has(.act,.v a){padding-block:18px}
+  .foot-index li{padding-block:0}.foot-links{gap:0}
+  .foot-index a,.foot-links a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}.foot-index a{min-width:44px}
+  .mobile-menu a{min-height:44px}
+  .intro .clients a,.intro li>a[data-case]{display:inline-flex;align-items:center;min-height:44px}
+}
+/* open menu: nothing of the page shows through; in a sideways phone the links sit in two columns under the name */
+.mobile-menu{background:#fff}
+@media (max-height:500px){.mobile-menu{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;align-content:end;gap:4px 64px}}

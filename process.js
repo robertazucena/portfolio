@@ -4,7 +4,7 @@
 (() => {
   const list = document.querySelector("#process .steps");
   if (!list) return;
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches, phone = matchMedia("(max-width:760px)");
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches, phone = matchMedia("(max-width:760px),(max-height:500px)");
   const CLOUDS = [["Oracle", "#8a3aa0"], ["AWS", "#eb6834"], ["Azure", "#2a78d6"], ["Google Cloud", "#1baf7a"]];
   const PRICES = [["VM instance, AMD", "8 vCPU, 32 GB RAM", "1", 274, 575, 521, 559], ["VM instance, Intel", "8 vCPU, 32 GB RAM", "1", 159, 620, 580, 610], ["GPU node, NVIDIA A100", "8 × A100 80 GB", "1", 23888, 80741, 78830, 81219], ["GPU node, NVIDIA H100", "8 × H100 80 GB", "1", 59520, 148800, 154752, 151180], ["Kubernetes virtual node", "Per node", "1", 181, 1062, 1167, 1053], ["Block storage", "Balanced performance", "1 TB", 43, 120, 115, 130], ["Object storage", "Standard tier", "1 TB", 25, 55, 61, 58], ["Internet egress", "Data transferred out", "10 TB", 994, 5417, 5167, 4888], ["Private line", "10 Gbps dedicated", "1", 949, 3101, 3240, 3080], ["MySQL HeatWave", "Managed, 2 replicas", "1", 1313, 3875, 4020, 3940]];
   // the monthly stack: Oracle's price, then what AWS, Azure and Google charge for each Oracle dollar
