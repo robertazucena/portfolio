@@ -310,3 +310,7 @@ a.avatar:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (max-width:600px){.compose-open{flex:1 0 auto;justify-content:center}.compose-go.is-again{flex:none}.compose-hero .compose-pin-tone{display:none}}
 @media (max-width:1100px){.compose-prompt .chip-pre{display:none}.compose-prompt .prompt-foot{gap:8px}}
 @media (max-width:600px){.compose-prompt .prompt-foot{gap:6px}.compose-prompt .btn-soft.is-set{padding:8px 10px}.compose-prompt .btn-soft.is-set svg{display:none}.compose-prompt .compose-open{padding:10px 12px}}
+.docs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start;padding-block:40px 64px}
+.docs-side{position:sticky;top:84px}
+.docs .code-block{overflow-x:auto}
+@media (max-width:900px){.docs{grid-template-columns:minmax(0,1fr);gap:20px}.docs-side{position:static;display:flex;overflow-x:auto;white-space:nowrap}.docs-side h4{display:none}}

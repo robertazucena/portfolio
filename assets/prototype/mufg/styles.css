@@ -1182,7 +1182,8 @@ video[data-vid]::-webkit-media-controls,video[data-vid]::-webkit-media-controls-
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (max-width:900px){
   .su{grid-template-columns:1fr}
-  .su__list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .loan i{padding-inline:7px}.loan i b{font-size:.72rem;letter-spacing:-.01em;text-overflow:clip}.loan .loan__me b{font-size:.9rem}
+  .su__list{flex-direction:row;justify-content:flex-start;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
   .su__list::-webkit-scrollbar{display:none}
   .su__tab{flex:0 0 auto;grid-template-columns:auto;padding:12px 16px}
   .su__tab .icon-tile{display:none}

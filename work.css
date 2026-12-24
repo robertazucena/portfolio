@@ -3,21 +3,26 @@
    Everything in a scene is sized in cqw, so 100cqw is the card's width: a wide card is 62.5cqw high, a square 100, a tall 125. */
 /* one line, balanced by the ink each logo carries (--h), not by equal heights: long wordmarks sit lower, marks sit taller */
 .logos{display:flex;align-items:center;gap:clamp(24px,3.6vw,52px);margin:0;padding:0;list-style:none}
-.logos li{flex:none}.logos img{--h:25;display:block;width:auto;height:calc(var(--h)*1px);filter:brightness(0);opacity:.5}
+.logos li{flex:none}.logos img{--h:25;display:block;width:auto;height:calc(var(--h)*var(--k,1.28)*1px);filter:brightness(0);opacity:.5}
 .logos img[src*=oracle]{--h:11}.logos img[src*=tata]{--h:10}.logos img[src*=great]{--h:30}.logos img[src*=grab]{--h:22}.logos img[src*=mufg]{--h:37;margin:0 -8px}
+/* the letters carry space on their left; pull the tagline back so its ink starts on the same line as the logos */
+.intro .intro-h{margin-left:-.035em}
 .intro .logos{max-width:none;margin-top:clamp(28px,3vw,44px)}
-@media (max-width:760px){.logos{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:22px 20px}}
+@media (min-width:901px){.logos li:has([src*=mufg]){margin-right:-18px}}
+@media (max-width:900px){.logos{--k:1.12;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:22px 20px}}
 
 /* More work: rows of small scenes. Every tile in a row is as tall as the next and as wide as its own shape (--a, dealt in work.js), so nothing is cropped */
 .x-grid{--u:calc(1.3vw + 12px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:var(--u);gap:0 24px;align-items:start;padding-top:clamp(32px,3.4vw,52px);transition:opacity .2s ease-out}
 .x-card{grid-column:var(--c)/span var(--s);grid-row:var(--y)/span 18}
 .x-card .work-link{display:block}
-.x{--mx:0;--my:0;--sans:var(--display);position:relative;display:block;overflow:hidden;isolation:isolate;container-type:inline-size;margin-bottom:18px;border-radius:16px;background:#ddd;box-shadow:0 30px 60px -40px rgba(15,17,19,.45);transition:scale .9s var(--ease)}
+.x{--mx:0;--my:0;--sans:var(--display);position:relative;display:block;overflow:hidden;isolation:isolate;container-type:inline-size;margin-bottom:18px;border-radius:6px;background:#ddd;box-shadow:0 30px 60px -40px rgba(15,17,19,.45);transition:scale .9s var(--ease)}
 .x-wide .x{aspect-ratio:16/10}.x-tall .x{aspect-ratio:.8}.x-square .x{aspect-ratio:1}
 .x img{display:block;max-width:none}.x :is(em,i,u,s){font-style:normal;text-decoration:none}
 .x *,.x *::before,.x *::after{animation-play-state:paused!important}
 .x.run *,.x.run *::before,.x.run *::after{animation-play-state:running!important}
 @media (hover:hover){.work-link:hover .x{scale:1.012}}
+.x>.x-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.1;translate:calc(var(--mx)*-.7cqw) calc(var(--my)*-.5cqw);transition:scale 1.8s var(--ease),translate .9s var(--ease)}.x.run>.x-photo{scale:1.03}
+@media (prefers-reduced-motion:reduce){.x>.x-photo{scale:1;translate:none;transition:none}}
 .x-name{overflow-wrap:anywhere;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:clamp(20px,1.6vw,25px);font-weight:500;line-height:1.15;letter-spacing:-.03em}
 .x-line{display:block;max-width:32em;margin-top:6px;font-size:15px;line-height:1.45;color:var(--ink-2)}
 .x-res{display:block;margin-top:8px;font-size:15px;line-height:1.4;font-weight:500;color:var(--ink)}
@@ -51,7 +56,19 @@
 .em-mail em{margin-left:3cqw;padding:1.7cqw 2.4cqw;border-radius:1cqw;background:#17191c;color:#fff;font-size:max(11px,2cqw);line-height:1}
 
 /* ---------- Great Eastern: 9s, Sentron Ops' console. In the window 100cqw is the page's width ---------- */
-.x-great-eastern-claims{background:#283691}
+.x-great-eastern-claims{background:#14161b}
+.gc-beam{position:absolute;inset:0;border-right:2px solid #fff;background:linear-gradient(270deg,rgba(255,255,255,.4),rgba(255,255,255,0) 20%);opacity:0;animation:gc-beam 11s infinite both}
+@keyframes gc-beam{0%,4%{transform:translateX(-101%);opacity:1;animation-timing-function:cubic-bezier(.45,0,.3,1)}30%{transform:none;opacity:1}33%,100%{transform:none;opacity:0}}
+.gc-mark{position:absolute;left:58cqw;top:42cqw;width:23cqw;height:17cqw;border-radius:6px;box-shadow:0 0 0 2px #fff;animation:gc-mark 11s infinite both}
+.gc-mark b{position:absolute;right:-2px;bottom:calc(100% + 2.2cqw);padding:1.8cqw 2.6cqw;border-radius:6px;background:#fff;color:#0F1113;font:500 max(13px,3.7cqw)/1.1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+@keyframes gc-mark{0%,27%{opacity:0;transform:scale(1.14);animation-timing-function:cubic-bezier(.16,1,.3,1)}35%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+.gc-now{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;height:max(48px,14cqw);overflow:hidden;border-radius:6px;background:#fff;color:#0F1113;font:500 max(14px,3.9cqw)/1.2 var(--display);letter-spacing:-.02em}
+.gc-now>*{position:absolute}.gc-now>:is(span,b){inset:0 4.4cqw;display:flex;align-items:center;justify-content:space-between;font-weight:500;white-space:nowrap}
+.gc-now>span{opacity:0;animation:gc-step 11s calc(var(--i)*1.9s) infinite backwards}.gc-now>b{animation:gc-end 11s infinite both}.gc-now em{font-size:max(20px,6.4cqw);letter-spacing:-.04em;color:#003da5}
+.gc-now>i{left:0;bottom:0;width:100%;height:3px;background:#003da5;transform-origin:0 0;animation:gc-bar 11s linear infinite both}
+@keyframes gc-step{0%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.16,1,.3,1)}3%,14.5%{opacity:1;transform:none}17%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes gc-end{0%,52%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.16,1,.3,1)}56%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@keyframes gc-bar{0%{transform:scaleX(0)}52%,100%{transform:none}}
 /* 9cqw clear on the left, top and bottom: the card is 125cqw tall, the window .651 of its own width */
 .ge-win{position:absolute;left:9cqw;top:9cqw;width:164.4cqw;container-type:inline-size;translate:calc(var(--mx)*-.7cqw) calc(var(--my)*-.7cqw);transition:translate .9s var(--ease)}
 .ge-pane{display:block;position:relative;overflow:hidden;border-radius:1.4cqw 0 0 1.4cqw;background:#fff;box-shadow:0 4cqw 8cqw -3cqw rgba(5,10,40,.6)}
@@ -145,7 +162,7 @@
 
 /* ---------- Greed: the car, the word and the floor are in the film ---------- */
 .x-greed{background:#4a4c4c;color:#fff}
-.gd-film{display:block;width:100%;height:100%;object-fit:cover}
+.x-greed .film{display:block;width:100%;height:100%;object-fit:cover}
 
 /* ---------- Aurora: 14s, day then night ---------- */
 .x-aurora-airlines{background:linear-gradient(100deg,#d6dce3,#f3f5f7 45%,#cfd6de);color:#1a2b4a}
@@ -306,11 +323,25 @@
 
 /* ---------- Real interfaces (work.js: lap, win, phones). Each project keeps its own colours behind the frame ---------- */
 .x-sulyap{background:linear-gradient(100deg,#d6dce3,#f3f5f7 45%,#cfd6de)}
-.x-on-engineers{background:#0a1220}
+.x-on-engineers{background:#0a1220;color:#fff}
+.x-on-engineers::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(10,18,32,.5),rgba(10,18,32,.72))}
+.on-plot{position:absolute;z-index:2;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5}.on-plot .w{stroke:rgba(255,255,255,.75);stroke-width:2.5}
+.on-plot g{fill:#f5891d;stroke:none;animation:on-a 12s infinite both}.on-plot .b{animation-name:on-b}
+.on-cur{position:absolute;z-index:2;inset:0;border-right:2px solid #1fae8e;opacity:0;animation:on-cur 12s linear infinite both}
+.on-say{position:absolute;z-index:3;left:5cqw;bottom:5cqw;display:grid;align-items:end}.on-say b{grid-area:1/1;font:500 max(20px,5.4cqw)/1.08 var(--display);letter-spacing:-.04em}
+.on-say b:first-child{opacity:0;animation:on-s1 12s infinite both}.on-say b+b{animation:on-s2 12s infinite both}
+@keyframes on-cur{0%,3%{transform:translateX(-101%);opacity:1}27%{transform:none;opacity:1}27.1%,30%{transform:translateX(-101%);opacity:1}54%{transform:none;opacity:1}56%,100%{transform:none;opacity:0}}
+@keyframes on-a{0%,3%{clip-path:inset(0 100% 0 0);opacity:1;animation-timing-function:linear}27%,95%{clip-path:inset(0);opacity:1}99%,100%{clip-path:inset(0);opacity:0}}
+@keyframes on-b{0%,30%{clip-path:inset(0 100% 0 0);opacity:1;animation-timing-function:linear}54%,95%{clip-path:inset(0);opacity:1}99%,100%{clip-path:inset(0);opacity:0}}
+@keyframes on-s1{0%{opacity:0;transform:translateY(12px)}4%,53%{opacity:1;transform:none}56%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes on-s2{0%,56%{opacity:0;transform:translateY(12px);animation-timing-function:cubic-bezier(.16,1,.3,1)}62%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
 .x-clubvivre{background:#0f0e1a;color:#fff}
+/* Clubvivre's own menu font, also used on its case page */
+@font-face{font-family:"Bona Nova";font-style:normal;font-weight:400;font-display:swap;size-adjust:88%;src:url(assets/prototype/clubvivre/fonts/bona-nova-latin.woff2) format("woff2")}
+@font-face{font-family:"Bona Nova";font-style:italic;font-weight:400;font-display:swap;size-adjust:88%;src:url(assets/prototype/clubvivre/fonts/bona-nova-italic-latin.woff2) format("woff2")}
 .cv-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv-t{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:2.4cqw;padding:0 10cqw;background:rgba(15,14,26,.5);text-align:center;font-family:"Instrument Serif",Georgia,serif}
-.cv-t b{font-weight:400;font-size:14cqw;line-height:1;letter-spacing:-.02em}.cv-t em{color:#ffc9b3}
+.cv-t{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:2.4cqw;padding:0 10cqw;background:rgba(15,14,26,.5);text-align:center;font-family:"Bona Nova",Georgia,serif}
+.cv-t b{font-weight:400;font-size:14cqw;line-height:1;letter-spacing:-.02em}.cv-t em{color:#ffc9b3;font-style:italic}
 .cv-t>span{font-size:max(15px,4.6cqw);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
 .x-kahera{background:#4a60e0}
 .x-aztec{background:radial-gradient(90% 70% at 80% 10%,#2f6bff,transparent 70%),#0a1f66}

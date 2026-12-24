@@ -8,7 +8,7 @@
 <meta name="author" content="Robert Azucena">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://robertazucena.com/">
-<meta name="theme-color" content="#F5F6F7">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 
 <!-- share previews -->
@@ -42,9 +42,10 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=202612121800">
-<link rel="stylesheet" href="work.css?v=202612241030">
-<link rel="stylesheet" href="home.css?v=202612241030">
+<link rel="stylesheet" href="styles.css?v=202612241942">
+<link rel="stylesheet" href="work.css?v=202612241942">
+<link rel="stylesheet" href="home.css?v=202612241942">
+<link rel="stylesheet" href="case.css?v=202612241942">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -421,54 +422,13 @@
 </script>
 </head>
 <body>
-<div id="loader" aria-hidden="true">
-  <i class="ld-crop tl"></i><i class="ld-crop tr"></i><i class="ld-crop bl"></i><i class="ld-crop br"></i>
-  <div class="ld-top"><span class="ld-brand"><span class="mono-mark">Ra</span>Portfolio</span><span class="ld-clock">Singapore <span class="num" id="ldClock">--:--</span></span></div>
-  <div class="ld-c">
-    <span class="ld-name">Robert <span class="it">Azucena</span></span>
-    <div class="ld-row"><div class="ld-bar"><i id="ldBar"></i></div><span class="ld-pct"><span class="num" id="ldNum">0</span><small>%</small></span></div>
-    <span class="ld-cap">Senior UX &amp; Product Design Lead</span>
-  </div>
-</div>
-<script>
-/* loader: an artboard with crop marks; the name rises word by word from a mask, the hairline fills with
-   progress. script.js drives #ldNum, #ldBar, .ld-name and .ld-cap; this only splits the name and sets the clock. */
-(function () {
-  var ld = document.getElementById("loader"); if (!ld) return;
-  var name = ld.querySelector(".ld-name"), clock = document.getElementById("ldClock");
-  try { clock.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Singapore" }).format(new Date()); } catch (e) {}
-  /* wrap each word in a mask so it can rise in on its own beat */
-  var split = function () {
-    if (name.querySelector(".ld-w")) return;
-    var k = 0, walk = function (el) {
-      Array.prototype.slice.call(el.childNodes).forEach(function (n) {
-        if (n.nodeType === 1) return walk(n);
-        if (n.nodeType !== 3) return;
-        var f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (w) {
-          if (!w) return;
-          if (/^\s+$/.test(w)) return f.appendChild(document.createTextNode(" "));
-          var m = document.createElement("span"), s = document.createElement("span");
-          m.className = "ld-wm"; s.className = "ld-w"; s.style.setProperty("--k", k++); s.textContent = w;
-          m.appendChild(s); f.appendChild(m);
-        });
-        n.parentNode.replaceChild(f, n);
-      });
-    };
-    walk(name);
-  };
-  try { new MutationObserver(split).observe(name, { childList: true }); } catch (e) {}
-  split();
-})();
-</script>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+<div id="loader" data-kind="home" aria-hidden="true"><div class="cl-in"><span class="cl-cap"></span><span class="cl-name"></span><span class="cl-bar"><i></i></span></div></div>
+<div id="bg" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="#home" data-sec="home" aria-label="Robert Azucena, home">
-      <span class="mono-mark">Ra</span>
-      <span>Robert Azucena<small>Senior UX &amp; Product Design Lead</small></span>
+    <a class="brand" href="#home" data-sec="home">
+      <span>Robert Azucena <small>Senior UX &amp; Product Design Lead</small></span>
     </a>
     <nav class="pill" aria-label="Primary">
       <a href="#work" data-sec="work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
@@ -477,8 +437,8 @@
       <a href="#experience" data-sec="experience"><span class="roll"><span>Experience</span><span aria-hidden="true">Experience</span></span></a>
     </nav>
     <div class="nav-r">
-      <a class="btn" href="#contact" data-sec="contact"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let’s talk</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+      <a class="txt talk" href="#contact" data-sec="contact" aria-label="Let’s talk" title="Let’s talk"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9A4.5 4.5 0 0 1 21 8.5v4a4.5 4.5 0 0 1-4.5 4.5H12l-4.5 3.5V17A4.5 4.5 0 0 1 3 12.5v-4A4.5 4.5 0 0 1 7.5 4Z"/><path class="dot" d="M8.5 10.5h.01"/><path class="dot" d="M12 10.5h.01"/><path class="dot" d="M15.5 10.5h.01"/></svg></a>
+      <button class="txt menu-btn" id="menuBtn" aria-expanded="false"><span>Menu</span><span>Close</span></button>
     </div>
   </div>
 </header>
@@ -502,9 +462,9 @@
       <li><img src="assets/logos/oracle.svg" alt="Oracle" width="135" height="17"></li>
       <li><img src="assets/logos/changi.webp" alt="Changi Airport Group" width="126" height="34"></li>
       <li><img src="assets/logos/great-eastern.svg" alt="Great Eastern" width="89" height="34"></li>
-      <li><img src="assets/logos/tata-motors.svg" alt="Tata Motors" width="157" height="16"></li>
-      <li><img src="assets/logos/mufg.svg" alt="MUFG" width="140" height="50"></li>
       <li><img src="assets/logos/grab.png" alt="Grab" width="79" height="30"></li>
+      <li><img src="assets/logos/mufg.svg" alt="MUFG" width="140" height="50"></li>
+      <li><img src="assets/logos/tata-motors.svg" alt="Tata Motors" width="157" height="16"></li>
     </ul>
     <div class="intro-foot">
       <dl class="facts">
@@ -599,9 +559,9 @@
       <li><a href="#contact" data-sec="contact">Let’s talk</a></li>
     </ul>
     <div class="foot-links">
-      <a href="https://www.linkedin.com/in/robertazucena" target="_blank" rel="noopener">LinkedIn →</a>
+      <a href="https://www.linkedin.com/in/robertazucena" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a>
       <a href="mailto:robertazucena@gmail.com">Email</a>
-      <a href="#home" data-sec="home">Back to top →</a>
+      <a href="#home" data-sec="home">Back to top <span class="up" aria-hidden="true">→</span></a>
     </div>
   </div>
   <div class="foot-row">
@@ -642,8 +602,10 @@
     <p>Contact: <a href="mailto:robertazucena@gmail.com">robertazucena@gmail.com</a></p>
   </section>
 </noscript>
-<script src="work.js?v=202612241030"></script>
-<script src="script.js?v=202612241030"></script>
-<script src="sound.js?v=202612121830"></script>
+<script src="work.js?v=202612241942"></script>
+<script src="case-kits.js?v=202612241942"></script><script src="case.js?v=202612241942"></script>
+<script src="loader.js?v=202612241942"></script>
+<script src="script.js?v=202612241942"></script>
+<script src="sound.js?v=202612241942"></script>
 </body>
 </html>

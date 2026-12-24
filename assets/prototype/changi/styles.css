@@ -486,7 +486,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
-  .bar-in { grid-template-columns: auto 1fr; row-gap: 0; }
+  .bar-in { grid-template-columns: auto 1fr; row-gap: 2px; padding-top: 10px; }
   .tabs { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; }
   .tabs::-webkit-scrollbar { display: none; }
   .bar-side { justify-content: flex-end; }
@@ -570,9 +570,15 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .oracle-logo { width: 64px; }
   .brand { gap: 6px; }
   .seg select { max-width: 118px; padding: 6px 26px 6px 10px; font-size: 12.5px; background-position: right 10px center; }
-  .bar-in { column-gap: 10px; }
-  .bar-side { gap: 6px; }
-  .theme-btn { width: 28px; height: 28px; }
+  .bar-in { column-gap: 10px; grid-template-columns: auto minmax(0, 1fr); }
+  .bar-side { gap: 6px; min-width: 0; }
+  .seg, .seg select { min-width: 0; }
+  .theme-btn { width: 28px; height: 28px; flex: none; }
+}
+@media (max-width: 370px) {
+  .changi-logo { width: 78px; }
+  .oracle-logo { width: 56px; }
+  .wl-table tr { column-gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

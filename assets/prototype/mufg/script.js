@@ -577,6 +577,7 @@
         t.classList.remove('is-active'); if (j === i) { void t.offsetWidth; t.classList.add('is-active'); }
         t.setAttribute('aria-selected', String(i === j));
       });
+      const list = tabs[i].parentElement; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' }); /* phones: keep the open tab in sight */
       panels.forEach((p, j) => { p.classList.toggle('is-active', i === j); p.setAttribute('aria-hidden', String(i !== j)); });
     };
     const auto = cycle(root, tabs.length, MS, set);

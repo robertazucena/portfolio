@@ -7,7 +7,7 @@
   let on = true;
   try { on = localStorage.getItem(KEY) !== "off"; } catch (e) {}
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
-  let unlocked = false, ctx = null, master = null, ui = null, amb = null, lastHover = 0, lastHoverEl = null;
+  let unlocked = false, ctx = null, sleep = 0, master = null, ui = null, amb = null, lastHover = 0, lastHoverEl = null;
 
   const audio = () => {
     if (!ctx) {
@@ -22,6 +22,7 @@
       amb = ctx.createGain(); amb.gain.value = 0.0001; amb.connect(master);
       ctx.onstatechange = () => { if (ctx.state === "running") ambStart(); };
     }
+    clearTimeout(sleep);
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
   };
@@ -60,11 +61,11 @@
   // Unlock audio on the very first gesture (Safari/iOS need a sound started inside it).
   const unlock = () => {
     unlocked = true;
-    const c = audio(); if (!c) return;
+    GESTURES.forEach((t) => removeEventListener(t, unlock, true));
+    const c = on && audio(); if (!c) return;
     if (c.resume) c.resume().then(ambStart, () => {});
     const b = c.createBufferSource(); b.buffer = c.createBuffer(1, 1, 22050); b.connect(c.destination); b.start(0);
     ambStart();
-    GESTURES.forEach((t) => removeEventListener(t, unlock, true));
   };
   GESTURES.forEach((t) => addEventListener(t, unlock, true));
 
@@ -76,7 +77,6 @@
     open:  () => { tone(440, { d: 0.12, v: 0.25 }); tone(660, { d: 0.16, v: 0.25, at: 0.07 }); },
     close: () => { tone(660, { d: 0.12, v: 0.25 }); tone(440, { d: 0.16, v: 0.25, at: 0.07 }); },
     success: () => { tone(784, { d: 0.14, v: 0.25 }); tone(1047, { d: 0.14, v: 0.25, at: 0.08 }); tone(1319, { d: 0.3, v: 0.25, at: 0.16 }); },
-    tick: (p) => tone(520 + p * 6, { d: 0.05, v: 0.12, type: "triangle" }),
     arrive: () => { [261.63, 392.0, 523.25, 659.25].forEach((f, i) => tone(f, { d: 1.4, v: 0.16, at: i * 0.09 })); whoosh(true); },
     page: () => whoosh(true),
     back: () => whoosh(false),
@@ -126,6 +126,7 @@
     clearInterval(ambTimer); ambTimer = null;
     amb.gain.cancelScheduledValues(ctx.currentTime);
     amb.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4);
+    sleep = setTimeout(() => ctx.suspend(), 1500); // let go of the audio device once the fade is done
   };
   document.addEventListener("visibilitychange", () => (document.hidden ? ambStop() : ambStart()));
 
@@ -168,21 +169,14 @@
   // Keyboard: Escape closes things.
   addEventListener("keydown", (e) => { if (e.key === "Escape") play("close"); });
 
-  /* Preloader: a rising tick every 10% of the count, then a soft open chord as it lifts.
-     Chrome only lets a page play sound once the visitor has clicked or pressed a key, so on a
-     first visit this stays silent; it plays when the browser already allows sound. */
-  const ld = document.getElementById("loader"), ldNum = document.getElementById("ldNum");
+  /* Preloader: a soft open chord as it lifts. Chrome only lets a page play sound once the visitor has clicked
+     or pressed a key, so on a first visit this stays silent. */
+  const ld = document.getElementById("loader");
   if (ld) {
-    let step = -1;
-    if (ldNum) new MutationObserver(() => {
-      const p = parseInt(ldNum.textContent, 10) || 0, k = Math.floor(p / 10);
-      if (k > step) { step = k; play("tick", p); }
-    }).observe(ldNum, { childList: true, characterData: true, subtree: true });
     let wasDone = ld.classList.contains("done");
     new MutationObserver(() => {
       const done = ld.classList.contains("done");
       if (done && !wasDone) play("arrive");
-      if (!done && wasDone) step = -1; // loader runs again on a route change
       wasDone = done;
     }).observe(ld, { attributes: true, attributeFilter: ["class"] });
   }
@@ -192,13 +186,11 @@
 
   // Nav switch.
   const btn = document.createElement("button");
-  btn.id = "soundBtn"; btn.type = "button"; btn.className = "sound-btn";
+  btn.id = "soundBtn"; btn.type = "button"; btn.className = "txt sound-btn";
   const paint = () => {
     btn.setAttribute("aria-pressed", String(on));
     btn.setAttribute("aria-label", on ? "Sound on, turn off" : "Sound off, turn on");
-    btn.title = on ? "Sound on" : "Sound off";
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>' +
-      (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>' : '<path d="m16 9 5 6"/><path d="m21 9-5 6"/>') + "</svg>";
+    btn.textContent = on ? "Sound on" : "Sound off";
   };
   btn.addEventListener("click", () => {
     on = !on;

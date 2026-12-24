@@ -2,12 +2,26 @@
 html:not(.at-work) :is(.x-card.wk,#workCount,.on-work),html.at-work :is(.all-work,.on-home){display:none}
 html.at-work #home>section:not(#work,#contact){display:none}
 html.at-work #work{padding-top:clamp(120px,13vw,180px)}
-.btn.big{padding:15px 34px;font-size:17px}
+.btn.big{padding:15px 34px;font-size:17px}@media (max-width:600px){.btn.big{padding:15px 24px}#case .case-pos{display:none}}
 .all-work{display:flex;justify-content:center;margin-top:clamp(64px,7vw,112px)}
 
 /* video: a stand-in until the film is made; put the <video> inside .reel-f */
-.reel-f{display:grid;place-items:center;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#d9dde1;color:var(--ink-2);font-size:clamp(15px,1.3vw,18px)}
+.reel-f{display:grid;place-items:center;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#d9dde1;color:var(--ink-2);font-size:clamp(15px,1.3vw,18px)}
 .reel-f>*{grid-area:1/1}.reel-f video{width:100%;height:100%;object-fit:cover}
 
 .say{max-width:21em;font-size:clamp(1.75rem,3.9vw,3.5rem);font-weight:500;line-height:1.14;letter-spacing:-.04em;color:var(--mute);text-wrap:pretty}
 .say b{font-weight:500;color:var(--ink)}
+/* the opening fills the screen: headline at the top, role and button on the bottom edge */
+.intro{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:max(clamp(24px,3.4vw,48px),env(safe-area-inset-bottom))}
+.intro .intro-foot{margin-top:auto;padding-top:clamp(32px,5vh,56px)}
+/* "See selected work" lands on the top of this section, with room above its heading (the scroll stops 70px above #featured) */
+html:not(.at-work) #work{position:relative;padding-top:clamp(120px,18vh,190px)}
+html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
+
+/* "Let's talk" in the header: a speech bubble whose dots type on hover */
+.nav a.txt.talk{place-content:center;width:44px;height:44px;padding:0;margin-right:-12px;color:var(--ink)}
+.nav a.txt.talk:after{left:11px;right:11px;bottom:4px}
+.talk svg{display:block}
+.talk .dot{stroke-width:2.1}
+@media (prefers-reduced-motion:no-preference){.talk:is(:hover,:focus-visible) .dot{animation:talk-dot .9s var(--ease) infinite both}.talk .dot:nth-of-type(3){animation-delay:.12s}.talk .dot:nth-of-type(4){animation-delay:.24s}}
+@keyframes talk-dot{0%,60%,100%{transform:none}30%{transform:translateY(-2.5px)}}

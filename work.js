@@ -10,9 +10,15 @@ window.PortfolioWork = ({ M }) => {
   const email = `<span class="em-brief"><small>Your brief</small><b><u>A warm thank-you</u><u>to our Q3 customers</u></b><i>Write it</i></span>
     <span class="em-mail"><span class="em-b" style="--i:0">${pic("email-win", "", 1)}</span><b class="em-b" style="--i:1">We couldn’t have done it without you.</b><span class="em-b em-t" style="--i:2"><i></i><i></i><i></i></span><em class="em-b" style="--i:3">Read the full story →</em></span>`;
 
-  /* Great Eastern: Sentron Ops' console (monarch-live, cards.js) with the real worklist in it; the steps and sums are the ones its own screens show */
-  const claims = `<span class="ge-win"><span class="ge-pane"><i></i><img src="assets/posters/great-eastern-claims-1.webp" alt="" loading="lazy" decoding="async" draggable="false"><span class="ge-scan"></span></span></span>
-    <span class="ge-feed">${[["Photos checked", "10 images", "a"], ["Damage found", "Left headlight, S$280", "b"], ["Estimate ready", "S$400 in total", "c"]].map(([t, d, c], i) => `<span class="${c}" style="--i:${i}"><i></i><b>${t}</b><small>${d}</small></span>`).join("")}</span>`;
+  /* Great Eastern: the case study's own check on a real photo. A beam reads it, the crack is marked, three steps run, and the cost arrives */
+  const claims = `${pic("photo-great-eastern-claims", "x-photo")}<span class="gc-beam"></span><span class="gc-mark"><b>Microcrack 91%</b></span>
+    <span class="gc-now">${["Photo Processing", "Damage Area Identification", "Cost and Part Estimation"].map((t, i) => `<span style="--i:${i}">${t}</span>`).join("")}<b>Right headlight<em>S$120</em></b><i></i></span>`;
+
+  /* ON Engineers: the plot from their home page over a live substation. Two sweeps along the 50 Hz wave; the pulses of a fault gather on its slopes */
+  const roll = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(7), bell = () => (roll() + roll() + roll() - 1.5) / 1.5;
+  const pulses = n => each(n, i => { const up = i % 2, x = (up ? .17 : .67) + bell() * .08, a = .1 + Math.abs(bell()) * .26; return `<circle cx="${(x * 1000).toFixed(0)}" cy="${(330 + (up ? -a : a) * 625).toFixed(0)}" r="4"/>`; });
+  const listen = `${pic("photo-on-engineers", "x-photo")}<svg class="on-plot" viewBox="0 0 1000 625"><path d="M0 330H1000M250 90V570M500 90V570M750 90V570"/><path class="w" d="M0 330L20 304L40 279L60 255L80 231L100 210L120 190L140 172L160 157L180 145L200 135L220 129L240 125L260 125L280 129L300 135L320 145L340 157L360 172L380 190L400 210L420 231L440 255L460 279L480 304L500 330L520 356L540 381L560 405L580 429L600 450L620 470L640 488L660 503L680 515L700 525L720 531L740 535L760 535L780 531L800 525L820 515L840 503L860 488L880 470L900 450L920 429L940 405L960 381L980 356L1000 330"/><g>${pulses(46)}</g><g class="b">${pulses(80)}</g></svg><i class="on-cur"></i>
+    <span class="on-say"><b>Listening.</b><b>Fault found.<br>Power still on.</b></span>`;
 
   /* Changi: Halyard's laptop (monarch-live, .lg-mb) with the real console on it. White covers slide off so the charts draw themselves,
      and the cursor opens ROI, then the Optimizer. The screens are the case study's own posters. */
@@ -126,9 +132,8 @@ window.PortfolioWork = ({ M }) => {
   const steady = `${["morning", "lunch", "dinner", "midnight"].map((t, i) => `<span class="sd-sky" style="--i:${i}">${pic("st-" + t)}</span>`).join("")}<span class="sd-arc"><i></i></span>
     <span class="sd-say">${["Good morning, Sarah.", "Time for a proper meal.", "The day slows down.", "Rested, mostly."].map((t, i) => `<b style="--i:${i}">${t}</b>`).join("")}</span>`;
 
-  /* Greed: the car turns by itself; and with a mouse, only while you hover. A film of the scene: its 72 rendered angles, with five more filled in
-     between each two (14 s, 30 pictures a second) */
-  const greed = `<video class="gd-film" src="assets/work/greed-spin.mp4" poster="assets/work/greed-spin.webp" muted loop playsinline preload="none" tabindex="-1"></video>`;
+  /* Greed: the car turns all the time, at one speed (the case study's film, 60 pictures a second) */
+  const greed = `<video class="film" src="assets/case/greed-turn.mp4" poster="assets/case/greed-turn.webp" muted loop playsinline preload="none" tabindex="-1"></video>`;
 
   /* Aurora: the window shade goes up on the day, and later on the night */
   const aurora = `<span class="au-win"><span class="au-v">${pic("aurora-day")}${pic("aurora-night", "n")}</span><i class="au-shade"></i></span><span class="au-say"><b>Singapore</b><i></i><b>Tokyo</b></span>`;
@@ -158,69 +163,74 @@ window.PortfolioWork = ({ M }) => {
   const win = (f, [x, y, w, h], dx, dy) => `<span class="ui-win"><span class="ui-pane"><i></i>${shot(f)}</span><span class="ui-lift" style="--x:${x};--y:${y};--w:${w};--h:${h};--dx:${dx}cqw;--dy:${dy}cqw">${shot(f)}</span></span>`;
   const phones = f => `<span class="ph-b">${pic(`ph-${f}-1`)}</span><span class="ph-a"><span>${pic(`ph-${f}-0`)}${pic(`ph-${f}-2`)}</span></span>`;
 
+  /* A photo from the case study, where it says more than a drawn frame would: it settles into place as it comes in */
+  const photo = slug => pic(`photo-${slug}`, "x-photo");
+
   /* slug: [shape, scene, one line, result]. A result is a number Robert has confirmed, or one already on the case study. */
   const SHOW = {
-    "oracle-ai-email": ["wide", email, "Say what the email is for, and an on-brand one builds itself.", "100+ emails made, 1–2 days saved on each"],
-    "great-eastern-claims": ["tall", claims, "AI reads the damage photos, so people can decide faster.", "~67% faster claim reviews"],
+    "oracle-ai-email": ["wide", photo("oracle-ai-email"), "Say what the email is for, and an on-brand one builds itself.", "100+ emails made, 1–2 days saved on each"],
+    "great-eastern-claims": ["square", claims, "AI reads the damage photos, so people can decide faster.", "~67% faster claim reviews"],
     "oracle-customer-moments": ["square", moments, "Personal cards that help teams stay close to their customers.", "~66% of the sales team uses it"],
-    "changi-oracle-cloud": ["wide", changi, "Cloud cost and capacity that follow the airport’s passengers.", "Helped move the deal to its next stage"],
+    "changi-oracle-cloud": ["wide", photo("changi-oracle-cloud"), "Cloud cost and capacity that follow the airport’s passengers.", "Helped move the deal to its next stage"],
     "grab-employee-portal": ["square", grab, "Scattered tools, news and tasks, brought to one front door.", "~73% less time finding things"],
-    "oracle-autonomous-db": ["square", adb, "A database that repairs itself, shown instead of explained.", "30% faster time to first insight"],
-    "tata-motors-ai": ["tall", tata, "Ask in plain language, and get the right AI model back.", "Helped move the deal to its next stage"],
+    "oracle-autonomous-db": ["wide", photo("oracle-autonomous-db"), "A database that repairs itself, shown instead of explained.", "30% faster time to first insight"],
+    "tata-motors-ai": ["wide", photo("tata-motors-ai"), "Ask in plain language, and get the right AI model back.", "Helped move the deal to its next stage"],
     "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific."],
-    sulyap: ["wide", lap("sulyap-0", "sulyap-3", 43.3, 16), "Philippine news in short briefs, each linked to its source."],
+    sulyap: ["wide", photo("sulyap"), "Philippine news in short briefs, each linked to its source."],
     kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English."],
     courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps."],
     steady: ["wide", steady, "Your health in one calm view that follows the time of day."],
-    "on-engineers": ["wide", win("on-engineers-1", [606, 337, 240, 158], -4, -6), "Fault detection for live power equipment, made clear."],
+    "on-engineers": ["wide", listen, "Fault detection for live power equipment, made clear."],
     greed: ["wide", greed, "An electric hypercar you can turn, light and question."],
     "aurora-airlines": ["tall", aurora, "A long-haul airline designed around the night."],
     howely: ["square", howely, "One parcel carries you from port to porch."],
     "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen."],
     clubvivre: ["square", clubvivre, "Book a private chef, and the menu comes with them."],
     vocanic: ["square", vocanic, "A social agency built on one idea: people answer when brands listen."],
-    aztec: ["tall", phones("aztec"), "Digital finance that explains every fee before you tap."],
-    nowhere: ["wide", nowhere, "Homes ranked by your week, not by their price."],
+    aztec: ["tall", photo("aztec"), "Digital finance that explains every fee before you tap."],
+    nowhere: ["wide", photo("nowhere"), "Homes ranked by your week, not by their price."],
     "oracle-charity": ["tall", charity, "Find a cause and sign up to volunteer in two taps."],
     "helion-energy": ["wide", helio, "One day of sunlight, from the roof to the peso saved."]
   };
-  /* one loose collage on 12 columns. A block is six cards: first column, columns, row (steps of --u, work.css), drift against the scroll.
-     The home page shows the first block; the Work page carries on with the same block, mirrored every other time, and closes on five.
-     The first block ends on a wider card, so everything after it starts 5 rows later. */
-  const BLOCK = [[1, 7, 1, .1], [9, 4, 5, -.13], [2, 4, 24, .16], [7, 6, 33, -.08], [1, 6, 48, .1], [9, 3, 57, .05]], END = [[1, 7, 1, .1], [9, 4, 5, -.13], [1, 4, 30, .1], [5, 4, 34, .04], [9, 4, 31, -.1]], STEP = 74;
+  /* one loose collage on 12 columns. A block is five or six cards: first column, columns, row (steps of --u, work.css), drift against the scroll.
+     The home page shows the first block; the Work page carries on, mirrored every other time. AT is the row each block starts on; a card with
+     a row below 1 climbs into the space the block above leaves free on its side. */
+  const FIRST = [[1, 7, 1, .1], [9, 4, 6, -.13], [2, 4, 24, .16], [7, 6, 30, -.08], [1, 5, 49, .06], [9, 4, 54, .05]],
+    BLOCK = [[1, 7, 1, .1], [9, 4, 3, -.13], [2, 4, 24, .16], [7, 6, 33, -.08], [1, 5, 51, .06], [9, 4, 57, .05]],
+    TIGHT = [[1, 7, 1, .1], [9, 4, -5, -.1], [1, 5, 24, .16], [7, 6, 25, -.08], [1, 5, 47, .06], [8, 5, 47, .05]],
+    END = [[1, 7, 1, .1], [9, 4, -6, -.1], [1, 4, 25, .1], [5, 4, 29, .04], [9, 4, 22, -.1]], PLAN = [FIRST, TIGHT, BLOCK, END], AT = [0, 75, 141, 221];
   const ROWS = [
-    ["oracle-ai-email", "great-eastern-claims", "oracle-customer-moments", "changi-oracle-cloud", "mufg-asia-pacific", "grab-employee-portal"],
-    ["sulyap", "tata-motors-ai", "courtly", "steady", "on-engineers", "oracle-autonomous-db"],
+    ["oracle-ai-email", "great-eastern-claims", "oracle-customer-moments", "oracle-autonomous-db", "mufg-asia-pacific", "grab-employee-portal"],
+    ["changi-oracle-cloud", "courtly", "tata-motors-ai", "on-engineers", "sulyap", "steady"],
     ["greed", "kahera", "howely", "american-club", "nowhere", "aurora-airlines"],
     ["helion-energy", "oracle-charity", "clubvivre", "vocanic", "aztec"]
   ];
-  const CARDS = ROWS.flatMap((row, b) => row.map((slug, i) => { const [c, s, y, z] = !b && i === 5 ? [9, 4, 57, .05] : (row.length < 6 ? END : BLOCK)[i]; return [slug, b % 2 ? 14 - c - s : c, s, y + b * STEP + (b && 5), z, b > 0]; }));
+  const CARDS = ROWS.flatMap((row, b) => row.map((slug, i) => { const [c, s, y, z] = PLAN[b][i]; return [slug, b % 2 ? 14 - c - s : c, s, y + AT[b], z, b > 0]; }));
 
   /* the case studies follow the same order */
   const order = CARDS.map(c => c[0]);
   M.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
   const by = Object.fromEntries(M.map(e => [e.slug, e]));
 
+  /* the Autonomous Database case study shows this scene too (case.js) */
+  window.adScene = x => {
+    x.innerHTML = adb; neuro(x); x.querySelector(".ad-net").pauseAnimations(); if (still) return;
+    new IntersectionObserver(([e]) => play(x, e.isIntersecting)).observe(x); if (hovers) pointer(x);
+  };
+
   const card = ([slug, c, s, y, z, wk]) => {
     const e = by[slug], [shape, scene, line, result] = SHOW[slug];
     return `<article class="work x-card x-${shape}${wk ? " wk" : ""} rv" style="--c:${c};--s:${s};--y:${y}"><a class="work-link" href="#${slug}" data-case="${slug}" data-z="${z}">
       <span class="x x-${slug}" aria-hidden="true">${scene}</span>
-      <h3 class="x-name">${e.title}<span class="w-view" aria-hidden="true">Open <i>↗</i></span></h3><span class="x-line">${line}</span>${result ? `<span class="x-res">${result}</span>` : ""}<span class="x-tags">${(/^Concept/.test(e.status) || e.client === "Concept project") && !/Concept/.test(e.sector) ? "Concept · " : ""}${e.sector}</span></a></article>`;
+      <h3 class="x-name">${e.title}<span class="w-view" aria-hidden="true">Open <i>→</i></span></h3><span class="x-line">${line}</span>${result ? `<span class="x-res">${result}</span>` : ""}<span class="x-tags">${(/^Concept/.test(e.status) || e.client === "Concept project") && !/Concept/.test(e.sector) ? "Concept · " : ""}${e.sector}</span></a></article>`;
   };
 
   const work = $("#work"), grid = $("#workGrid"), wide = matchMedia("(min-width:1101px)");
-  /* Greed's film: up to speed in .7 s, and it rolls to a stop over 1.1 s, on one of the rendered angles (one every .2 s) */
   const hovers = matchMedia("(hover:hover)").matches;
-  const drive = (film, on) => {
-    cancelAnimationFrame(film.raf); if (on) { if (film.paused) film.playbackRate = .1; film.play().catch(() => {}); } else if (film.paused) return;
-    const from = film.playbackRate, t0 = performance.now(), ms = on ? 700 : 1100;
-    const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = k * k * (3 - 2 * k); film.playbackRate = Math.max(on ? .1 : .25, from + ((on ? 1 : 0) - from) * e); if (k < 1 || (!on && film.currentTime % .2 > .04)) film.raf = requestAnimationFrame(step); else if (!on) { film.pause(); film.currentTime = Math.round(film.currentTime * 5) / 5 + .005; } };
-    film.raf = requestAnimationFrame(step);
-  };
   const play = (x, on) => {
     x.classList.toggle("run", on); if (on && x.matches(".x-oracle-autonomous-db") && !x.neuro) neuro(x); const v = x.querySelector(".ad-net");
     if (v) { on ? v.unpauseAnimations() : v.pauseAnimations(); x.neuro?.(on); }
-    const film = x.querySelector("video"); if (film) { film.muted = true; film.preload = "auto"; if (film.matches(".cv-film")) { if (on) film.play().catch(() => {}); else film.pause(); } else if (!on || !hovers) drive(film, on); }
+    const film = x.querySelector("video"); if (film) { film.muted = true; film.preload = "auto"; if (on) film.play().catch(() => {}); else film.pause(); }
   };
   const io = still ? null : new IntersectionObserver(es => es.forEach(e => {
     play(e.target, e.isIntersecting && e.intersectionRatio > .2);
@@ -237,8 +247,6 @@ window.PortfolioWork = ({ M }) => {
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
 
   const pointer = x => {
-    const film = !still && x.querySelector(".gd-film"), card = x.closest("a");
-    if (film) { card.addEventListener("pointerenter", () => drive(film, true)); card.addEventListener("pointerleave", () => drive(film, false)); }
     x.addEventListener("pointermove", e => {
       const r = x.getBoundingClientRect(), px = (e.clientX - r.left) / r.width;
       x.style.setProperty("--mx", (px * 2 - 1).toFixed(3)); x.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
