@@ -13,13 +13,13 @@ window.PortfolioCase = (() => {
       intro: ["An AI-powered dashboard that brings claim intake, review and resolution into one place.", "It shows claims teams live volumes, status and AI results, so they know which cases to handle first."],
       shots: [{ bit: "check" }, ["toycar", "A small red model car"], { phone: "phone-index", alt: "The claims control room on a phone", pale: 1 }, ["laptop", "A claims adjuster opening a claim on a laptop"]],
       story: [
-        ["The challenge", ["Suspicious claims were hard to spot in long queues across four claim types. Assessors needed AI to point at what matters, not decide for them."], "tablet", ["tab-claims", "The vehicle worklist, with a status on every claim"]],
-        ["How I worked", ["I mapped each claim type’s journey and the evidence assessors check, then designed how AI scores and reasons appear.", "I prototyped all 11 pages for stakeholder demos, and refined the wording so flags felt helpful, not alarming."], "wide", ["imac", "The claims control room on a desktop screen, on a tidy wooden desk", "50% 0%", "46% 0%"]],
+        ["The challenge", ["Suspicious claims were hard to spot in long queues across four claim types. Assessors needed AI to point at what matters, not decide for them."], "tablet", ["tab-claims", "The vehicle worklist, with a status on every claim", "The vehicle worklist, with a status on every claim"]],
+        ["How I worked", ["I mapped each claim type’s journey and the evidence assessors check, then designed how AI scores and reasons appear.", "I prototyped all 11 pages for stakeholder demos, and refined the wording so flags felt helpful, not alarming."], "wide", ["imac", "The claims control room on a desktop screen, on a tidy wooden desk", "50% 0%", "46% 0%", "The claims control room, one of the 11 pages"]],
         ["One claims portal", ["Queues sorted by risk, one worklist for each claim type, and AI flags that explain themselves."], "tablets", [
           [["tab-homeowners", "Homeowners worklist"], ["tab-index", "Claims control room"], ["tab-reports", "Reports and analytics"]],
           [["tab-ai-progress", "AI assessment running"], ["tab-ai-results", "AI results with estimated costs"], ["tab-claim-detail", "Claim detail with evidence photos"], ["tab-building-owners", "Building owners worklist"]],
           [["tab-manufacturers", "Manufacturers worklist"], ["tab-final-report", "Final report"], ["tab-settings", "Settings"]]]],
-        ["AI assessment", ["Damage is found part by part, with how serious it is, how sure the AI is, and what the repair should cost."], "pair", [{ photo: "head", alt: "A car headlight", pos: "42% 50%", bit: "find" }, { phone: "phone-ai-results", alt: "AI results on a phone" }]],
+        ["AI assessment", ["Damage is found part by part, with how serious it is, how sure the AI is, and what the repair should cost."], "pair", [{ photo: "head", alt: "A car headlight", pos: "42% 50%", bit: "find", cap: "What the AI found, and how sure it is" }, { phone: "phone-ai-results", alt: "AI results on a phone", cap: "Each damaged part, with its repair cost" }]],
         ["Type and colour", ["One typeface does everything. Great Eastern Blue marks the main action, and quiet greys let the claims stand out."], "tiles"],
         ["What changed", ["Explainability is a UX problem. The words around an AI score decide whether people act on it.", "<b>Claim reviews are about 67% faster.</b>"], "pair", [{ phone: "phone-claims", alt: "The vehicle worklist on a phone", pale: 1, cap: "Anomalies visible at queue level instead of buried in documents" }, { bit: "types", cap: "One consistent workflow across four claim types" }]]],
       chip: [".chip", "active"],
@@ -133,10 +133,13 @@ window.PortfolioCase = (() => {
   const laptop = (e, o) => `<span class="k-lap"><span>${pic(e, o.shot, o.alt)}</span><i></i></span>`;
   /* the big picture under each part of a story page */
   const cut = (e, o) => `<figure class="rv"><div class="s-sq${o.pale ? " pale" : ""}">${o.phone ? phone(e, o.phone, o.alt) : o.photo ? pic(e, o.photo, o.alt).replace("<img", `<img style="object-position:${o.pos}"`) : ""}${o.bit ? bit(e, o.bit) : ""}</div>${o.cap ? `<figcaption>${o.cap}</figcaption>` : ""}</figure>`;
+  const under = cap => `<div class="s-cap rv">${cap}</div>`; /* one line under a big picture, saying what it shows */
+  /* the contents list reads the same on every project; the headings stay each project's own */
+  const CONTENTS = { tablets: "The screens", pair: "Up close" }, inList = (t, kind) => t === "What changed" ? t : CONTENTS[kind] || t;
   const MEDIA = {
-    tablet: (e, [n, alt]) => `<div class="s-tab rv">${pic(e, n, alt)}</div>`,
+    tablet: (e, [n, alt, cap]) => `<div class="s-tab rv">${pic(e, n, alt)}</div>${under(cap)}`,
     tablets: (e, rows) => `<div class="s-rows rv">${rows.map(r => `<div>${r.map(([n, alt]) => `<span class="s-tab">${pic(e, n, alt)}</span>`).join("")}</div>`).join("")}</div>`,
-    wide: (e, [n, alt, pos, small]) => `<div class="s-wide k-pic">${pic(e, n, alt).replace("<img", `<img style="--pos:${pos};--small:${small}"`)}</div>`,
+    wide: (e, [n, alt, pos, small, cap]) => `<div class="s-wide k-pic">${pic(e, n, alt).replace("<img", `<img style="--pos:${pos};--small:${small}"`)}</div>${under(cap)}`,
     /* MUFG's own silk wave, drawn live */
     wave: (e, line) => `<div class="s-wide s-wave k-pic"><div><canvas aria-hidden="true"></canvas><p>${line}</p></div></div>`,
     pair: (e, l) => `<div class="s-pair">${l.map(o => cut(e, o)).join("")}</div>`,
@@ -148,7 +151,7 @@ window.PortfolioCase = (() => {
     return `<div class="kase v2" style="--kb:${k.main};--kt:${k.tint};--kp:${k.pale || "#DCE7FB"};--kf:${k.stack || `'${k.family}'`}">
     <section class="k-intro"><div class="rv">${k.intro.map(p => `<p>${p}</p>`).join("")}</div><dl class="rv">${[["Role", e.role], ["Delivered", e.deliverables], ["Status", e.status], ...(WON[e.slug] ? [] : [["Experience", window.WORK_LINES[e.slug]]])].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></section>
     <div class="s-shots">${k.shots.map(o => `<div class="rv${o.pale ? " pale" : ""}${o.scene ? " s-scene" : ""}"${o.scene ? ' aria-hidden="true"' : ""}>${o.scene ? "" : o.bit ? bit(e, o.bit) : o.phone ? phone(e, o.phone, o.alt) : pic(e, ...o)}</div>`).join("")}</div>
-    ${k.story.map(([t, ps, kind, o]) => `<section class="s-part" data-toc="${t}"><h2 class="k-h rv">${t}</h2>${ps.map(p => `<p class="rv">${p}</p>`).join("")}${MEDIA[kind](e, o)}</section>`).join("")}</div>`;
+    ${k.story.map(([t, ps, kind, o], i) => `<section class="s-part" data-toc="${inList(t, kind)}"><h2 class="k-h rv">${t}</h2>${ps.map(p => `<p class="rv">${p}</p>`).join("")}${MEDIA[kind](e, o)}</section>${i === 1 ? CaseFlow.html(e.slug) : ""}`).join("")}</div>`;
   };
   const win = (e, n, alt, over = "") => `<span class="k-win"><i aria-hidden="true"></i><span class="k-shot">${pic(e, n, alt)}${over}</span></span>`;
   /* the ways to show a feature; a project picks its own mix, so no two on a page look alike */
@@ -306,6 +309,7 @@ window.PortfolioCase = (() => {
     });
     const k = root.querySelector(".kase") && KITS[root.querySelector(".k-live").dataset.slug];
     if (k?.font && !document.getElementById("kf-" + k.family)) document.head.insertAdjacentHTML("beforeend", `<link id="kf-${k.family}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${k.font}&display=swap">`);
+    if (root.querySelector(".fl") && !document.getElementById("kf-hand")) document.head.insertAdjacentHTML("beforeend", '<link id="kf-hand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600&display=swap">'); /* the handwriting on the flow */
     k?.faces?.forEach(([n, u, w]) => { const f = new FontFace(n, `url(${new URL(root.querySelector(".k-live").dataset.base + u, document.baseURI)})`, { weight: w }); document.fonts.add(f); f.load().catch(() => {}); });
     document.documentElement.classList.remove("k-dark");
     const bands = ".k-ch,.k-end,.k-s3,.s-wide", dark = new IntersectionObserver(es => es.forEach(x => { x.target.dark = x.isIntersecting; document.documentElement.classList.toggle("k-dark", [...root.querySelectorAll(bands)].some(b => b.dark)); }), { rootMargin: "-50% 0px" });
