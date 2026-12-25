@@ -59,14 +59,12 @@ window.PortfolioCase = (() => {
   const wave = cv => {
     const ctx = cv.getContext("2d"), N = 70; let W, H, raf = 0, on = false;
     const draw = t => {
-      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
       const step = Math.max(6, W / 160), amp = H * .1, g = ctx.createLinearGradient(0, 0, W, 0);
-      [[0, "rgba(150,0,0,0)"], [.3, "rgba(230,0,0,.8)"], [.62, "rgba(255,40,35,1)"], [.85, "rgba(255,170,150,1)"], [1, "rgba(255,236,230,1)"]].forEach(s => g.addColorStop(...s));
-      ctx.strokeStyle = ctx.fillStyle = g; ctx.lineWidth = 1.4;
-      const y = (x, s, k) => { const u = x / W, open = .35 + .65 * Math.pow(Math.sin(u * 3.2 + t * .3 + 1.7) * .5 + .5, 1.5); return H * .68 + Math.sin(u * 2.3 + t * .22) * amp + Math.sin(u * 5.1 + t * .37 + 1.3) * amp * .35 - u * H * .16 + s * H * .4 * open + Math.sin(u * 4.2 + k * .11 + t * .5) * H * .018 * (.5 + Math.abs(s)); };
-      const line = (s, k) => { for (let x = -step; x <= W + step; x += step) ctx.lineTo(x, y(x, s, k)); };
-      ctx.globalAlpha = .38; ctx.beginPath(); line(-.42, 0); for (let x = W + step; x >= -step; x -= step) ctx.lineTo(x, y(x, .42, N)); ctx.fill();
-      for (let k = 0; k < N; k++) { const s = k / (N - 1) - .5; ctx.globalAlpha = .3 * (1 - Math.abs(s) * 1.1); ctx.beginPath(); line(s, k); ctx.stroke(); }
+      [[0, "rgba(230,0,0,0)"], [.3, "rgba(230,0,0,.55)"], [.62, "rgba(230,0,0,1)"], [1, "rgba(204,0,0,1)"]].forEach(s => g.addColorStop(...s));
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+      const y = (x, s, k) => { const u = x / W, open = .35 + .65 * Math.pow(Math.sin(u * 3.2 + t * .3 + 1.7) * .5 + .5, 1.5); return H * .62 + Math.sin(u * 2.3 + t * .22) * amp + Math.sin(u * 5.1 + t * .37 + 1.3) * amp * .35 - u * H * .16 + s * H * 1.15 * open + Math.sin(u * 4.2 + k * .11 + t * .5) * H * .018 * (.5 + Math.abs(s)); };
+      for (let k = 0; k < N; k++) { const s = k / (N - 1) - .5; ctx.globalAlpha = .5 * Math.pow(Math.cos(s * Math.PI), 1.6); ctx.beginPath(); for (let x = -step; x <= W + step; x += step) ctx.lineTo(x, y(x, s, k)); ctx.stroke(); }
     };
     const loop = now => { raf = 0; if (!on || !cv.isConnected) return; draw(now / 1000); raf = requestAnimationFrame(loop); };
     new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(raf ? performance.now() / 1000 : 2.5); }).observe(cv);

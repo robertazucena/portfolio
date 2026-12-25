@@ -87,15 +87,15 @@ n n 0 1 People know|what they need,|not where it is`,
       flow: `a s 0 0 A company|needs a bank
 b p 1 0 What’s New @B
 c q 2 0 Here for|what?
-d p 3 0 Our Services:|pick one @A
+d p 3 0 Our Services:|open one @A
 e p 3 1 Sustainability:|three pillars
-f p 4 0 See how|it works
-g e 5 0 Find the office|in your city
+f p 4 0 Find the office|in your city
+g e 5 0 Five questions,|then send
 n n 0 1 Five clear|places to go,|not fifty links`,
-      links: "a>b, b>c, c>d Loans, c>e Impact, d>f, f>g, e>g",
-      A: ["Our Services", `t 16 25 MUFG\nk 400 9 64 26 Menu\nv 0 44 480 44\nh 16 78 What we can do\nl 16 92 170 2\nk 16 126 150 34 Lending\nc 16 168 150 30 Cash\nc 16 206 150 30 Trade\nc 16 244 150 30 Collateral\nb 184 126 280 156\nh 200 154 Lending\nl 200 168 200 2\nt 200 214 One loan, shared\nk 200 226 100 38 MUFG\nc 306 226 44 38 A\nc 356 226 44 38 B\nc 406 226 44 38 C`],
-      B: ["What’s New", `t 14 28 MUFG\nk 144 12 42 24\nf 0 44 200 230\nh 14 96 Asia’s|sustainability|journey\nl 14 164 150 3\nc 14 210 130 28 Our services\nb 14 288 172 50\nl 26 304 140 2\nb 14 348 172 52\nl 26 364 140 2`],
-      notes: ["Show the loan as a shared bar, then explain it", "Red means MUFG, or the next step", "The promise opens the site"]
+      links: "a>b, b>c, c>d Loans, c>e Impact, d>f, e>f, f>g",
+      A: ["Our Services", `t 16 25 MUFG\nl 150 20 40 1\nl 206 20 40 1\nl 262 20 40 1\nk 390 9 74 26 Contact\nv 0 44 480 44\nh 16 80 Four services\nl 16 94 190 2\nv 16 122 220 122\nt 16 143 Lending\nl 16 156 180 2\nv 16 182 220 182\nt 16 204 Cash\nt 206 204 +\nv 16 217 220 217\nt 16 239 Trade\nt 206 239 +\nv 16 252 220 252\nt 16 274 Collateral\nt 206 274 +\np 244 64 220 220`],
+      B: ["What’s New", `t 14 30 MUFG\nl 162 20 24 2\nv 0 44 200 44\nh 14 82 Asia’s|sustainability|journey\nl 14 150 160 2\nk 14 178 130 28 Our services\nc 14 214 130 28 Our story\nz M0 330C50 280 90 340 200 262\nz M0 340C50 292 90 350 200 276\nz M0 350C50 304 90 360 200 290\nv 14 368 186 368\nl 14 380 150 1`],
+      notes: ["One service open at a time, with a photo of the work", "Red means MUFG, or the next step", "The promise opens the site"]
     },
     "grab-employee-portal": {
       say: "One front door in the morning, then the shortest way to the right card.",
