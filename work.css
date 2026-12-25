@@ -241,15 +241,15 @@
 @keyframes ct-u2{0%,51%{opacity:0}53%,94%{opacity:1}96%,100%{opacity:0}}
 
 /* ---------- The American Club ---------- */
-.x-american-club{background:linear-gradient(#001e62,#001e62) 33.5% 0/1px 100% no-repeat,linear-gradient(#001e62,#001e62) 66.5% 0/1px 100% no-repeat,#fff}
-.ac-room{--sc:2.6cqw;position:absolute;left:calc(6cqw + var(--p)*31cqw);top:23cqw;width:26cqw;height:34cqw;overflow:hidden;background:#16305f;-webkit-mask:radial-gradient(circle at 0 0,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent calc(var(--sc) - .5px),#000 calc(var(--sc) + .5px)) 100% 100%/51% 51% no-repeat}
-.ac-room[style*="--p:1"]{left:35cqw;top:17cqw;width:30cqw;height:40cqw}
-.ac-pic{position:absolute;inset:0;animation:ac-pic 16s linear calc(var(--i)*4s + var(--p)*.18s - .8s) infinite both}
-.ac-pic:not([style*="--i:0"]){opacity:0}
+.x-american-club{background:#fff}
+.ac-pic{position:absolute;left:0;right:0;top:16cqw;height:44cqw;overflow:hidden}
+.ac-pic:not([style*=":0"]){opacity:0}
+.ac-pic{animation:ac-pic 16s linear calc(var(--i)*4s - .8s) infinite both}
 @keyframes ac-pic{0%{opacity:0}5%,25%{opacity:1}30%,100%{opacity:0}}
-.ac-pic img{width:100%;height:100%;object-fit:cover;object-position:var(--x) 50%;animation:ac-in 16s linear calc(var(--i)*4s + var(--p)*.18s - .8s) infinite both}
-@keyframes ac-in{0%{scale:1}30%,100%{scale:1.08}}
-.x .ac-logo{position:absolute;left:50%;top:3.6cqw;width:21cqw;margin-left:-10.5cqw}
+.ac-pic img{width:100%;height:100%;object-fit:cover;animation:ac-pan 16s linear calc(var(--i)*4s - .8s) infinite both}
+@keyframes ac-pan{0%{scale:1.16;translate:4% 0}30%,100%{scale:1.16;translate:-4% 0}}
+.ac-year{position:absolute;inset:-1px;display:grid;place-items:center;padding-top:13cqw;background:#fff;color:#000;mix-blend-mode:screen;font:600 43cqw/1 var(--display);letter-spacing:-.07em;text-indent:-.05em}
+.x .ac-logo{position:absolute;left:50%;top:5cqw;width:21cqw;margin-left:-10.5cqw}
 
 /* ---------- Nowhere: three places (--s, 30cqw apart); every home moves between them at 33% and 62% ---------- */
 .x-nowhere{background:#faf8f3;color:#242421}

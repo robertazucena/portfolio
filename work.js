@@ -141,8 +141,7 @@ window.PortfolioWork = ({ M }) => {
   const charity = `${each(3, i => `<span class="oc-p" style="--i:${i}">${pic("charity-" + i)}</span>`)}<span class="oc-l"><i></i>Charity</span>
     <span class="oc-t"><b>Give time.<br>Change lives.</b><span>${["Food from the Heart", "Kopi with seniors", "Coastal clean-up"].map((t, i) => `<u style="--i:${i}">${t}</u>`).join("")}</span></span>`;
 
-  /* like the Club's own opening: three cut-corner panels between two rules, each a photo ahead of the last */
-  const rooms = [["pool", 50], ["court", 48], ["lanterns", 72], ["laps", 56]], club = `${[0, 1, 2].map(p => `<span class="ac-room" style="--p:${p}">${rooms.map((_, i) => rooms[(i + p) % 4]).map(([f, x], i) => `<span class="ac-pic" style="--i:${i};--x:${x}%">${pic("ac-" + f)}</span>`).join("")}</span>`).join("")}${pic("ac-logo", "ac-logo")}`;
+  const club = `${["pool", "lanterns", "court", "laps"].map((f, i) => `<span class="ac-pic" style="--i:${i}">${pic("ac-" + f)}</span>`).join("")}<b class="ac-year">1948</b>${pic("ac-logo", "ac-logo")}`;
   const howely = `<svg viewBox="0 0 48 48"><path class="hw-p a" d="M10 10h6.5v28H10z"/><path class="hw-p b" d="M31.5 10H38v28h-6.5z"/><rect class="hw-box" x="18.5" y="18.5" width="11" height="11" rx="1.5"/></svg>`;
 
   /* Vocanic: a customer gets a real answer (lines from the site's own sample chat); the two dots of the brand's Ö are somebody typing */
@@ -176,23 +175,24 @@ window.PortfolioWork = ({ M }) => {
     "grab-employee-portal": ["square", grab, "Scattered tools, news and tasks, brought to one front door.", "~73% less time finding things"],
     "oracle-autonomous-db": ["wide", photo("oracle-autonomous-db"), "A database that repairs itself, shown instead of explained.", "~30% faster time to first insight"],
     "tata-motors-ai": ["wide", photo("tata-motors-ai"), "Ask in plain language, and get the right AI model back.", "Helped move the deal to its next stage"],
-    "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific.", "5 pages, designed and built by one person"],
-    sulyap: ["wide", photo("sulyap"), "Philippine news in short briefs, each linked to its source.", "One place for national, regional and government news"],
-    kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English.", "Sales and estimated profit, with nothing to add up"],
-    courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps.", "4 steps from choosing a date to paying"],
-    steady: ["wide", steady, "Your health in one calm view that follows the time of day.", "1 tap to the AI companion, from any page"],
-    "on-engineers": ["wide", listen, "Fault detection for live power equipment, made clear.", "8 field cases, each with its own evidence"],
-    greed: ["wide", greed, "An electric hypercar you can turn, light and question.", "Concept, renders, motion, sound and code by one person"],
-    "aurora-airlines": ["tall", aurora, "A long-haul airline designed around the night.", "25+ screens, designed and tested for day and night"],
-    howely: ["square", howely, "One parcel carries you from port to porch.", "A list of services that follows you to the booking form"],
-    "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen.", "13 pages, designed and built"],
-    clubvivre: ["square", clubvivre, "Book a private chef, and the menu comes with them.", "Nothing charged until the chef accepts"],
-    vocanic: ["square", vocanic, "A social agency built on one idea: people answer when brands listen.", "1 page that sounds like a conversation"],
-    aztec: ["tall", photo("aztec"), "Digital finance that explains every fee before you tap.", "8 money terms put into plain English"],
-    nowhere: ["wide", photo("nowhere"), "Homes ranked by your week, not by their price.", "3 homes compared side by side on daily life"],
-    "oracle-charity": ["tall", charity, "Find a cause, and see the year colleagues gave.", "2 taps to join a volunteering morning"],
-    "helion-energy": ["wide", helio, "One day of sunlight, from the roof to the peso saved.", "From a bill to a free assessment in 3 short steps"]
+    "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific.", "A better banking experience, calm and simple on every screen"],
+    sulyap: ["wide", photo("sulyap"), "Philippine news in short briefs, each linked to its source.", "Catch up on every region from one place"],
+    kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English.", "See how the store is doing today, with nothing to add up"],
+    courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps.", "Pick a date and a court, pay, and go play"],
+    steady: ["wide", steady, "Your health in one calm view that follows the time of day.", "Ask the AI companion a question from any page"],
+    "on-engineers": ["wide", listen, "Fault detection for live power equipment, made clear.", "Follow a fault from the first signal to the evidence"],
+    greed: ["wide", greed, "An electric hypercar you can turn, light and question.", "Pick your finish, then build your own viewing pass"],
+    "aurora-airlines": ["tall", aurora, "A long-haul airline designed around the night.", "Search, book and board, by day or by night"],
+    howely: ["square", howely, "One parcel carries you from port to porch.", "Tick the services you need, and they follow you to the booking form"],
+    "american-club": ["wide", club, "A members’ club since 1948, with its life on the first screen.", "Plan a dinner, a swim or a day out with the kids"],
+    clubvivre: ["square", clubvivre, "Book a private chef, and the menu comes with them.", "Fine dining, brought home to your own table"],
+    vocanic: ["square", vocanic, "A social agency built on one idea: people answer when brands listen.", "Word of mouth marketing"],
+    aztec: ["tall", photo("aztec"), "Digital finance that explains every fee before you tap.", "Look up money jargon and get plain English back"],
+    nowhere: ["wide", photo("nowhere"), "Homes ranked by your week, not by their price.", "Pin work, school and family, and see which home fits"],
+    "oracle-charity": ["tall", charity, "Find a cause, and see the year colleagues gave.", "Sign up for a volunteering morning in two taps"],
+    "helion-energy": ["wide", helio, "One day of sunlight, from the roof to the peso saved.", "Enter your monthly bill, and see the solar system it needs"]
   };
+  window.WORK_LINES = Object.fromEntries(Object.entries(SHOW).map(([slug, show]) => [slug, show[3]])); /* the project pages say the same line (case.js) */
   /* one loose collage on 12 columns. A block is five or six cards: first column, columns, row (steps of --u, work.css), drift against the scroll.
      The home page shows the first block; the Work page carries on, mirrored every other time. AT is the row each block starts on; a card with
      a row below 1 climbs into the space the block above leaves free on its side. */

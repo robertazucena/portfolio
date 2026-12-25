@@ -34,7 +34,8 @@ window.Loader = (() => {
      The whole sheet is drawn on arrival; between pages only the guides, the outline and the width */
   const INK = { sheet: .28, quick: .5 }, INKED = "cubic-bezier(.5,0,.2,1)"; /* the last part of the time is the inking */
   const NS = "http://www.w3.org/2000/svg", board = document.createElementNS(NS, "svg"), ghost = document.createElement("span"); board.setAttribute("class", "cl-board"); ghost.className = "cl-name cl-ghost"; name.before(board, ghost);
-  const draft = (html, ms, delay, live, sheet) => {
+  const draft = (html, ms, delay, live, sheet, on = { name, board, ghost }) => {
+    const { name, board, ghost } = on;
     let when; const part = (from, pace) => { when = at => +(from + at * pace).toFixed(3); }; /* the order of work: sheet, guides, outline, dimensions, ink */
     const wrap = name.parentElement.getBoundingClientRect(), css = getComputedStyle(name), text = name.firstChild, g = document.createElement("canvas").getContext("2d");
     ghost.style.cssText = name.style.cssText + `;width:${name.offsetWidth}px`; ghost.innerHTML = `<span>${html}</span>` + (sheet ? `<span class="cl-hatch">${html}</span>` : "");
@@ -43,10 +44,10 @@ window.Loader = (() => {
     while ((n = walk.nextNode())) for (let i = 0; i < n.data.length; i++) { if (!n.data[i].trim()) continue; R.setStart(n, i); R.setEnd(n, i + 1); const b = R.getBoundingClientRect(); letters.push({ c: n.data[i], l: b.left - wrap.left, r: b.right - wrap.left, base: b.top - wrap.top + rise }); }
     if (!letters.length) return;
     const lines = [...new Set(letters.map(a => Math.round(a.base)))], left = Math.min(...letters.map(a => a.l)), right = Math.max(...letters.map(a => a.r)), w = right - left, first = lines[0], last = lines[lines.length - 1], f = v => Math.round(v) + .5;
-    const size = Math.round(parseFloat(css.fontSize)), gut = parseFloat(getComputedStyle(name.parentElement).right), room = innerWidth - wrap.left - right, edge = innerWidth - 2 * wrap.left, count = letters.length;
+    const size = Math.round(parseFloat(css.fontSize)), gut = parseFloat(getComputedStyle(name.parentElement).right) || wrap.left, room = innerWidth - wrap.left - right, edge = innerWidth - 2 * wrap.left, count = letters.length;
     /* the sheet: a border inside the page margin, under the header */
     const x0 = f(gut / 2 - wrap.left), x1 = f(innerWidth - gut / 2 - wrap.left), y0 = f(document.getElementById("nav").offsetHeight - wrap.top), y1 = f(innerHeight - gut / 2 - wrap.top), wide = innerWidth > 700;
-    const chain = sheet && lines.length === 1 && size >= 48, dim = f(last + capH * .34 + 44), all = dim + (chain ? 30 : 0), side = f(right + 26), sq = last - first + capH * 2.1;
+    const chain = sheet && lines.length === 1 && size >= 48, dim = f(last + capH * .34 + (on.gap || 44)), all = dim + (chain ? 30 : 0), side = f(right + 26), sq = last - first + capH * 2.1;
     const L = (x1, y1, x2, y2, c, at) => `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1" style="--at:${when(at)}"/>`;
     const T = (x, y, t, at, c = "", a = "start") => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}" style="--at:${when(at)}">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`;
     const head = (x, y, dx, dy, at) => `<path class="a" d="M${x} ${y}l${dx * 7 + dy * 2} ${dy * 7 + dx * 2}l${-dy * 4} ${-dx * 4}Z" style="--at:${when(at)}"/>`; /* arrowhead, pointing at x y */
@@ -125,23 +126,33 @@ window.Loader = (() => {
     const label = board.querySelector(".n"), t0 = performance.now() + delay + ms * count0, took = ms * .25; (function tally() { if (!live()) return; const t = Math.min(1, Math.max(0, (performance.now() - t0) / took)); label.textContent = Math.round(w * (1 - (1 - t) ** 2)) + " px"; if (t < 1) requestAnimationFrame(tally); })();
   };
   const clearDraft = ms => [board, ghost].forEach(e => { if (ms) e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: "both" }); else { e.getAnimations({ subtree: true }).forEach(a => a.cancel()); e.innerHTML = ""; } });
+  /* the same quick drafting on a title that is already on the page: its ink turns to outline, then it is inked in again */
+  const trace = (title, ms) => {
+    const html = title.innerHTML, on = { name: document.createElement("span"), board: board.cloneNode(), ghost: document.createElement("span"), gap: 10 /* there is a picture right under it */ }, shut = "inset(-20% 100% -20% 0)", full = "inset(-20% -2% -20% 0)";
+    on.name.className = "cl-name"; on.ghost.className = "cl-ghost"; on.name.innerHTML = `<span>${html}</span>`; title.replaceChildren(on.board, on.ghost, on.name);
+    draft(html, ms, 0, () => title.isConnected, false, on);
+    on.name.firstChild.animate([{ clipPath: full }, { clipPath: "inset(-20% -2% -20% 102%)" }], { duration: ms * .45, delay: ms * .05, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" });
+    on.name.firstChild.animate([{ clipPath: shut }, { clipPath: full }], { duration: ms * INK.quick, delay: ms * (1 - INK.quick), easing: INKED, fill: "forwards" });
+    [on.board, on.ghost].forEach(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, delay: ms, fill: "forwards" }));
+  };
   const CAP = { work: "#workCount" };
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
+  const again = performance.getEntriesByType("navigation")[0]?.type === "reload"; /* a refresh is not an arrival: it gets the short version */
   const close = (k, html, sub, first) => {
-    const id = ++run; kind = k; glideMs = first ? 700 : 520;
+    const id = ++run, full = first && !again; kind = k; glideMs = full ? 700 : 520;
     held.forEach(e => e.classList.remove("cl-wait"));
     box.classList.remove("done"); root.classList.add("case-out");
-    if (!first) root.classList.add("cl-nav"); /* the header stays where it is from now on */
+    if (!full) root.classList.add("cl-nav"); /* the header stays where it is from now on */
     [name, cap].forEach(e => e.getAnimations().forEach(a => a.cancel()));
     fillReset(); clearDraft(); name.innerHTML = `<span style="clip-path:inset(-20% 100% -20% 0)">${html}</span>`; cap.textContent = sub; dress(name, kind !== "case" && document.querySelector(TITLE.work)); dress(cap, kind !== "case" && document.querySelector(CAP.work));
-    const d = first ? 0 : 200, ms = first ? 2200 : 700, inked = first ? INK.sheet : INK.quick; /* the old page has faded by then */
+    const d = first ? 0 : 200, ms = full ? 2200 : 700, inked = full ? INK.sheet : INK.quick; /* the old page has faded by then */
     const go = first ? fonts() : Promise.resolve();
     risen = go.then(() => {
       if (id !== run) return;
       const wrap = name.parentElement; wrap.style.top = px((innerHeight - name.offsetHeight) / 2) + "px"; /* whole pixels, so the letters are drawn the same standing and moving */
-      fillUp(ms * .85, d); draft(html, ms, d, () => id === run, first);
-      cap.animate([{ opacity: 1, clipPath: "inset(-20% 100% -20% 0)" }, { opacity: 1, clipPath: "inset(-20% -2% -20% 0)" }], { duration: ms * (first ? .3 : .45), delay: d + ms * (first ? .2 : .05), easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" }); /* lettered by hand, just ahead of the name */
+      fillUp(ms * .85, d); draft(html, ms, d, () => id === run, full);
+      cap.animate([{ opacity: 1, clipPath: "inset(-20% 100% -20% 0)" }, { opacity: 1, clipPath: "inset(-20% -2% -20% 0)" }], { duration: ms * (full ? .3 : .45), delay: d + ms * (full ? .2 : .05), easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" }); /* lettered by hand, just ahead of the name */
       return name.firstChild.animate([{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% -2% -20% 0)" }], { duration: ms * inked, delay: d + ms * (1 - inked), easing: INKED, fill: "both" }).finished.catch(() => {});
     });
     return wait(first ? 0 : 260).then(() => id === run);
@@ -160,5 +171,5 @@ window.Loader = (() => {
     else if (top !== null) glide(name, top.left - ink(name).left, top.top - ink(name).top);
     else name.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" });
   };
-  return { close, open, ready };
+  return { close, open, ready, trace };
 })();

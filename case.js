@@ -146,7 +146,7 @@ window.PortfolioCase = (() => {
   const story = e => {
     const k = KITS[e.slug];
     return `<div class="kase v2" style="--kb:${k.main};--kt:${k.tint};--kp:${k.pale || "#DCE7FB"};--kf:${k.stack || `'${k.family}'`}">
-    <section class="k-intro"><div class="rv">${k.intro.map(p => `<p>${p}</p>`).join("")}</div><dl class="rv">${[["Role", e.role], ["Delivered", e.deliverables], ["Status", e.status], ...(WON[e.slug] ? [] : [["Result", `<strong>${k.stats[0][0]}</strong> ${k.stats[0][1].toLowerCase()}`]])].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></section>
+    <section class="k-intro"><div class="rv">${k.intro.map(p => `<p>${p}</p>`).join("")}</div><dl class="rv">${[["Role", e.role], ["Delivered", e.deliverables], ["Status", e.status], ...(WON[e.slug] ? [] : [["Experience", window.WORK_LINES[e.slug]]])].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></section>
     <div class="s-shots">${k.shots.map(o => `<div class="rv${o.pale ? " pale" : ""}${o.scene ? " s-scene" : ""}"${o.scene ? ' aria-hidden="true"' : ""}>${o.scene ? "" : o.bit ? bit(e, o.bit) : o.phone ? phone(e, o.phone, o.alt) : pic(e, ...o)}</div>`).join("")}</div>
     ${k.story.map(([t, ps, kind, o]) => `<section class="s-part" data-toc="${t}"><h2 class="k-h rv">${t}</h2>${ps.map(p => `<p class="rv">${p}</p>`).join("")}${MEDIA[kind](e, o)}</section>`).join("")}</div>`;
   };
@@ -193,7 +193,7 @@ window.PortfolioCase = (() => {
       </div><p class="k-said" role="status"></p></dialog>`;
   };
 
-  /* a measured result, matching the CV; only projects that have one. It takes the place of the "Result" fact lower down */
+  /* a measured result, matching the CV; only projects that have one. The others say what the experience is like, in the facts lower down */
   const WON = {
     "oracle-ai-email": "100+ emails made, 1–2 days saved on each",
     "great-eastern-claims": "About 67% faster claim reviews",
@@ -208,24 +208,35 @@ window.PortfolioCase = (() => {
     const k = KITS[e.slug], h = k.hero, t = next ? "h2" : "h1";
     return `<${next ? `a href="work/${e.slug}/" data-case="${e.slug}"` : `section data-toc="Overview"`} class="k-hero${next ? " k-next" : ""}"><div class="k-hw">${next ? '<p class="k-nl">Next case study</p>' : `<a class="k-back" href="work/" data-sec="work"><span class="lf" aria-hidden="true">→</span>All work</a>`}<${t} class="k-ht">${e.title}${next ? ' <i class="ar" aria-hidden="true">→</i>' : ""}</${t}>${next ? "" : `<div class="k-hs"><div class="k-hl">${WON[e.slug] ? `<p class="k-won">${WON[e.slug]}</p>` : ""}<p>${e.summary}</p></div><div>${e.live ? `<a class="btn big${/robertazucena\.com/.test(e.live) ? "" : " live-site"}" href="${e.live}"${/robertazucena\.com/.test(e.live) ? ` data-view="${e.title}"` : ""} target="_blank" rel="noopener">${/robertazucena\.com/.test(e.live) ? "View live prototype" : "View live site"}</a>` : ""}</div></div>`}</div><div class="k-pic"><img src="assets/case/${e.slug}-${h.photo}.webp" alt="${next ? "" : h.alt}" style="--pos:${h.pos};--small:${h.small}" decoding="async" draggable="false"${next ? ' loading="lazy"' : ""}></div></${next ? "a" : "section"}>`;
   };
-  /* the next opening slides up and becomes the page: the title keeps its place, the label leaves, the rest fades in */
-  const fly = (from, e, done) => {
-    const nav = document.getElementById("nav"), ease = { duration: 760, easing: "cubic-bezier(.65,0,.15,1)", fill: "both" }, q = (r, s) => r.querySelector(s), top = x => x.getBoundingClientRect().top;
+  /* clicked on the picture, the title may be off screen: glide to it first, so its drafting is seen */
+  const reach = from => new Promise(go => {
+    const label = from.querySelector(".k-nl").getBoundingClientRect(), title = from.querySelector(".k-ht").getBoundingClientRect();
+    if (label.top >= 70 && title.bottom <= innerHeight - 50) return go();
+    const to = Math.max(0, Math.min(scrollY + from.getBoundingClientRect().top - innerHeight * .25, document.documentElement.scrollHeight - innerHeight)), t0 = performance.now();
+    scrollTo({ top: to, behavior: "smooth" });
+    (function wait() { if (Math.abs(scrollY - to) < 2) return setTimeout(go, 80); if (performance.now() - t0 > 1200) { scrollTo({ top: to, behavior: "instant" }); return go(); } requestAnimationFrame(wait); })();
+  });
+  /* the next opening, right where it stands: its title is drafted again, then title and picture slide up and become the page */
+  const fly = async (from, e, done) => {
+    const hold = ev => ev.preventDefault(), held = ["wheel", "touchmove"]; held.forEach(t => addEventListener(t, hold, { passive: false })); /* the page behind stays put, or the two would part */
+    await reach(from);
+    const wait = 760, nav = document.getElementById("nav"), ease = { duration: 760, delay: wait, easing: "cubic-bezier(.65,0,.15,1)", fill: "both" }, q = (r, s) => r.querySelector(s), top = x => x.getBoundingClientRect().top;
     const box = document.createElement("div"); box.className = "k-fly"; box.inert = true; box.innerHTML = opening(e); document.body.append(box);
-    const start = top(from), shift = s => top(q(from, s)) - start - top(q(box, s)), label = q(from, ".k-nl").cloneNode(true);
-    label.style.cssText = `position:absolute;margin:0;left:${q(from, ".k-nl").getBoundingClientRect().left}px;top:${top(q(from, ".k-nl")) - start}px`; q(box, ".k-hero").append(label);
-    const moves = [[".k-ht", shift(".k-ht")], [".k-pic", shift(".k-pic")]];
-    label.animate({ opacity: [1, 0] }, { duration: 220, fill: "both" });
-    [".k-hs", ".k-back"].forEach(x => q(box, x).animate({ opacity: [0, 1] }, { duration: 420, delay: 620, fill: "both" }));
-    const bar = nav.animate({ opacity: [1, 0] }, { duration: 180, fill: "both" });
+    const start = top(from), shift = s => top(q(from, s)) - start - top(q(box, s)), moves = [".k-ht", ".k-pic"].map(s => [s, shift(s)]);
+    /* the label and the arrow are only on the old page: the arrow goes at once, the label as the slide starts */
+    [[".ar", 0], [".k-nl", wait]].forEach(([s, delay]) => { const was = q(from, s), r = was.getBoundingClientRect(), c = was.cloneNode(true); c.style.cssText = `position:absolute;margin:0;transform:none;font:${getComputedStyle(was).font};left:${r.left}px;top:${r.top - start}px`; q(box, ".k-hero").append(c); c.animate({ opacity: [1, 0] }, { duration: 220, delay, fill: "both" }); });
+    [".k-hs", ".k-back"].forEach(x => q(box, x).animate({ opacity: [0, 1] }, { duration: 420, delay: wait + 620, fill: "both" }));
+    const bar = nav.animate({ opacity: [1, 0] }, { duration: 180, delay: wait, fill: "forwards" });
     moves.forEach(([s, y]) => q(box, s).animate({ transform: [`translateY(${y}px)`, "none"] }, ease));
     box.animate({ transform: [`translateY(${start}px)`, "none"] }, ease);
+    Loader.trace(q(box, ".k-ht"), wait - 40);
     setTimeout(() => {
+      held.forEach(t => removeEventListener(t, hold));
       done(); bar.cancel(); nav.classList.remove("is-hidden"); nav.animate({ opacity: [0, 1] }, 420);
       const img = document.querySelector("#case .k-hero img");
       img?.parentElement.classList.add("in", "still"); /* already open: it slid in */
       Promise.race([img ? img.decode().catch(() => {}) : 0, new Promise(r => setTimeout(r, 900))]).then(() => box.animate({ opacity: [1, 0] }, 260).finished.then(() => box.remove()));
-    }, 1060);
+    }, wait + 1060);
   };
   const body = (e, gallery) => {
     const k = KITS[e.slug]; if (k.story) return story(e);
@@ -406,7 +417,7 @@ window.PortfolioCase = (() => {
   const icon = (size, d) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const view = (name, live, from) => {
     const src = live.replace(/^https:\/\/robertazucena\.com\//, ""), box = document.createElement("dialog"), page = document.documentElement;
-    box.className = "pv"; box.setAttribute("aria-label", name + ", live prototype");
+    box.className = "pv"; box.dataset.at = location.href; box.setAttribute("aria-label", name + ", live prototype");
     box.innerHTML = `<div class="pv-bar"><p>${name}</p><div class="pv-size" role="group" aria-label="Screen size"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">iPad</button><button type="button" aria-pressed="false">Mobile</button></div>
       <div class="pv-do"><button type="button" class="pv-again" aria-label="Start again" title="Start again">${icon(22, "M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 4v4.5h-4.5")}</button><button type="button" class="pv-x" aria-label="Close" autofocus>${icon(16, "M5 5l14 14M19 5L5 19")}<span>Close</span></button></div></div><div class="pv-stage"><p role="status">Opening the prototype…</p></div>`;
     const stage = box.querySelector(".pv-stage"), sizes = [...box.querySelectorAll(".pv-size button")];

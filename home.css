@@ -70,70 +70,28 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
   .xp-more>div{padding-block:22px;border-bottom:1px solid var(--line-2)}.xp-more dt{margin-bottom:6px}
 }
 
-/* process: one project shown through the four steps (process.js) */
-.pr-fig{margin:0 0 clamp(28px,3vw,44px)}
+/* process: the film, with its four steps as text (process.js) */
+.pr-lede{max-width:34em;font-size:clamp(17px,1.5vw,21px);line-height:1.45;letter-spacing:-.015em;color:var(--ink-2);text-wrap:pretty}
+.pr-fig{margin:clamp(28px,3vw,44px) 0}
 .pr-fig figcaption{display:flex;justify-content:space-between;gap:24px;margin-top:14px;font-size:14px;color:var(--mute)}
 .pr-fig figcaption a{color:var(--ink)}
-.pr-stage{--t:.8s;position:relative;aspect-ratio:2.15;min-height:440px;width:100%;overflow:hidden;border-radius:6px;background:#F4EEF6;color:#1a0f1f;font-variant-numeric:tabular-nums}
-.pr-l{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
-.pr-stage[data-step="0"] .pr-sheet,.pr-stage[data-step="1"] :is(.pr-sheet,.pr-one),.pr-stage[data-step="2"] .pr-live,.pr-stage[data-step="3"] .pr-done{opacity:1;visibility:visible;transition:opacity .6s ease}
-[data-to]{visibility:hidden}
-.pr-nums b{position:absolute;left:0;top:0;font-size:40px;line-height:1;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transform-origin:0 0;pointer-events:none;transition:transform var(--t) var(--ease),opacity .4s ease}
-.pr-stage[data-step="3"] .pr-nums{opacity:0}.pr-nums{transition:opacity .3s ease}
-.pr-stage.snap *{transition:none!important}
-
-.pr-sheet{display:grid;grid-auto-rows:1fr;background:#fff;font-size:12.5px;letter-spacing:0;color:#3d3542}
-.pr-r{display:grid;grid-template-columns:44px 1.7fr 1.5fr .7fr repeat(4,1fr);border-bottom:1px solid #e6e1e8;transition:opacity .5s ease}
-.pr-r>*{display:flex;align-items:center;min-width:0;padding:0 12px;border-right:1px solid #e6e1e8;overflow:hidden;white-space:nowrap}
-.pr-r>i{justify-content:center;padding:0;background:#f5f3f6;font-style:normal;font-size:11px;color:#6d6472}
-.pr-r>span:nth-child(n+5){justify-content:flex-end}
-.pr-r.abc>span{justify-content:center;background:#f5f3f6;font-size:11px;color:#6d6472}
-.pr-r.h>span,.pr-r.sum>span{font-weight:600;color:#1a0f1f}
-.pr-r.sum>span{background:#F4EEF6}
-.pr-r [data-to]{font-size:12.5px;line-height:1;font-weight:600;letter-spacing:-.02em}
-.pr-stage[data-step="1"] .pr-r{opacity:.07}
-
-.pr-one{display:grid;place-content:center;justify-items:stretch;gap:clamp(28px,4vw,56px);padding:0 clamp(16px,5vw,72px)}
-.pr-stage .pr-one>p{margin:0;color:inherit;text-align:center;font-size:clamp(1.25rem,2.2vw,2rem);line-height:1.2;letter-spacing:-.03em}
-.pr-one>div{display:grid;grid-template-columns:repeat(4,auto);gap:24px clamp(28px,5vw,80px);justify-content:center}
-.pr-one>div>div{border-top:3px solid var(--c);padding-top:14px}
-.pr-one span{display:block;margin-bottom:10px;font-size:15px}
-.pr-one b{display:block;font-size:clamp(26px,3.2vw,44px);line-height:1;font-weight:600;letter-spacing:-.02em}
-
-.pr-live{display:grid;place-items:center;padding:16px}
-.pr-card{width:min(900px,100%);padding:clamp(20px,2.6vw,36px);border-radius:6px;background:#fff}
-.pr-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(18px,2.2vw,30px)}
-.pr-stage .pr-top p{margin:0;color:inherit;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em}.pr-top small{display:block;margin-top:3px;font-size:14px;font-weight:400;letter-spacing:0;color:#5f5668}
-.pr-set{display:flex;align-items:center;padding:4px;border-radius:6px;background:#F4EEF6}
-.pr-set output{min-width:2.6em;text-align:center;font-size:18px;font-weight:600}
-.pr-set button{touch-action:manipulation;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:4px;background:#fff;color:#5E2069;font:500 22px/1 inherit;font-family:inherit;cursor:pointer;transition:scale .16s ease-out,opacity .2s}
-.pr-set button:last-child{background:#7B2D8B;color:#fff}.pr-set button:active{scale:.97}.pr-set button:disabled{opacity:.4;cursor:default}
-.pr-bar{display:grid;grid-template-columns:124px 1fr 92px;align-items:center;gap:16px;height:48px;font-size:17px}
-.pr-bar em{height:20px;border-radius:3px;background:var(--c);transform-origin:0 50%;transition:transform .5s var(--ease)}
-.pr-bar b{justify-self:end;font-size:18px;line-height:1;font-weight:600;letter-spacing:-.02em}
-.pr-stage[data-step="2"].used .pr-nums b{transition-duration:0s}
-.pr-stage .pr-try{margin:16px 0 0;font-size:14px;line-height:1.3;color:#7B2D8B;text-align:right;transition:opacity .3s}.pr-stage.used .pr-try{opacity:0}
-.pr-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.pr-done img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-
+.pr-film{position:relative;aspect-ratio:2;overflow:hidden;border-radius:6px}
+.pr-film :is(video,img){display:block;width:100%;height:100%;object-fit:cover}
+.pr-film .pr-try{position:absolute;left:3.8%;top:43%;opacity:0;visibility:hidden;translate:0 10px;transition:opacity .5s ease,translate .6s var(--ease),visibility 0s .5s,scale .16s ease-out}
+.pr-film.end .pr-try{opacity:1;visibility:visible;translate:none;transition-delay:0s}
+.pr-play{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:6px;background:rgba(20,6,27,.62);color:#fff;cursor:pointer;transition:background .2s,scale .16s ease-out}
+.pr-play path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pr-play:active{scale:.97}@media (hover:hover){.pr-play:hover{background:#14061b}}
+.pr-play:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .pr-steps li{position:relative;border-top-color:var(--line-2)}
-.pr-steps li:before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
-.pr-steps li.on:before{transform:none}.pr-steps li.run:before{animation:pr-run var(--hold) linear both}
-@keyframes pr-run{from{transform:scaleX(0)}}
+.pr-steps li:before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:0 50%}
 .pr-steps h3 button{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
 .pr-steps h3 button:after{content:"";position:absolute;inset:0}
 .pr-steps h3 button:focus-visible{outline:none}.pr-steps li:has(button:focus-visible){outline:2px solid var(--ink);outline-offset:8px;border-radius:2px}
-.pr-steps :is(h3,p){transition:opacity .3s ease}.pr-steps li:not(.on):not(:hover) :is(h3,p){opacity:.62}
-@media (max-width:760px),(max-height:500px){
-  #process .steps{row-gap:48px}#process .steps li{border-top:0;padding-top:0}
-  .pr-stage{aspect-ratio:1/1.02;min-height:0;margin-bottom:6px}
-  .pr-sheet{font-size:9.5px}.pr-r{grid-template-columns:20px 1.75fr repeat(4,1fr)}.pr-r>*{padding:0 5px}.pr-r>i{font-size:8px}
-  .pr-r>span:nth-child(3),.pr-r>span:nth-child(4){display:none}.pr-r [data-to]{font-size:9.5px}
-  .pr-one>div{grid-template-columns:repeat(2,auto)}
-  .pr-live{padding:12px}.pr-card{padding:16px}.pr-stage .pr-top p{font-size:17px}.pr-top small{font-size:13px}.pr-bar{grid-template-columns:88px 1fr 62px;gap:10px;height:34px;font-size:14px}.pr-bar em{height:12px}.pr-bar b{font-size:14px}.pr-stage .pr-try{margin-top:8px}
-  .pr-done img{object-position:57% 50%}
-}
-@media (prefers-reduced-motion:reduce){.pr-stage *,.pr-steps li:before{transition:none!important;animation:none!important}}
+.pr-steps :is(h3,p){transition:opacity .3s ease}.pr-steps li:not(.on):not(:hover) :is(h3,p){opacity:.75}
+@media (max-width:1000px){.pr-film .pr-try{padding:0 20px;min-height:44px;font-size:15px}}
+@media (max-width:760px){.pr-film{aspect-ratio:4/5}.pr-fig figcaption{flex-direction:column;gap:2px}.pr-film .pr-try{left:5.8%;top:25.8%;display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.pr-film *{transition:none!important}}
 
 /* fingers need about 44px: roomier links on touch screens, same look */
 @media (pointer:coarse){
@@ -168,7 +126,7 @@ html:is(.case-out,:has(#loader:not(.done))) .toc,.menu-open .toc.toc{opacity:0;p
 .k-hl .k-won{font-weight:500;color:var(--ink)}
 
 /* section titles carry no margin; the content below brings its own space, the same as the Work cards (.x-grid) */
-:is(#process,#experience) .sec-title+*{margin-top:clamp(32px,3.4vw,52px)}
+:is(#process,#experience) .sec-title+*{margin-top:clamp(32px,3.4vw,52px)}#process .sec-title+.pr-lede{margin:clamp(16px,1.6vw,24px) 0 0}
 
 /* "View live site" (a product already out in the world, not a prototype): post-it yellow and black */
 .btn.live-site,.toc-live.live-site{background:#FFE885;border-color:#FFE885;color:var(--ink)}
