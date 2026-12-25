@@ -1,0 +1,120 @@
+/* Refresh over the original layout: solid colours, 6px corners, one button, readable text. */
+:root,body.theme-slate{--radius-sm:6px;--radius-md:6px;--radius-lg:6px;--radius-xl:6px;--r:6px;--head:73px;--ink:#14213A;--mid:#4A566B;--line:#D9DFE8;--field:#8A96A9;--mark:#D3121A;--wait:#9A5B00;--ok:#0B6B47;--text-strong:var(--ink);--text-mid:var(--mid);--text-muted:#5B6779;--border:var(--line);--bg-app:#F3F5F8;--lift:0 1px 2px rgba(20,33,58,.06),0 8px 22px rgba(20,33,58,.05);--shadow-card:var(--lift);--shadow-header:none;--shadow-sidebar:none;--shadow-btn:none;--out:cubic-bezier(.23,1,.32,1)}
+[hidden]{display:none!important}
+body{font-variant-numeric:tabular-nums}
+h1{letter-spacing:-.015em;overflow-wrap:anywhere}.page-head>div{min-width:0}
+.nav-tabs a,.cat-item,.panel,.kpi-card,.claim-row,.claim-thumb,.search-box,.avatar,.msub-card,.toast,.modal-panel,.report-stat,.chart-card,.settings-nav,.settings-nav a,.settings-panel,.danger-zone,.notice-banner,.ai-progress-card,.profile-row img,.form-row input,.form-row select,.form-row textarea,.claims-table thead th,.reports-table thead th,.findings-table thead th,.findings-table tbody tr,.reports-table tr{border-radius:6px}
+.kpi-card,.panel,.claim-row,.report-stat,.chart-card,.settings-panel,.settings-nav,.ai-progress-card{border-color:transparent}
+.claim-row:hover,.kpi-card:hover,.msub-card:hover{transform:none;box-shadow:var(--lift)}.claim-row:hover{background:#F9FBFE}
+.sidebar{gap:18px}.sidebar-header{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+.user-info .role,.claims-table .veh-plate,.claims-table thead th,.reports-table thead th,.reports-table .rep-meta,.findings-table thead th,.toggle-row .t-desc,.step .sub,.report-stamp,.report-head .estimate .label,.msub-bottom .sub,.msub-bottom .date,.bar-chart .bar-label,.bar-chart .bar-value,.claim-row-meta,.claim-row-veh .veh-plate,.settings-panel .desc,.modal-head p,.declaration-item p,.notice-banner p,.footer-bar,.mobile-nav a,.findings-table .detail,.findings-table .sev,.donut-legend .item,.report-stat .label,.kpi-card .label,.meter-wrap .elapsed{font-size:13px}
+.claims-table thead th,.reports-table thead th,.findings-table thead th{font-weight:600}
+.spec-row .k,.form-row label,.report-head .eyebrow{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}.form-row label{font-weight:600}
+.report-stamp{font-style:normal}
+.form-row input,.form-row select{min-height:44px}.form-row input,.form-row select,.form-row textarea,.search-box{border-color:var(--field)}.search-box{min-height:44px;padding:0 14px}.search-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.claim-row-main .claim-id{color:var(--ink)}
+.claims-table tbody tr{position:relative}.claims-table .claim-id a::after{content:"";position:absolute;inset:0}
+
+/* One button: same size, corners, hover and press everywhere. Quiet ones start white. */
+.btn,.chip,.sort-link,.download-link,.btn-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--blue);border-radius:6px;background:var(--blue);color:#fff;font:600 14px/1.2 "DM Sans",system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s var(--out)}
+.btn.quiet,.btn-ghost,.btn-outline,.btn-danger,.chip:not(.active),.sort-link,.download-link,.btn-link,body.theme-slate .btn-link{background:#fff;border-color:#B9C3D2;color:var(--ink)}
+@media (hover:hover){.btn:hover,.chip:hover,.chip.active:hover,.sort-link:hover,.download-link:hover,.btn-link:hover,body.theme-slate .btn-link:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}}
+.btn:active,.chip:active,.chip.active:active,.sort-link:active,.download-link:active,.btn-link:active,body.theme-slate .btn-link:active{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff;transform:scale(.97)}
+.btn:disabled{opacity:1;background:#E6EAF0;border-color:#E6EAF0;color:var(--mid)}
+.modal-close{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:6px}.modal-close:active{transform:scale(.97)}
+
+/* Status: a dot and a word */
+.status-pill,.claim-row .status-pill{justify-content:flex-start;width:auto;min-width:104px;padding:0;border-radius:0;background:none;font-size:14px;font-weight:500;color:var(--mid)}
+.status-pill::before{content:"";width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--blue)}
+.status-pending{color:var(--wait)}.status-pending::before{background:#E08A00}.status-resolved::before{background:var(--ok)}
+
+/* Claim photo, reports */
+.spec-col,.photo-col{min-width:0;display:grid;gap:24px;align-content:start}.spec-col{flex:0 0 400px}.photo-col{flex:1 1 320px}
+@media (min-width:901px){.detail-grid{align-items:stretch}.spec-col{grid-template-rows:auto 1fr}.spec-col .panel{display:flex;flex-direction:column}.steps.journey{flex:1;grid-template-rows:repeat(4,1fr) auto}}
+.photo-col .panel{margin:0}.spec-col .spec-panel{width:auto}.steps.journey{font-size:15px;line-height:1.5;margin-top:0}.journey a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.journey a:hover{color:var(--blue-dark)}
+.evidence-panel .photo{position:relative;top:0;z-index:0;box-shadow:none}.photo-note:empty{display:none}.photo-note{margin:0;color:var(--mid);font-size:14px}
+.status-banner .status-pill{min-width:0}#submit-case-btn,.report-actions .btn-primary{margin-left:auto}.settings-nav a{white-space:nowrap}
+.claim-row-main,.msub-card>div>*{min-width:0}.claim-row-main>*,.claim-row-veh>*,.spec-row .v,.breadcrumb *,.msub-card *,.claims-table td,.notes-panel p,.status-banner>div{overflow-wrap:anywhere;min-width:0}
+.notes-panel p{max-width:70ch;font-size:15px}
+.bar-chart{height:230px}.bar-chart .bar{flex:none;height:calc(var(--v)*1px);max-width:none}.bar-chart .bar.light{background:#A9BCDF}
+.donut{background:none}.donut::after{display:none}.donut-legend .dot{border-radius:50%}
+.report-stat .sub,.report-stat .sub.down{color:var(--mid);font-weight:400;font-size:13px}
+.danger-zone{background:none;border-color:var(--line)}.danger-zone p{color:var(--mid)}
+.switch .track{border-radius:6px;background:var(--field)}.switch .track:after{border-radius:6px}
+
+/* Photo with marks */
+.review { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.photo { margin: 0; position: sticky; top: calc(var(--head) + 24px); aspect-ratio: 8/7; border-radius: var(--r); overflow: hidden; background: #DDE3EC; box-shadow: var(--lift); }
+.photo-in { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .6s cubic-bezier(.77,0,.175,1); }
+.photo-in img { width: 100%; height: 100%; object-fit: cover; }
+.photo-in svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shade { fill: #0B1426; fill-rule: evenodd; opacity: 0; transition: opacity .3s ease; } .photo.on .shade { opacity: .5; }
+.mark { transition: opacity .25s ease; }
+.edge { fill: none; stroke: var(--mark); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .edge-b { stroke: #fff; stroke-width: 7; }
+.unsure .edge:not(.edge-b) { stroke-dasharray: 9 7; }
+.photo.on .mark:not(.is-on), .mark.is-no { opacity: .35; }
+.pin, .find-n { width: 28px; height: 28px; border-radius: var(--r); background: var(--mark); color: #fff; font-size: 14px; line-height: 1; font-weight: 700; display: grid; place-items: center; flex: none; }
+.pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 2px solid #fff; transform: scale(var(--inv, 1)); transition: transform .6s cubic-bezier(.77,0,.175,1), opacity .25s ease; }
+button.pin { cursor: pointer; } button.pin::after { content: ""; position: absolute; inset: -8px; }
+.photo.on .pin:not(.is-on) { opacity: 0; visibility: hidden; }
+.photo-bar { position: absolute; inset: auto 12px 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.photo-bar .btn { min-height: 40px; }
+.photo-bar > span { padding: 8px 12px; color: var(--ink); border-radius: var(--r); background: #fff; font-size: 14px; font-weight: 500; }
+.no-photo { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--mid); } .no-photo .icon { width: 48px; height: 48px; }
+
+/* AI check: a line crosses the photo, then the outlines appear */
+.scan .mark, .scan .pin { opacity: 0; }
+.scan::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #fff; box-shadow: 0 0 0 1px var(--blue); animation: scan 1.3s ease-in-out infinite alternate; }
+@keyframes scan { to { transform: translateY(min(500px, 72vw)); } }
+
+.steps { list-style: none; margin-bottom: 0; padding: 0; display: grid; margin-top: 18px; }
+.steps li { position: relative; padding: 0 0 26px 42px; color: var(--mid); transition: color .3s ease; } .steps li:last-child { padding-bottom: 0; }
+.steps b { display: block; font-weight: 600; }
+.steps li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border: 2px solid #B9C3D2; border-radius: var(--r); background: #fff; transition: background-color .3s ease, border-color .3s ease; z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: #B9C3D2; }
+.steps .is-now, .steps .is-done { color: var(--ink); } .steps .is-now::before { border-color: var(--blue); box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 20px var(--blue); } .steps .is-done::before { background: var(--blue); border-color: var(--blue); }
+.steps .icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; position: absolute; z-index: 2; left: 3px; top: 3px; width: 18px; height: 18px; color: #fff; stroke-width: 2.6; opacity: 0; } .steps .is-done .icon { opacity: 1; }
+
+
+/* What the AI found */
+.finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.find { position: relative; background: #fff; border-radius: var(--r); padding: 18px 20px; box-shadow: var(--lift); scroll-margin: calc(var(--head) + 24px) 0 140px; transition: box-shadow .2s ease; }
+.find.is-on { box-shadow: 0 0 0 2px var(--blue), var(--lift); }
+.find-top { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; }
+.find h2 { margin: 0; font-size: 17px; line-height: 28px; }
+.find h2 button { all: unset; cursor: pointer; } .find h2 button::after { content: ""; position: absolute; inset: 0; } .find h2 button:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: var(--r); }
+.find-cost { font-size: 18px; line-height: 28px; font-weight: 700; } .is-no .find-cost { text-decoration: line-through; color: var(--mid); }
+.find p { margin: 4px 0 0 40px; color: var(--mid); } .find .sure { color: var(--ink); font-weight: 500; } .find .low { color: var(--wait); }
+.find-do { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0 40px; }
+.find-do .btn { padding: 0 14px; }
+.said { flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--mid); } .said.ok { color: var(--ok); }
+.find .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.find-do label { display: flex; align-items: center; gap: 8px; font-weight: 500; } .find-do input { width: 112px; min-height: 44px; padding: 0 12px; border: 1px solid var(--field); border-radius: var(--r); font: inherit; }
+.find .err { flex-basis: 100%; margin: 0; color: #B00F16; font-size: 14px; }
+
+/* The bar that says what happens next. Same place on every step. */
+.next-bar { position: sticky; bottom: 16px; z-index: 5; margin-top: auto; background: #fff; border-radius: var(--r); box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(20,33,58,.14); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.next-bar p { margin: 0; color: var(--mid); } .next-bar b { display: block; font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--blue); letter-spacing: -.01em; }
+.next-bar div:last-child { display: flex; gap: 8px; flex: none; }
+
+
+.photo,.find,.next-bar{font-size:15px;line-height:1.5}.next-bar{margin-top:0}
+
+@media (max-width:1180px){.review{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.find{padding:16px}.find p,.find-do{margin-left:0}.find-do .btn{padding:0 12px}}
+@media (max-width:900px){
+  :root,body.theme-slate{--head:57px}
+  .nav-tabs{display:none}
+  .has-types .sidebar{display:block;flex:none;width:100%;padding:10px 16px 0;border:0;background:none;overflow-x:auto;scrollbar-width:none}.has-types .sidebar-header{display:none}.has-types .categories-list{flex-direction:row;width:max-content}.has-types .main-split{flex-direction:column}.has-types .cat-item{min-height:44px}.has-types .cat-item svg{display:none}.has-types .cat-item.active{background:#fff}
+  .find-do input,.form-row input,.form-row select,.form-row textarea,.search-box input{font-size:16px}
+  .chip{flex:none}.worklist-controls{flex-wrap:nowrap}.filter-chips{margin:0 -16px;padding:3px 16px}.next-bar{bottom:84px}.toast-container{bottom:92px}
+  .claim-row-veh{flex-wrap:wrap;gap:0 8px}.breadcrumb{flex-wrap:wrap}.sort-link,.page-head .btn-ghost{align-self:flex-start}
+  .detail-grid{flex-wrap:nowrap;align-items:stretch}.spec-col,.photo-col{flex:none;gap:16px}.photo-col{order:-1}.evidence-panel{flex:none;min-width:0}
+  /* The main action stays in view; the Claims link at the top already goes back */
+  .detail-actions{position:sticky;bottom:80px;z-index:5;padding:10px;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(20,33,58,.14)}.detail-actions .btn-link{display:none}
+}
+@media (max-width:700px){
+  .review{grid-template-columns:minmax(0,1fr)}.photo{position:relative;top:0}.find-do .btn{flex:1 1 auto}
+  .next-bar{position:static;flex-wrap:wrap;padding:14px 16px;gap:12px 16px}.next-bar b{font-size:24px}.next-bar div:last-child{flex:1 1 auto;flex-wrap:wrap}.next-bar .btn{flex:1}
+}
+@media (max-width:700px) and (min-height:780px){.photo{position:sticky;top:69px;z-index:6}.find{scroll-margin:calc(81px + 87.5vw) 0 90px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}.meter-icon svg,.pop{animation:none!important}}

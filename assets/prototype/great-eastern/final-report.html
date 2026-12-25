@@ -5,8 +5,9 @@
 <script src="frame-top.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toyota Hybrid Final Report · Great Eastern</title>
+<title>Toyota Hybrid report, Great Eastern</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="refresh.css">
 </head>
 <body class="theme-slate">
 
@@ -24,15 +25,18 @@
   <symbol id="icon-building" viewBox="0 0 24 24"><path fill="currentColor" d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6h5a1 1 0 0 1 1 1v10h-7v-4h-3v4H4zm3-14h2v2H7V7zm4 0h2v2h-2V7zm-4 4h2v2H7v-2zm4 0h2v2h-2v-2zm-4 4h2v2H7v-2zm4 0h2v2h-2v-2zm6-1h2v2h-2v-2zm0 4h2v2h-2v-2z"/></symbol>
   <symbol id="icon-industry" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21V11l5 3.2V11l5 3.2V11l6 3.75V21H3zM6 5h2v3H6V5zm5-2h2v3h-2V3zm5 3h2v3h-2V6z"/></symbol>
   <symbol id="icon-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4L16.2 13H4v-2h12.2l-4.6-4.6L13 5z"/></symbol>
+  <symbol id="nav-home" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></symbol>
+  <symbol id="nav-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"/></symbol>
+  <symbol id="nav-set" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h9V4h4v2h5v2h-5v2h-4V8H3zM3 16h3v-2h4v2h11v2H10v2H6v-2H3z"/></symbol>
 </svg>
 
-<div class="page" style="position:relative; overflow:hidden;">
+<div class="page">
 
   <header class="header-bar">
     <a href="index.html" class="brand-logo" data-no-transition>
       <img class="ge-logo-img" src="ge-logo.svg" alt="Great Eastern">
     </a>
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" aria-label="Main">
       <a href="index.html">Dashboard</a>
       <a href="claims.html" class="active">Claims</a>
       <a href="reports.html">Reports</a>
@@ -47,48 +51,44 @@
     </div>
   </header>
 
-  <div class="main-split" style="position:relative;">
+  <div class="main-split">
     <aside class="sidebar">
-      <div class="sidebar-header">Claims Portfolio</div>
-      <nav class="categories-list">
-        <a class="cat-item active" href="claims.html"><svg><use href="#icon-car"/></svg>Auto (Vehicles)</a>
+      <div class="sidebar-header">Claim types</div>
+      <nav class="categories-list" aria-label="Claim types">
+        <a class="cat-item active" href="claims.html"><svg><use href="#icon-car"/></svg>Vehicles</a>
         <a class="cat-item" href="homeowners.html"><svg><use href="#icon-house"/></svg>Homeowners</a>
-        <a class="cat-item" href="building-owners.html"><svg><use href="#icon-building"/></svg>Building Owners</a>
+        <a class="cat-item" href="building-owners.html"><svg><use href="#icon-building"/></svg>Building owners</a>
         <a class="cat-item" href="manufacturers.html"><svg><use href="#icon-industry"/></svg>Manufacturers</a>
       </nav>
-      <div class="sidebar-promo">
-        <div class="title">AI Autopilot Enabled</div>
-        <div class="body">Anomaly detection running on live claim payloads for instant verification.</div>
-      </div>
     </aside>
 
-    <main class="main-content" style="position:relative;">
+    <main class="main-content">
       
 
-      <div class="report-head" style="position:relative;z-index:1;">
+      <div class="report-head">
         <div>
-          <p class="eyebrow">Claim: O3492</p>
-          <h1>Toyota Hybrid Final Report</h1>
+          <p class="eyebrow">Claim <span data-t="id">O3492</span></p>
+          <h1><span data-t="what">Toyota Hybrid</span> report</h1>
         </div>
         <div class="estimate">
-          <p class="label">Total Approved Estimate</p>
+          <p class="label">Approved total</p>
           <p class="amount">S$400.00</p>
         </div>
       </div>
 
-      <section class="panel report-panel" style="position:relative;z-index:1;">
+      <section class="panel report-panel">
         <div class="report-section">
-          <h3>Executive Summary</h3>
-          <p>Great Eastern Intelligence system successfully analyzed the uploaded photo log for the Toyota Hybrid incident (SGH492L) occurring on July 17, 2025. Automated classification algorithms successfully verified damage parameters with 92% overall accuracy. This assessment serves as the official estimation basis.</p>
+          <h2>Summary</h2>
+          <p id="summary"></p>
         </div>
 
         <hr class="rule">
 
         <div class="report-section">
-          <h3>Itemized Findings</h3>
+          <h2>Repairs</h2>
           <table class="findings-table">
             <thead>
-              <tr><th>Item Name</th><th>Detail Specification</th><th>Severity</th><th>Assessed Cost</th></tr>
+              <tr><th>Damage</th><th>Repair</th><th>Severity</th><th>Cost</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -110,38 +110,38 @@
         <hr class="rule">
 
         <div class="report-section">
-          <h3>Adjuster Verification Declaration</h3>
-          <div class="declaration-list">
-            <div class="declaration-item"><span class="check"></span><p>I have fully reviewed the automated AI Anomaly findings and verify image integrity.</p></div>
-            <div class="declaration-item"><span class="check"></span><p>Approved proposed repair estimations meet standard GE workshop pricing guides.</p></div>
+          <h2>Adjuster sign-off</h2>
+          <p id="not-signed" hidden>Not signed yet. An adjuster has to check each item first.</p>
+          <div class="declaration-list" id="signed">
+            <div class="declaration-item"><span class="check"></span><p>I checked every item the AI marked against the photo.</p></div>
+            <div class="declaration-item"><span class="check"></span><p>The costs match our price guide.</p></div>
           </div>
         </div>
-
-        <p class="report-stamp">Report generated securely by Great Eastern AI Claim Module • July 17, 2025</p>
       </section>
 
-      <div class="report-actions" style="position:relative;z-index:1;">
-        <button class="btn btn-outline" id="manual-review-btn" type="button">Request Manual Adjuster Review</button>
-        <a class="btn btn-primary" id="submit-case-btn" href="claims.html">Authorize &amp; Submit Case<svg><use href="#icon-arrow"/></svg></a>
+      <div class="report-actions">
+        <button class="btn btn-outline" id="manual-review-btn" type="button">Ask a colleague to check</button>
+        <a class="btn btn-primary" id="submit-case-btn" data-to="list" href="claims.html">Submit the claim</a>
       </div>
     </main>
   </div>
 
   <footer class="footer-bar">
     <span>© 2025 Great Eastern Life. All rights reserved.</span>
-    <div class="footer-links"><a href="#">Legal Notice</a><a href="#">Terms of Use</a><a href="#">Privacy Policy</a></div>
   </footer>
 </div>
 
-<nav class="mobile-nav">
+<nav class="mobile-nav" aria-label="Main, bottom">
   <ul>
-    <li><a href="index.html"><svg><use href="#icon-house"/></svg>Dashboard</a></li>
+    <li><a href="index.html"><svg><use href="#nav-home"/></svg>Dashboard</a></li>
     <li><a href="claims.html" class="active"><svg><use href="#icon-car"/></svg>Claims</a></li>
-    <li><a href="reports.html"><svg><use href="#icon-building"/></svg>Reports</a></li>
-    <li><a href="settings.html"><svg><use href="#icon-industry"/></svg>Settings</a></li>
+    <li><a href="reports.html"><svg><use href="#nav-chart"/></svg>Reports</a></li>
+    <li><a href="settings.html"><svg><use href="#nav-set"/></svg>Settings</a></li>
   </ul>
 </nav>
 
 <script src="script.js"></script>
+<script src="claims.js"></script>
+<script src="portal.js"></script>
 </body>
 </html>

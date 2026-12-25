@@ -7,19 +7,19 @@
 window.CaseFlow = (() => {
   const DATA = {
     "great-eastern-claims": {
-      say: "The AI looks first, but a claim only closes when an adjuster agrees.",
-      flow: `a s 0 0 Claim comes in,|with photos
-b p 1 0 Open the|worklist @B
-c p 2 0 AI checks|each photo
-d p 3 0 Findings, cost,|confidence @A
+      say: "The AI looks first, but a claim only closes when an adjuster signs it off.",
+      flow: `a s 0 0 Claim comes in,|with a photo
+b p 1 0 Open it from|the list @B
+c p 2 0 AI checks|the photo
+d p 3 0 Outlines, cost,|how sure it is @A
 e q 4 0 Adjuster|agrees?
-f e 5 0 Final report,|signed off
-g p 4 1 Back to the|claim detail
+f e 5 0 Report signed,|claim paid
+g p 4 1 Change the cost|or reject it
 n n 1 1 AI points.|People decide.`,
-      links: "a>b, b>c, c>d, d>e, e>f Yes, e>g No, g>d",
-      A: ["Assessment results", `f 0 0 480 34\nt 16 23 Claims\nv 110 34 110 300\nl 16 62 72 4\nh 130 68 Assessment results\nb 130 84 330 62\np 140 93 50 44\nt 204 110 Left headlight, crack\nt 204 132 Medium · 94% sure\nb 130 156 330 62\np 140 165 50 44\nt 204 182 Right headlight\nt 204 204 Low · 91% sure\nt 130 262 Total S$400\nk 316 240 144 36 Make the report`],
-      B: ["The worklist", `t 14 30 Auto claims\nc 14 44 52 26 All\nc 72 44 72 26 Pending\nb 14 84 172 84\np 24 94 46 46\nt 80 110 Tesla Model Y\nc 80 122 74 24 In review\nb 14 180 172 84\np 24 190 46 46\nt 80 206 Honda Civic\nc 80 218 74 24 Resolved\nb 14 276 172 84\np 24 286 46 46\nl 80 300 80 3`],
-      notes: ["Always show how sure the AI is", "Cost sits beside the damage, not on another page", "Same card for all four claim types"]
+      links: "a>b, b>c, c>d, d>e, e>f Yes, e>g No, g>f",
+      A: ["What the AI found", `f 0 0 480 34\nt 16 23 Claims\nv 110 34 110 300\nl 16 62 72 4\nh 126 64 What the AI found\np 126 80 166 140\nz M160 120L240 110L262 160L190 176Z\nz M150 190L220 186L236 206L166 210Z\nb 306 80 160 78\nt 316 100 Light, S$280\nt 316 118 94% sure\nk 316 126 64 24 Accept\nc 386 126 64 24 Reject\nb 306 168 160 78\nt 316 188 Bumper, S$120\nt 316 206 91% sure\nk 316 214 64 24 Accept\nc 386 214 64 24 Reject\nh 126 278 S$400\nk 336 258 130 32 Create the report`],
+      B: ["The list", `t 14 30 Vehicle claims\nc 14 44 52 26 All\nc 72 44 72 26 Pending\nb 14 84 172 84\np 24 94 46 46\nt 80 110 Toyota Hybrid\nt 80 132 Pending\nb 14 180 172 84\np 24 190 46 46\nt 80 206 Honda Civic\nt 80 228 Resolved\nb 14 276 172 84\np 24 286 46 46\nl 80 300 80 3`],
+      notes: ["If the AI isn’t sure, it says so", "Cost sits beside the damage, not on another page", "Same list for all four claim types"]
     },
     "oracle-ai-email": {
       say: "One path from a plain sentence to a sent email, with a person checking before anything goes out.",

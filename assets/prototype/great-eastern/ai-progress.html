@@ -5,8 +5,9 @@
 <script src="frame-top.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Anomaly Assessment · Great Eastern</title>
+<title>AI photo check, Great Eastern</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="refresh.css">
 </head>
 <body class="theme-slate">
 
@@ -25,6 +26,9 @@
   <symbol id="icon-industry" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21V11l5 3.2V11l5 3.2V11l6 3.75V21H3zM6 5h2v3H6V5zm5-2h2v3h-2V3zm5 3h2v3h-2V6z"/></symbol>
   <symbol id="icon-warning" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 1 21h22L12 3zm0 5 6.9 11H5.1L12 8zm-1 3v4h2v-4h-2zm0 5.5v2h2v-2h-2z"/></symbol>
   <symbol id="icon-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 2v6l5 3 1-1.6-4-2.4V6h-2z"/></symbol>
+  <symbol id="nav-home" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></symbol>
+  <symbol id="nav-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"/></symbol>
+  <symbol id="nav-set" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h9V4h4v2h5v2h-5v2h-4V8H3zM3 16h3v-2h4v2h11v2H10v2H6v-2H3z"/></symbol>
 </svg>
 
 <div class="page">
@@ -33,7 +37,7 @@
     <a href="index.html" class="brand-logo" data-no-transition>
       <img class="ge-logo-img" src="ge-logo.svg" alt="Great Eastern">
     </a>
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" aria-label="Main">
       <a href="index.html">Dashboard</a>
       <a href="claims.html" class="active">Claims</a>
       <a href="reports.html">Reports</a>
@@ -50,90 +54,62 @@
 
   <div class="main-split">
     <aside class="sidebar">
-      <div class="sidebar-header">Claims Portfolio</div>
-      <nav class="categories-list">
-        <a class="cat-item active" href="claims.html"><svg><use href="#icon-car"/></svg>Auto (Vehicles)</a>
+      <div class="sidebar-header">Claim types</div>
+      <nav class="categories-list" aria-label="Claim types">
+        <a class="cat-item active" href="claims.html"><svg><use href="#icon-car"/></svg>Vehicles</a>
         <a class="cat-item" href="homeowners.html"><svg><use href="#icon-house"/></svg>Homeowners</a>
-        <a class="cat-item" href="building-owners.html"><svg><use href="#icon-building"/></svg>Building Owners</a>
+        <a class="cat-item" href="building-owners.html"><svg><use href="#icon-building"/></svg>Building owners</a>
         <a class="cat-item" href="manufacturers.html"><svg><use href="#icon-industry"/></svg>Manufacturers</a>
       </nav>
-      <div class="sidebar-promo">
-        <div class="title">AI Autopilot Enabled</div>
-        <div class="body">Anomaly detection running on live claim payloads for instant verification.</div>
-      </div>
     </aside>
 
     <main class="main-content">
+      <div class="breadcrumb">
+        <a class="muted" data-to="list" href="claims.html">Claims</a><span class="muted">&gt;</span><a class="muted" data-to="claim-detail" data-t="what" href="claim-detail.html">Toyota Hybrid</a><span class="muted">&gt;</span><span class="current">AI check</span>
+      </div>
+
       <div class="page-head">
         <div>
-          <p class="ai-title">Toyota Hybrid • SGH492L</p>
-          <p class="ai-sub">Executing AI-Anomaly Assessment flow</p>
+          <h1>Checking the photo</h1>
+          <p>The AI looks for damage and estimates each repair. You make the decisions.</p>
         </div>
       </div>
 
-      <div class="ai-progress-card" data-ai-progress>
-        <div class="meter-wrap">
-          <div class="circular-meter">
-            <svg viewBox="0 0 100 100">
-              <circle class="track" cx="50" cy="50" r="42"/>
-              <circle class="progress" cx="50" cy="50" r="42"/>
-            </svg>
-            <div class="meter-icon"><svg width="28" height="28"><use href="#icon-clock"/></svg></div>
-          </div>
-          <p class="running">AI Assessment Running...</p>
-          <p class="elapsed">Processing elapsed: 02:35</p>
-          <p class="redirect-msg" hidden>Redirecting to your results...</p>
-        </div>
-
-        <div class="steps-row">
-          <div class="step done">
-            <div class="step-dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#10B981"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div>
-              <p class="title">Step 1: Photo Processing</p>
-              <p class="sub">Completed verification of 10 image files</p>
-            </div>
-          </div>
-          <div class="step-line done"></div>
-          <div class="step active">
-            <div class="step-dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" stroke="#003DA5" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" fill="#003DA5"/></svg></div>
-            <div>
-              <p class="title">Step 2: Damage Area Identification</p>
-              <p class="sub">In progress - Scanning bumper elements...</p>
-            </div>
-          </div>
-          <div class="step-line"></div>
-          <div class="step">
-            <div class="step-dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" stroke="#E2E8F0" stroke-width="2" fill="none"/></svg></div>
-            <div>
-              <p class="title">Step 3: Cost and Part Estimation</p>
-              <p class="sub">Pending automated damage analysis</p>
-            </div>
-          </div>
-        </div>
+      <div class="review">
+        <figure class="photo"></figure>
+        <section class="panel">
+          <h2>The check</h2>
+          <ol class="steps">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Open the photo</b><span data-t="view"></span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Find the damage</b>Outline each damaged part</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Estimate the cost</b>Price a repair or a new part</li>
+          </ol>
+        </section>
       </div>
 
-      <div class="notice-banner">
-        <svg width="24" height="24"><use href="#icon-warning"/></svg>
-        <p>Our AI claims module evaluates image metadata and cross-references damage geometry profiles to flag non-standard anomalies. This assessment takes less than 3 minutes on average.</p>
+      <div class="next-bar">
+        <div role="status"><p id="say">This takes about 5 seconds.</p></div>
+        <div><a class="btn quiet" data-to="claim-detail" href="claim-detail.html">Back to the claim</a><a class="btn btn-primary" id="go" data-to="ai-results" href="ai-results.html" hidden>See what it found</a></div>
       </div>
     </main>
   </div>
 
   <footer class="footer-bar">
     <span>© 2025 Great Eastern Life. All rights reserved.</span>
-    <div class="footer-links"><a href="#">Legal Notice</a><a href="#">Terms of Use</a><a href="#">Privacy Policy</a></div>
   </footer>
 </div>
 
-<nav class="mobile-nav">
+<nav class="mobile-nav" aria-label="Main, bottom">
   <ul>
-    <li><a href="index.html"><svg><use href="#icon-house"/></svg>Dashboard</a></li>
+    <li><a href="index.html"><svg><use href="#nav-home"/></svg>Dashboard</a></li>
     <li><a href="claims.html" class="active"><svg><use href="#icon-car"/></svg>Claims</a></li>
-    <li><a href="reports.html"><svg><use href="#icon-building"/></svg>Reports</a></li>
-    <li><a href="settings.html"><svg><use href="#icon-industry"/></svg>Settings</a></li>
+    <li><a href="reports.html"><svg><use href="#nav-chart"/></svg>Reports</a></li>
+    <li><a href="settings.html"><svg><use href="#nav-set"/></svg>Settings</a></li>
   </ul>
 </nav>
 
 <script src="script.js"></script>
+<script src="claims.js"></script>
+<script src="portal.js"></script>
 </body>
 </html>

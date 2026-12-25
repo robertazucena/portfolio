@@ -5,8 +5,9 @@
 <script src="frame-top.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toyota Hybrid SGH492L · Great Eastern</title>
+<title>Toyota Hybrid SGH492L, Great Eastern</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="refresh.css">
 </head>
 <body>
 
@@ -24,6 +25,9 @@
   <symbol id="icon-building" viewBox="0 0 24 24"><path fill="currentColor" d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6h5a1 1 0 0 1 1 1v10h-7v-4h-3v4H4zm3-14h2v2H7V7zm4 0h2v2h-2V7zm-4 4h2v2H7v-2zm4 0h2v2h-2v-2zm-4 4h2v2H7v-2zm4 0h2v2h-2v-2zm6-1h2v2h-2v-2zm0 4h2v2h-2v-2z"/></symbol>
   <symbol id="icon-industry" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21V11l5 3.2V11l5 3.2V11l6 3.75V21H3zM6 5h2v3H6V5zm5-2h2v3h-2V3zm5 3h2v3h-2V6z"/></symbol>
   <symbol id="icon-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M4 19h16v2H4v-2zm1-3 4.5-6 3.5 4 5.5-7.5L21 10l-1.6 1.2-2.4-3.2-5.5 7.5-3.5-4L6.6 17 5 16z"/></symbol>
+  <symbol id="nav-home" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></symbol>
+  <symbol id="nav-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"/></symbol>
+  <symbol id="nav-set" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h9V4h4v2h5v2h-5v2h-4V8H3zM3 16h3v-2h4v2h11v2H10v2H6v-2H3z"/></symbol>
 </svg>
 
 <div class="page">
@@ -32,7 +36,7 @@
     <a href="index.html" class="brand-logo" data-no-transition>
       <img class="ge-logo-img" src="ge-logo.svg" alt="Great Eastern">
     </a>
-    <nav class="nav-tabs">
+    <nav class="nav-tabs" aria-label="Main">
       <a href="index.html">Dashboard</a>
       <a href="claims.html" class="active">Claims</a>
       <a href="reports.html">Reports</a>
@@ -49,82 +53,83 @@
 
   <div class="main-split">
     <aside class="sidebar">
-      <div class="sidebar-header">Claims Portfolio</div>
-      <nav class="categories-list">
-        <a class="cat-item active" href="claims.html"><svg><use href="#icon-car"/></svg>Auto (Vehicles)</a>
+      <div class="sidebar-header">Claim types</div>
+      <nav class="categories-list" aria-label="Claim types">
+        <a class="cat-item active" href="claims.html"><svg><use href="#icon-car"/></svg>Vehicles</a>
         <a class="cat-item" href="homeowners.html"><svg><use href="#icon-house"/></svg>Homeowners</a>
-        <a class="cat-item" href="building-owners.html"><svg><use href="#icon-building"/></svg>Building Owners</a>
+        <a class="cat-item" href="building-owners.html"><svg><use href="#icon-building"/></svg>Building owners</a>
         <a class="cat-item" href="manufacturers.html"><svg><use href="#icon-industry"/></svg>Manufacturers</a>
       </nav>
-      <div class="sidebar-promo">
-        <div class="title">AI Autopilot Enabled</div>
-        <div class="body">Anomaly detection running on live claim payloads for instant verification.</div>
-      </div>
     </aside>
 
     <main class="main-content">
       <div class="breadcrumb">
-        <a class="muted" href="claims.html">Claims</a><span class="muted">&gt;</span><span class="current">Toyota Hybrid SGH492L</span>
+        <a class="muted" data-to="list" href="claims.html">Claims</a><span class="muted">&gt;</span><span class="current" data-t="id">O3492</span>
       </div>
 
       <div class="status-banner">
         <div>
-          <h1>Toyota Hybrid</h1>
-          <p class="sub">SGH492L • July 17, 2025</p>
+          <h1 data-t="what">Toyota Hybrid</h1>
+          <p class="sub"><span data-t="ref">SGH492L</span>, received <span data-t="date">17 Jul 2025</span></p>
         </div>
-        <span class="status-pill status-pending">Under Verification</span>
+        <span class="status-pill status-pending" id="status">Pending</span>
       </div>
 
       <div class="detail-grid">
+        <div class="spec-col">
         <section class="panel spec-panel">
-          <h2>Claimant Specifications</h2>
+          <h2>Claim details</h2>
           <div class="spec-list">
-            <div class="spec-row"><p class="k">Vehicle Model</p><p class="v">Toyota Hybrid</p></div>
-            <div class="spec-row"><p class="k">Plate Number</p><p class="v">SGH492L</p></div>
-            <div class="spec-row"><p class="k">Claimant</p><p class="v">Abraham Saw</p></div>
-            <div class="spec-row"><p class="k">Submission Date</p><p class="v">July 17, 2025</p></div>
-            <div class="spec-row"><p class="k">Policy Identifier</p><p class="v">GE-AUTO-2025-4891</p></div>
+            <div class="spec-row"><p class="k">Reference</p><p class="v" data-t="ref"></p></div>
+            <div class="spec-row"><p class="k">Claimant</p><p class="v" data-t="who"></p></div>
+            <div class="spec-row"><p class="k">Received</p><p class="v" data-t="date"></p></div>
+            <div class="spec-row"><p class="k">Policy</p><p class="v" data-t="policy"></p></div>
           </div>
         </section>
 
-        <section class="panel evidence-panel">
-          <h2>Claim Evidence Photos (4)</h2>
-          <div class="mosaic-grid">
-            <img src="photos/6689ddb68f_photo-1749043140503-da3546679d54.webp" style="border-radius:10px;width:100%;height:134px;object-fit:cover;" alt="Damage evidence photo">
-            <img src="photos/c5619c9f61_photo-1597328290883-50c5787b7c7e.webp" style="border-radius:10px;width:100%;height:134px;object-fit:cover;" alt="Damage evidence photo">
-            <img src="photos/253fd594c8_photo-1654027197679-84c14708d5de.webp" style="border-radius:10px;width:100%;height:134px;object-fit:cover;" alt="Damage evidence photo">
-            <img src="photos/7d790559a9_photo-1484136540910-d66bb475348d.webp" style="border-radius:10px;width:100%;height:134px;object-fit:cover;" alt="Damage evidence photo">
-          </div>
+        <section class="panel">
+          <h2>Progress</h2>
+          <ol class="steps journey"></ol>
         </section>
-      </div>
+        </div>
+
+        <div class="photo-col">
+        <section class="panel evidence-panel">
+          <h2>Photo</h2>
+          <figure class="photo"></figure>
+          <p class="photo-note" id="photo-note" role="status"></p>
+        </section>
 
       <section class="panel notes-panel">
-        <h2>Adjuster Log Notes</h2>
-        <p>Applicant reported a minor collision in a carpark affecting the left and right front headlamp regions. Collision impact speed was less than 15 km/h. Uploaded damage photos show localized structural cracking around the glass housings. Requesting anomaly validation on impact severity.</p>
+        <h2>What happened</h2>
+        <p data-t="note"></p>
       </section>
+        </div>
+      </div>
 
       <div class="detail-actions">
-        <a class="btn-link" href="claims.html">&lt; Back to Worklist</a>
-        <a class="btn btn-primary" href="ai-progress.html"><svg class="icon-sm"><use href="#icon-chart"/></svg>Execute Anomaly Detection</a>
+        <a class="btn-link" data-to="list" href="claims.html">Back to claims</a>
+        <a class="btn btn-primary" id="next-step" href="ai-progress.html">Run the AI check</a>
       </div>
     </main>
   </div>
 
   <footer class="footer-bar">
     <span>© 2025 Great Eastern Life. All rights reserved.</span>
-    <div class="footer-links"><a href="#">Legal Notice</a><a href="#">Terms of Use</a><a href="#">Privacy Policy</a></div>
   </footer>
 </div>
 
-<nav class="mobile-nav">
+<nav class="mobile-nav" aria-label="Main, bottom">
   <ul>
-    <li><a href="index.html"><svg><use href="#icon-house"/></svg>Dashboard</a></li>
+    <li><a href="index.html"><svg><use href="#nav-home"/></svg>Dashboard</a></li>
     <li><a href="claims.html" class="active"><svg><use href="#icon-car"/></svg>Claims</a></li>
-    <li><a href="reports.html"><svg><use href="#icon-building"/></svg>Reports</a></li>
-    <li><a href="settings.html"><svg><use href="#icon-industry"/></svg>Settings</a></li>
+    <li><a href="reports.html"><svg><use href="#nav-chart"/></svg>Reports</a></li>
+    <li><a href="settings.html"><svg><use href="#nav-set"/></svg>Settings</a></li>
   </ul>
 </nav>
 
 <script src="script.js"></script>
+<script src="claims.js"></script>
+<script src="portal.js"></script>
 </body>
 </html>
