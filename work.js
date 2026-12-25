@@ -10,9 +10,9 @@ window.PortfolioWork = ({ M }) => {
   const email = `<span class="em-brief"><small>Your brief</small><b><u>A warm thank-you</u><u>to our Q3 customers</u></b><i>Write it</i></span>
     <span class="em-mail"><span class="em-b" style="--i:0">${pic("email-win", "", 1)}</span><b class="em-b" style="--i:1">We couldn’t have done it without you.</b><span class="em-b em-t" style="--i:2"><i></i><i></i><i></i></span><em class="em-b" style="--i:3">Read the full story →</em></span>`;
 
-  /* Great Eastern: the case study's own check on a real photo. A beam reads it, the broken light is outlined, three steps run, and the cost arrives */
-  const claims = `${pic("photo-great-eastern-claims", "x-photo")}<span class="gc-beam"></span><svg class="x-photo gc-mark" viewBox="100 0 1400 1400" aria-hidden="true"><path d="M554 743 603 726 911 711 1039 923 985 958 714 940 603 866Z"/><path d="M554 743 603 726 911 711 1039 923 985 958 714 940 603 866Z"/></svg><b class="gc-tag">94% sure</b>
-    <span class="gc-now">${["Open the photo", "Find the damage", "Estimate the cost"].map((t, i) => `<span style="--i:${i}">${t}</span>`).join("")}<b>Corner light broken<em>S$280</em></b><i></i></span>`;
+  /* Great Eastern: the case study's own check on a real photo. A beam reads it, the crack is marked, three steps run, and the cost arrives */
+  const claims = `${pic("photo-great-eastern-claims", "x-photo")}<span class="gc-beam"></span><span class="gc-mark"><b>Microcrack 91%</b></span>
+    <span class="gc-now">${["Photo Processing", "Damage Area Identification", "Cost and Part Estimation"].map((t, i) => `<span style="--i:${i}">${t}</span>`).join("")}<b>Right headlight<em>S$120</em></b><i></i></span>`;
 
   /* ON Engineers: the plot from their home page over a live substation. Two sweeps along the 50 Hz wave; the pulses of a fault gather on its slopes */
   const roll = (n => () => (n = n * 16807 % 2147483647) / 2147483647)(7), bell = () => (roll() + roll() + roll() - 1.5) / 1.5;
@@ -169,7 +169,7 @@ window.PortfolioWork = ({ M }) => {
   /* slug: [shape, scene, one line, result]. A result is a number Robert has confirmed (it must match his CV), or a fact already on the case study. */
   const SHOW = {
     "oracle-ai-email": ["wide", photo("oracle-ai-email"), "Say what the email is for, and an on-brand one builds itself.", "100+ emails made, 1–2 days saved on each"],
-    "great-eastern-claims": ["square", claims, "AI marks the damage in each photo. People decide.", "~67% faster claim reviews"],
+    "great-eastern-claims": ["square", claims, "AI reads the damage photos, so people can decide faster.", "~67% faster claim reviews"],
     "oracle-customer-moments": ["square", moments, "Personal cards that help teams stay close to their customers.", "~66% of the sales team uses it"],
     "changi-oracle-cloud": ["wide", photo("changi-oracle-cloud"), "Cloud cost and capacity that follow the airport’s passengers.", "Helped move the deal to its next stage"],
     "grab-employee-portal": ["square", grab, "Scattered tools, news and tasks, brought to one front door.", "~73% less time finding things"],

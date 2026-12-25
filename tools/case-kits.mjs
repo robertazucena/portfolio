@@ -463,7 +463,7 @@ const SPEC = {
     pins: ["analytics.html", [["Open page", "A blue edge shows where you are.", ".sidebar-tab.active .icon"], ["Page title", "The largest text, so it is read first.", ".greeting h1"], ["Search", "In the same place on every page.", ".search-pill"], ["Number card", "The same card for every key figure.", ".stat-card"], ["Trend", "One line, with today’s value at the end.", ".trend-card"]]] },
 
   mu: { slug: "mufg-asia-pacific", dir: "mufg", home: "index.html", kit: {
-    hero: { photo: "meet", pos: "50% 50%", small: "57% 50%", alt: "The What’s New page on a laptop, on a sunlit wooden table" },
+    hero: { photo: "boardroom", pos: "50% 45%", small: "36% 50%", alt: "The What’s New page on the big screen in a wood-panelled boardroom, with leather chairs around the table" },
     pale: "#ECE9E4",
     tiles: [["MUFG red", "#E60000"], ["Deep red", "#8A0000"], ["Paper", "#F6F4F1"], ["Warm grey", "#5B534D"], ["Ink", "#14110F"]],
     intro: ["A corporate banking website for Asia Pacific. It shows businesses what the bank can do for them, where its money goes, and who to call in each city.", "I designed it and built it by hand, so what was drawn is what appears on every screen."],
