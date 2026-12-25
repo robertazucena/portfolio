@@ -4,7 +4,7 @@
    Opened on its own (not in a frame), it does nothing. */
 (function () {
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
-  if (!framed) return;
+  if (!framed || location.hash) return; /* a link to one part of a page must land there */
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   var user = false, done = false;
   ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) {
