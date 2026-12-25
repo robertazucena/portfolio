@@ -118,10 +118,11 @@ window.PortfolioWork = ({ M }) => {
   /* Grab: scattered tools fall into one place */
   const grab = `<img class="gr-logo" src="assets/logos/grab.png" alt="" loading="lazy"><span class="gr-tiles">${[["My activity", -42, 30, -24], ["Timesheets", 6, -34, 18], ["Payslips", 44, 20, 30], ["Connections", -34, 26, 22], ["Leave", 10, 34, -28], ["Skill Center", 40, -36, -16]].map(([t, x, y, r], i) => `<span style="--i:${i};--x:${x}cqw;--y:${y}cqw;--r:${r}deg">${pic("grab-" + i)}<b>${t}</b></span>`).join("")}</span>${pic("grab-skyline", "gr-sky")}`;
 
-  /* MUFG: the red ribbon runs through the seven offices, each with the time there right now */
+  /* MUFG: the site's fine red wave behind the seven offices, each with the time there right now. Every line repeats after 800, so the drift loops */
   const CITY = [["Mumbai", "Asia/Kolkata"], ["Jakarta", "Asia/Jakarta"], ["Singapore", "Asia/Singapore"], ["Taipei", "Asia/Taipei"], ["Seoul", "Asia/Seoul"], ["Tokyo", "Asia/Tokyo"], ["Sydney", "Australia/Sydney"]];
   const now = z => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: z }).format();
-  const mufg = `<svg class="mu-rib" viewBox="0 0 1600 500" preserveAspectRatio="none"><defs><linearGradient id="mug"><stop stop-color="#ff3b30"/><stop offset=".5" stop-color="#ff8a7a"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs>${each(3, i => `<path style="--i:${i}" d="M0 ${230 + i * 26}C200 ${90 + i * 40} 300 ${90 + i * 40} 400 ${230 + i * 14}S600 ${390 - i * 20} 800 ${230 + i * 26}S1100 ${90 + i * 40} 1200 ${230 + i * 14}S1400 ${390 - i * 20} 1600 ${230 + i * 26}V${300 + i * 20}C1400 ${430 - i * 10} 1300 ${420 - i * 10} 1200 ${280 + i * 14}S1000 ${130 + i * 40} 800 ${300 + i * 20}S500 ${420 - i * 10} 400 ${280 + i * 14}S200 ${130 + i * 40} 0 ${300 + i * 20}Z"/>`)}</svg>
+  const wave = k => { const s = k / 35 - .5; return "M" + Array.from({ length: 101 }, (_, n) => { const u = n / 50 * Math.PI * 2; return `${n * 16} ${(250 + 62 * Math.sin(u) + s * 400 * (.55 + .4 * Math.sin(u + 1.7)) + 8 * Math.sin(2 * u + k * .11)).toFixed(1)}`; }).join("L"); };
+  const mufg = `<span class="mu-wave"><svg viewBox="0 0 1600 500" preserveAspectRatio="none">${each(36, k => `<path d="${wave(k)}" opacity="${(.12 + .6 * Math.cos((k / 35 - .5) * Math.PI)).toFixed(2)}"/>`)}</svg></span>
     <b class="mu-h">One bank,<br>seven clocks.</b><span class="mu-c">${CITY.map(([c, z], i) => `<span style="--i:${i}"><i></i><b data-z="${z}">${now(z)}</b>${c}</span>`).join("")}</span>`;
 
   /* Kahera: tap, tap, tap, and the change is already worked out */
