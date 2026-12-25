@@ -33,8 +33,8 @@ g p 4 0 Pick people|and a time
 h e 5 0 Sent. Watch|the results
 n n 5 1 The AI drafts.|People have|the last word.`,
       links: "a>b, a>c, b>d, c>d, d>e, e>g Yes, e>f No, f>g, g>h",
-      A: ["The live editor", `t 16 25 Emails\nk 398 8 66 28 Send\nv 0 44 480 44\nc 16 56 88 26 Structure\nk 110 56 84 26 Preview\nb 16 92 270 208\np 26 102 250 92\nh 28 222 We did it together\nl 28 240 230 4\nb 302 92 162 88\nt 314 114 Details\nl 314 130 130 3\nb 302 192 162 90\nt 314 214 Send to\nc 314 226 66 24 Clients\nc 386 226 68 24 Sales`],
-      B: ["Ask it to change", `p 14 20 172 90\nh 14 142 We did it\nl 14 160 166 6\nk 14 248 112 30 Read more\nv 0 294 200 294\nt 14 316 Ask AI to refine\nb 14 326 172 28\nc 14 362 80 26 Formal\nc 100 362 80 26 Shorter`],
+      A: ["The live editor", `t 16 25 Back to Home\nk 384 8 80 28 Schedule\nv 0 44 480 44\nc 16 56 88 26 Structure\nk 110 56 84 26 Preview\nb 16 92 270 208\np 26 102 250 92\nh 28 222 We did it together\nl 28 240 230 4\nb 302 92 162 88\nt 314 114 Details\nl 314 130 130 3\nb 302 192 162 90\nt 314 214 Send to\nc 314 226 66 24 Clients\nc 386 226 68 24 Sales`],
+      B: ["Ask it to change", `p 14 20 172 90\nh 14 142 We did it\nl 14 160 166 6\nk 14 248 112 30 Read more\nv 0 294 200 294\nt 14 316 Ask AI to change it\nb 14 326 172 28\nc 14 362 80 26 Formal\nc 100 362 80 26 Shorter`],
       notes: ["Preview is the real email, not a mock", "Rules first: which modules and tones the AI may use", "One tap beats writing another prompt"]
     },
     "oracle-customer-moments": {

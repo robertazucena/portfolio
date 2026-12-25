@@ -1,12 +1,10 @@
-/* Home hero: the brief types itself, the email composes module by module,
-   over a WebGL shape-shifting gradient. Mounted by the Home view in script.js. */
+/* Home hero: the brief types itself, the right side loads as grey shapes, then each part of the email fills in.
+   Also the editor, analytics and template behaviour. Mounted by script.js. */
 (function () {
   "use strict";
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
   var BRIEF = "A warm thank-you to OCI customers celebrating our Q3 win, with a link to the full customer story";
-  var BODY = "We're thrilled to share a milestone made possible by your trust. Together we accelerated cloud adoption, streamlined enterprise workloads and unlocked measurable performance gains across the quarter.";
 
   var ICON = {
     check: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -16,44 +14,63 @@
   };
 
   var STEPS = [
-    ["Read the brief and data context", "0.4s"],
-    ["Picked approved header and hero modules", "0.9s"],
-    ["Writing body copy in a warm tone", "1.6s"],
-    ["Added the call to action and predicted send time", "2.1s"]
+    ["Read your brief", "0.4s"],
+    ["Picked an approved header and photo", "0.9s"],
+    ["Wrote the email in a warm tone", "1.6s"],
+    ["Added the button and best send time", "2.1s"]
   ];
+
+  /* Envelope lining: tiny interlaced arcs of the Oracle "O", like the print inside a paper envelope.
+     Each letter of the brief turns one tile, so every email has its own. A 20 x 20 block repeats. */
+  var TILE = 96, SIDE = 20;
+  function lining() {
+    var arcs = function (c) { return [72, 24].map(function (q) { return '<circle cx="' + c + '" cy="' + c + '" r="' + q + '"/>'; }).join(""); }, h = "";
+    for (var i = 0; i < SIDE * SIDE; i++) h += '<use href="#liningTile"/>';
+    return '<svg class="compose-lining" aria-hidden="true"><defs><clipPath id="liningClip"><rect width="96" height="96"/></clipPath>' +
+      '<g id="liningTile"><g clip-path="url(#liningClip)">' + arcs(TILE) + '<circle class="lining-gap" cx="0" cy="0" r="96"/>' + arcs(0) + "</g></g>" +
+      '<pattern id="lining" patternUnits="userSpaceOnUse" width="' + TILE * SIDE + '" height="' + TILE * SIDE + '" patternTransform="scale(.1042)">' + h + '</pattern></defs><rect width="100%" height="100%" fill="url(#lining)" stroke="none"/></svg>';
+  }
+  function line(root, text) {
+    var t = text.toLowerCase().replace(/[^a-z0-9]/g, "") || "oracle";
+    root.querySelectorAll(".compose-lining use").forEach(function (u, i) {
+      var turn = t.charCodeAt((i * 7 + Math.floor(i / SIDE) * 3) % t.length) % 4 * 90;
+      u.setAttribute("transform", "translate(" + i % SIDE * TILE + " " + Math.floor(i / SIDE) * TILE + ") rotate(" + turn + " 48 48)");
+    });
+  }
 
   function markup() {
     return (
-      '<canvas class="compose-bg" aria-hidden="true"></canvas>' +
+      lining() +
       '<div class="compose-inner">' +
       '<div class="compose-copy">' +
       '<h1>Describe the email. <span class="accent">Watch it build itself.</span></h1>' +
-      '<p class="compose-lede">Every module is drawn from approved Oracle components, so what the AI writes is on brand before you touch it.</p>' +
+      '<p class="compose-lede">Say who it is for and why. The email is built from parts your brand team already approved.</p>' +
       '<div class="prompt-box compose-prompt">' +
       '<div class="prompt-top"><label class="prompt-label" for="composeBrief">Your brief</label><span class="compose-status" aria-live="polite"></span></div>' +
       '<textarea id="composeBrief" rows="3" placeholder="Describe the email you want to write"></textarea>' +
       '<div class="prompt-foot">' +
-      '<button class="btn-soft is-set" type="button">' + ICON.clip + " <span><span class=\"chip-pre\">Data: </span>Q3 accounts</span></button>" +
-      '<button class="btn-soft is-set" type="button">' + ICON.tone + " <span><span class=\"chip-pre\">Tone: </span>Warm</span></button>" +
-      '<span class="spacer"></span><button class="btn btn-primary compose-go" type="button">Generate</button><a href="#/editor" class="btn btn-primary compose-open" hidden>Editor →</a>' +
+      '<button class="btn-soft is-set compose-data" type="button" aria-pressed="true" title="Use Q3 account data">' + ICON.clip + " <span><span class=\"chip-pre\">Data: </span>Q3 accounts</span></button>" +
+      '<label class="btn-soft is-set compose-tone">' + ICON.tone + ' <span class="chip-pre">Tone:</span><select aria-label="Tone">' + ["Warm", "Clear", "Formal", "Upbeat"].map(function (t) { return "<option>" + t + "</option>"; }).join("") + "</select></label>" +
+      '<span class="spacer"></span><button class="btn btn-primary compose-go" type="button">Generate</button><a href="#/editor" class="btn btn-primary compose-open" hidden>Open in editor →</a>' +
       "</div></div>" +
+      '<div class="compose-try"><span>Need an idea?</span>' + window.OEGWriter.examples.map(function (x, i) { return '<button type="button" data-x="' + i + '">' + x[0] + "</button>"; }).join("") + "</div>" +
       '<ol class="compose-steps">' +
       STEPS.map(function (s) {
-        return '<li><span class="compose-tick">' + ICON.check + "</span>" + s[0] + "<small>" + s[1] + "</small></li>";
+        return '<li><span class="compose-tick">' + ICON.check + "</span><span>" + s[0] + "</span><small>" + s[1] + "</small></li>";
       }).join("") +
       "</ol></div>" +
-      '<div class="compose-mail" aria-label="Email preview">' +
-      '<div class="compose-meta" data-at="1"><div><span>Subject</span>Celebrating a big win, together</div><div><span>To</span>Q3 OCI accounts · 2,418 recipients</div></div>' +
-      '<div class="compose-hero" data-at="2"><img src="images/win.jpg" alt="A team working together on laptops" /><span class="compose-pin">Approved module · Hero</span><span class="compose-pin compose-pin-tone" data-at="3">Tone · Warm</span></div>' +
+      '<div class="compose-mail" role="group" aria-label="Email preview">' +
+      '<div class="compose-meta" data-at="1"><div><span>Subject</span><b data-f="subject"></b></div><div><span>To</span><b data-f="to"></b></div></div>' +
+      '<div class="compose-hero" data-at="2"><img src="images/win.jpg" alt="A team working together on laptops" /><span class="compose-pin">Approved module · Hero</span><span class="compose-pin compose-pin-tone" data-at="3"></span></div>' +
       '<div class="compose-body">' +
-      '<h2 data-at="2">We couldn\'t have done it without you.</h2>' +
-      '<p data-at="3">Dear Partner,</p>' +
+      '<h2 data-at="2" data-f="h"></h2>' +
+      '<p data-at="3" data-f="g"></p>' +
       '<p class="compose-typed" data-at="3"></p>' +
-      '<div class="compose-sk" aria-hidden="true"><i></i><i></i></div>' +
-      '<div class="compose-cta-row"><span class="compose-cta" aria-hidden="true">Read the full story →</span></div>' +
+      '<div class="compose-sk" aria-hidden="true"><i></i><i></i><i></i></div>' +
+      '<div class="compose-cta-row"><span class="compose-cta" data-f="cta"></span></div>' +
       "</div>" +
       '<div class="compose-stats" data-at="4">' +
-      '<div>Predicted open<b data-n="41.2" data-u="%">…</b></div>' +
+      '<div>Predicted open<b data-n="0" data-u="%">…</b></div>' +
       '<div>Predicted click<b data-n="12.8" data-u="%">…</b></div>' +
       "<div>Best send time<b data-t=\"Tue 10:00\">…</b></div>" +
       "</div></div></div>"
@@ -61,6 +78,7 @@
   }
 
   /* ---------- Composition timeline ---------- */
+  var saved = null;
   function Timeline(root) {
     var self = this;
     var timers = [];
@@ -71,6 +89,7 @@
     var go = root.querySelector(".compose-go");
     var open = root.querySelector(".compose-open");
     function doneState(on) {
+      done = on;
       go.classList.toggle("is-again", on);
       go.classList.toggle("btn-primary", !on);
       if (on) { go.innerHTML = ICON.replay; go.setAttribute("aria-label", "Generate again"); go.title = "Generate again"; }
@@ -78,7 +97,25 @@
       open.hidden = !on;
     }
     var mail = root.querySelector(".compose-mail");
-    var userEdited = false;
+    var userEdited = false, done = false, writing = false, made = "", m, tone = root.querySelector(".compose-tone select"), data = root.querySelector(".compose-data"), picked = false;
+
+    /* write the email for whatever is in the box, and hand the same one to the editor */
+    function draft(text) {
+      made = text || brief.value;
+      line(root, made);
+      m = window.OEGWriter.write(text || brief.value, { tone: picked ? tone.value.toLowerCase() : "", data: data.getAttribute("aria-pressed") === "true" });
+      tone.value = m.tone.charAt(0).toUpperCase() + m.tone.slice(1);
+      EDIT_TPL.brief = window.OEGWriter.template(m);
+      var f = { subject: m.subject, to: m.to + (m.size ? " · " + m.size : ""), h: m.h, g: m.g, cta: m.cta + " →" };
+      Object.keys(f).forEach(function (k) { mail.querySelector('[data-f="' + k + '"]').textContent = f[k]; });
+      var img = mail.querySelector(".compose-hero img"); img.src = m.img; img.alt = m.alt;
+      mail.querySelector(".compose-pin-tone").textContent = "Tone · " + tone.value;
+      steps[2].querySelector("span:nth-child(2)").textContent = "Wrote the email in " + (m.tone === "upbeat" ? "an " : "a ") + m.tone + " tone";
+      var n = mail.querySelectorAll(".compose-stats [data-n]"); n[0].dataset.n = m.open; n[1].dataset.n = m.click;
+    }
+    /* once anything changes, the main button is Generate again, so the next step is always clear */
+    root.querySelector(".compose-open").addEventListener("click", function () { saved = { text: brief.value, picked: picked, tone: tone.value, data: data.getAttribute("aria-pressed") }; });
+    function changed() { if (done) { doneState(false); status.textContent = "Brief changed"; } else if (status.dataset.err) { status.textContent = ""; } delete status.dataset.err; }
 
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function clear() { timers.forEach(clearTimeout); timers = []; }
@@ -93,7 +130,8 @@
         li.classList.toggle("is-now", i === n && n < steps.length);
       });
       mail.classList.toggle("is-done", n >= 4);
-      status.textContent = n >= 4 ? "Ready to send" : n > 0 ? "Composing" : "";
+      mail.setAttribute("aria-busy", String(n < 4));
+      status.textContent = n >= 4 ? "Ready to send" : n > 0 || writing ? "Writing your email" : "";
       root.classList.toggle("is-composing", n > 0 && n < 4);
     }
 
@@ -124,27 +162,37 @@
 
     function finish() {
       setStage(4);
-      typed.textContent = BODY;
+      typed.textContent = m.b;
       stats(false);
       doneState(true);
     }
 
     this.play = function (withBrief) {
       clear();
+      /* coming back from the editor: show the brief and email they left, finished */
+      if (withBrief && saved) {
+        brief.value = saved.text; picked = saved.picked; tone.value = saved.tone; data.setAttribute("aria-pressed", saved.data); userEdited = true;
+        draft(); finish(); return;
+      }
       typed.textContent = "";
       mail.querySelectorAll(".compose-stats b").forEach(function (b) { b.textContent = "…"; });
-      if (REDUCED) { if (!brief.value) brief.value = BRIEF; finish(); return; }
+      if (REDUCED) { if (!brief.value) brief.value = BRIEF; draft(); finish(); return; }
       doneState(false);
+      writing = !withBrief;
+      draft(withBrief ? BRIEF : "");
       setStage(0);
       var start = function () {
-        setStage(1);
-        later(function () { setStage(2); }, 650);
+        writing = true;
+        draft();
+        setStage(0);
+        later(function () { setStage(1); }, 700);
+        later(function () { setStage(2); }, 1250);
         later(function () {
           setStage(3);
-          typeInto(function (s) { typed.textContent = s; }, BODY, 14, function () {
-            later(function () { setStage(4); stats(true); doneState(true); }, 350);
+          typeInto(function (s) { typed.textContent = s; }, m.b, 14, function () {
+            later(function () { setStage(4); stats(true); if (brief.value === made) doneState(true); else status.textContent = "Brief changed"; }, 350);
           });
-        }, 1500);
+        }, 1900);
       };
       if (withBrief) {
         brief.value = "";
@@ -154,117 +202,29 @@
       } else start();
     };
 
-    brief.addEventListener("input", function () { userEdited = true; });
+    brief.addEventListener("input", function () { userEdited = true; picked = false; changed(); });
+    brief.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); go.click(); } });
     brief.addEventListener("focus", function () {
-      if (!userEdited && brief.value.length < BRIEF.length) { userEdited = true; brief.value = BRIEF; }
+      /* clicking in while the example is typing: finish it at once, selected, so typing replaces it */
+      if (!userEdited && brief.value.length < BRIEF.length) { userEdited = true; brief.value = BRIEF; brief.select(); self.play(false); setTimeout(function () { if (brief.value === BRIEF) brief.select(); }, 60); }
     });
     go.addEventListener("click", function () {
       if (!userEdited && brief.value.length < BRIEF.length) brief.value = BRIEF;
+      if (!brief.value.trim()) { status.textContent = "Write a short brief first"; status.dataset.err = "1"; brief.focus(); return; }
+      userEdited = true;
       self.play(false);
+      if (mail.getBoundingClientRect().top > innerHeight * 0.6) mail.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
     });
-    root.querySelectorAll(".btn-soft.is-set").forEach(function (b) {
-      b.setAttribute("aria-pressed", "true");
-      b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); });
+    root.querySelector(".compose-try").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      clear(); brief.value = window.OEGWriter.examples[+b.dataset.x][1]; picked = false; userEdited = true; go.click();
+    });
+    tone.addEventListener("change", function () { picked = true; if (!userEdited) brief.value = BRIEF; userEdited = true; go.click(); });
+    data.addEventListener("click", function () {
+      data.setAttribute("aria-pressed", String(data.getAttribute("aria-pressed") !== "true"));
+      if (!userEdited) brief.value = BRIEF; userEdited = true; go.click();
     });
     this.stop = clear;
-  }
-
-  /* ---------- Shape-shifting gradient (WebGL) ---------- */
-  var FRAG = [
-    "precision mediump float;",
-    "uniform vec2 r;uniform float t;uniform vec2 f;uniform vec2 m;",
-    "float H(vec2 p){",
-    " vec2 q=p*1.35;",
-    " q+=.42*vec2(sin(q.y*1.3+t*.32),cos(q.x*1.1-t*.27));",
-    " q+=.28*vec2(sin(q.y*2.2-t*.21+1.7),cos(q.x*1.9+t*.24+.6));",
-    " return sin(q.x*1.15+t*.17)*cos(q.y*1.35-t*.13)+.35*sin(length(q)*2.1-t*.4);",
-    "}",
-    "void main(){",
-    " vec2 uv=gl_FragCoord.xy/r;",
-    " vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y)*1.6+m*.25;",
-    " float h=H(p);",
-    " vec2 e=vec2(.004,0.);",
-    " vec3 n=normalize(vec3(H(p-e.xy)-H(p+e.xy),H(p-e.yx)-H(p+e.yx),.035));",
-    " vec3 L=normalize(vec3(-.45+m.x*.4,.55+m.y*.4,.75));",
-    " float dif=clamp(dot(n,L),0.,1.);",
-    " float spec=pow(clamp(dot(reflect(-L,n),vec3(0,0,1)),0.,1.),28.);",
-    " vec3 blue=vec3(.145,.388,.922),violet=vec3(.486,.227,.929),orange=vec3(1.,.353,.235),red=vec3(.78,.275,.204);",
-    " float k=h*.5+.5;",
-    " vec3 c=mix(blue,violet,smoothstep(.0,.45,k));",
-    " c=mix(c,orange,smoothstep(.4,.8,k+.15*sin(p.x*.8+t*.1)));",
-    " c=mix(c,red,smoothstep(.78,1.,k));",
-    " c=mix(c,vec3(1.),.66)*(.84+.2*dif)+spec*.22;",
-    " vec2 d=(uv-f)*vec2(r.x/r.y,1.);",
-    " float a=.14+.5*exp(-dot(d,d)*1.4);",
-    " a*=smoothstep(0.,.32,uv.y);",
-    " a=clamp(a*.9+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,0.,1.);",
-    " gl_FragColor=vec4(c*a,a);",
-    "}"
-  ].join("\n");
-
-  function Field(canvas, focusEl) {
-    var gl = canvas.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "low-power" });
-    if (!gl) { canvas.parentNode.classList.add("no-gl"); return; }
-    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
-    var pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { canvas.parentNode.classList.add("no-gl"); return; }
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    var U = { r: gl.getUniformLocation(pr, "r"), t: gl.getUniformLocation(pr, "t"), f: gl.getUniformLocation(pr, "f"), m: gl.getUniformLocation(pr, "m") };
-
-    var scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.6;
-    var focus = [0.7, 0.5], mouse = [0, 0], target = [0, 0];
-    var visible = true, raf = 0, t0 = performance.now(), tOffset = 14;
-
-    function size() {
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.round(w * scale));
-      canvas.height = Math.max(1, Math.round(h * scale));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      var a = canvas.getBoundingClientRect(), b = focusEl.getBoundingClientRect();
-      focus = [(b.left + b.width / 2 - a.left) / a.width, 1 - (b.top + b.height * 0.45 - a.top) / a.height];
-      if (REDUCED) draw(tOffset);
-    }
-    function draw(t) {
-      gl.uniform2f(U.r, canvas.width, canvas.height);
-      gl.uniform1f(U.t, t);
-      gl.uniform2f(U.f, focus[0], focus[1]);
-      gl.uniform2f(U.m, mouse[0], mouse[1]);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    function loop(now) {
-      if (!canvas.isConnected) return stop();
-      mouse[0] += (target[0] - mouse[0]) * 0.04;
-      mouse[1] += (target[1] - mouse[1]) * 0.04;
-      draw(tOffset + (now - t0) / 1000);
-      raf = requestAnimationFrame(loop);
-    }
-    function run() { if (!raf && visible && !document.hidden && !REDUCED) raf = requestAnimationFrame(loop); }
-    function pause() { cancelAnimationFrame(raf); raf = 0; }
-    function onVis() { document.hidden ? pause() : run(); }
-    function onMove(e) {
-      var a = canvas.getBoundingClientRect();
-      target = [(e.clientX - a.left) / a.width - 0.5, 0.5 - (e.clientY - a.top) / a.height];
-    }
-    var ro = new ResizeObserver(size);
-    var io = new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? run() : pause(); });
-    function stop() {
-      pause(); ro.disconnect(); io.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("pointermove", onMove);
-    }
-    ro.observe(canvas);
-    io.observe(canvas);
-    document.addEventListener("visibilitychange", onVis);
-    if (FINE && !REDUCED) window.addEventListener("pointermove", onMove, { passive: true });
-    size();
-    REDUCED ? draw(tOffset) : run();
   }
 
   /* ---------- Story sections below the templates ---------- */
@@ -282,15 +242,15 @@
         "Write the brief, not the email.",
         "Describe the goal, the audience and the tone in a sentence. The AI turns it into structured, send-ready HTML you can still edit line by line.",
         '<a class="story-link" href="#/editor">Open the editor →</a>',
-        '<div class="vis-card vis-brief"><span class="vis-label">Brief</span>A warm thank-you to OCI customers celebrating our Q3 win</div>' +
-        '<div class="vis-modules">' + modules.map(function (m, i) { return '<div style="--i:' + i + '"><span>' + m[0] + "</span><code>" + m[1] + "</code></div>"; }).join("") + "</div>") +
+        '<div class="vis-card vis-brief"><div class="vis-week-head"><span class="vis-label">Brief</span><b>5 parts written</b></div><p>A warm thank-you to OCI customers celebrating our Q3 win</p>' +
+        '<div class="vis-modules">' + modules.map(function (m, i) { return '<div style="--i:' + i + '"><span>' + m[0] + "</span><code>" + m[1] + "</code></div>"; }).join("") + "</div></div>") +
       row("is-brand",
         "On brand by default.",
         "Every email is composed from approved modules, brand colours and tone settings, so reviews focus on the message instead of the margins.",
         "",
         '<div class="vis-card vis-kit">' +
         '<span class="vis-label">Brand kit</span>' +
-        '<div class="vis-swatches">' + [["#C74634", "Oracle red"], ["#FF5A3C", "Action"], ["#1A1A1A", "Ink"], ["#F8FAFC", "Paper"]].map(function (c) { return '<div><i style="background:' + c[0] + '"></i>' + c[1] + "</div>"; }).join("") + "</div>" +
+        '<div class="vis-swatches">' + [["#C74634", "Oracle red"], ["#1A1A1A", "Ink"], ["#D6D9DE", "Grey"], ["#F8FAFC", "Paper"]].map(function (c) { return '<div><i style="background:' + c[0] + '"></i>' + c[1] + "</div>"; }).join("") + "</div>" +
         '<span class="vis-label">Tone</span><div class="vis-seg"><span class="is-on">Warm</span><span>Formal</span><span>Upbeat</span></div>' +
         '<span class="vis-label">Approved modules</span><div class="vis-approved">' + ["Header", "Hero", "Quote", "Call to action", "Footer"].map(function (m) { return "<span>" + ICON.check + m + "</span>"; }).join("") + "</div>" +
         "</div>") +
@@ -315,7 +275,7 @@
       '<div class="dev-copy"><h2>Generate from your own stack.</h2><p>One endpoint turns a prompt into on-brand HTML. Dispatch, schedule and track campaigns through the same API.</p><a class="story-link" href="#/docs">Read the API docs →</a></div>' +
       '<pre class="dev-code" tabindex="0" aria-label="Example API request"><span class="c-m">POST</span> /v1/emails/generate\n\ncurl -X POST https://api.oracle-emailgen.example/v1/emails/generate \\\n  -H <span class="c-s">"Authorization: Bearer $TOKEN"</span> \\\n  -d <span class="c-s">\'{"prompt":"Q3 cloud success newsletter",\n       "tone":"warm",\n       "context":"q3_accounts"}\'</span></pre>' +
       "</div></section>" +
-      '<section class="close-band"><h2>Your next campaign starts with a sentence.</h2>' +
+      '<section class="close-band"><picture class="close-photo"><source media="(max-width:600px)" srcset="images/sentence-m.webp" /><img src="images/sentence.webp" alt="" width="2000" height="1333" loading="lazy" /></picture><h2>Your next campaign starts with a sentence.</h2>' +
       '<div class="close-actions"><button type="button" class="btn close-primary">Write a brief</button><a href="#/templates" class="btn close-secondary">View all templates</a></div></section>'
     );
   }
@@ -367,7 +327,7 @@
   /* ---------- Editor content per template (Templates and Home cards open their own) ---------- */
   var EDIT_TPL = {
     win: { title: "Win Story Email", campaign: "Q3 Win Story", category: "Customer Success",
-      link: { path: "customers/q3-win-story", img: "images/win.jpg", title: "How OCI customers cut batch times by 38% this quarter", excerpt: "Three customers share how they moved critical workloads to Oracle Cloud Infrastructure, and what changed for their teams." } },
+      link: { path: "customers/q3-win-story", img: "images/win-story.webp", title: "How OCI customers cut batch times by 38% this quarter", excerpt: "Three customers share how they moved critical workloads to Oracle Cloud Infrastructure, and what changed for their teams." } },
     cloud: { title: "Cloud Momentum Email", campaign: "Cloud Momentum Release", category: "Newsletter", img: "images/cloud.jpg", alt: "Earth at night from orbit",
       subject: "Cloud momentum: what shipped this month", h: "This month on Oracle Cloud.", g: "Hi there,",
       b: "We shipped faster provisioning in six regions, new cost controls in the console and a simpler way to move workloads between tenancies. Here is what changed and what it means for your teams.",
@@ -409,6 +369,7 @@
   document.addEventListener("click", function (e) {
     var card = e.target.closest && e.target.closest(".tpl-card, .start-card");
     if (card) { var h = card.querySelector("h3"); editTpl = (h && TITLE_TO_TPL[h.textContent.trim()]) || "win"; }
+    else if (e.target.closest && e.target.closest(".compose-open")) editTpl = "brief";
     else if (e.target.closest && e.target.closest("#newDraftBtn")) editTpl = "win";
   }, true);
 
@@ -424,6 +385,8 @@
     if (cat) Array.prototype.forEach.call(cat.options, function (o) { o.selected = o.textContent === t.category; });
     if (!t.subject) return;
     q(".preview-meta .meta-val", card).textContent = t.subject;
+    if (t.to) { page.querySelectorAll(".meta-val")[1].textContent = t.to; q(".recipient-tag span").textContent = t.to; q(".recipient-tag .x").setAttribute("aria-label", "Remove " + t.to); }
+    if (t.open) [t.open, t.click].forEach(function (v, i) { page.querySelectorAll(".pred-val")[i].textContent = v + "%"; page.querySelectorAll(".pred-fill")[i].dataset.w = v; });
     var img = q(".preview-hero img", card); img.src = t.img; img.alt = t.alt;
     var c = q(".preview-content", card), ps = c.querySelectorAll("p");
     c.querySelector("h2").textContent = t.h;
@@ -558,6 +521,38 @@
     tabs[0].parentNode.setAttribute("role", "tablist");
   }
 
+  /* Recipients, send date and the Send button */
+  function sending(page) {
+    var tags = page.querySelector(".recipient-tags"), form = page.querySelector(".recipient-add"), box = form.querySelector("input"), add = page.querySelector(".add-recipient");
+    var when = page.querySelector(".cfg-when"), send = page.querySelector(".editor-send"), says = page.querySelector(".editor-state"), auto = page.querySelector(".switch input"), sent = false;
+    var tue = new Date(); tue.setDate(tue.getDate() + ((9 - tue.getDay()) % 7 || 7));
+    var wed = new Date(tue); wed.setDate(tue.getDate() + 1);
+    var day = function (d) { return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); };
+    when.options[0].textContent = day(tue) + " at 10:00 AM"; when.options[1].textContent = day(wed) + " at 9:00 AM";
+    function state() {
+      send.textContent = sent ? "Undo" : auto.checked ? "Schedule" : "Send now";
+      send.classList.toggle("btn-primary", !sent); send.classList.toggle("btn-outline", sent);
+      says.textContent = !sent ? "" : auto.checked ? "Scheduled for " + when.value : "Sent";
+    }
+    tags.addEventListener("click", function (e) { var x = e.target.closest(".x"); if (x) { x.parentElement.remove(); box.offsetParent ? box.focus() : add.focus(); } });
+    add.addEventListener("click", function () { form.hidden = false; add.hidden = true; box.focus(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = box.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), err = form.querySelector(".pf-error");
+      err.hidden = ok; box.setAttribute("aria-invalid", String(!ok));
+      if (!ok) { box.focus(); return; }
+      var t = tags.ownerDocument.createElement("span"), x = document.createElement("button"), s = document.createElement("span");
+      t.className = "recipient-tag"; s.textContent = v; x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Remove " + v);
+      t.appendChild(s); t.appendChild(x); tags.appendChild(t); box.value = ""; box.focus();
+    });
+    send.addEventListener("click", function () {
+      if (!sent && !tags.children.length) { says.textContent = "Add a recipient first"; add.hidden ? box.focus() : add.click(); return; }
+      sent = !sent; state();
+    });
+    when.addEventListener("change", state); auto.addEventListener("change", function () { sent = false; state(); });
+    state();
+  }
+
   function editor() {
     var card = document.querySelector(".preview-card");
     if (!card || card.dataset.ai) return;
@@ -568,6 +563,9 @@
     var readBtn = card.querySelector(".read-btn");
     readBtn.setAttribute("aria-haspopup", "dialog");
     readBtn.addEventListener("click", function () { linkPanel(card, tpl, readBtn); });
+    var back = page.querySelector(".editor-back");
+    back.href = cameFrom[0]; back.querySelector("span").textContent = "Back to " + cameFrom[1];
+    sending(page);
     structure(card, Array.prototype.slice.call(page.querySelectorAll(".editor-tab")));
     var content = card.querySelector(".preview-content");
     var ps = content.querySelectorAll("p");
@@ -780,11 +778,11 @@
     page.innerHTML =
       '<div class="pf-head"><span class="pf-avatar" aria-hidden="true">JD</span><div><h1>Jamie Dela Cruz</h1><p>Senior Marketing Manager · Oracle Cloud Marketing, APAC</p></div></div>' +
       '<div class="pf-grid"><form class="pf-main" novalidate>' +
-      '<section class="cfg-card"><h3>Profile</h3><div class="pf-two">' +
+      '<section class="cfg-card"><h3 aria-level="2">Profile</h3><div class="pf-two">' +
       field("pfName", "Full name", "Jamie Dela Cruz") + field("pfTitle", "Job title", "Senior Marketing Manager") +
       field("pfTeam", "Team", "Oracle Cloud Marketing, APAC") + field("pfEmail", "Work email", "jamie.delacruz@oracle.com", { type: "email", readonly: true }) +
       '</div><div class="field"><label for="pfTz">Time zone</label><select id="pfTz"><option selected>Singapore (GMT+8)</option><option>Manila (GMT+8)</option><option>Sydney (GMT+11)</option><option>Tokyo (GMT+9)</option></select></div></section>' +
-      '<section class="cfg-card"><h3>Writing defaults</h3>' +
+      '<section class="cfg-card"><h3 aria-level="2">Writing defaults</h3>' +
       '<div class="field"><span class="pf-label" id="pfToneLabel">Default tone</span><div class="vis-seg pf-seg" role="radiogroup" aria-labelledby="pfToneLabel">' +
       ["Warm", "Clear", "Formal", "Upbeat"].map(function (t, i) { return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" class="' + (i === 0 ? "is-on" : "") + '">' + t + "</button>"; }).join("") +
       "</div></div>" +
@@ -793,22 +791,22 @@
       toggle("Add the unsubscribe footer", "Required for marketing email. Locked on for promo templates.", true) +
       toggle("Ask before sending to over 5,000 people", "Large sends wait for a second approver.", false) +
       "</section>" +
-      '<section class="cfg-card"><h3>Sending identity</h3><div class="pf-two">' +
+      '<section class="cfg-card"><h3 aria-level="2">Sending identity</h3><div class="pf-two">' +
       field("pfFrom", "From name", "Oracle Cloud") + field("pfReply", "Reply-to address", "cloud-apac@oracle.com", { type: "email" }) +
       '</div><p class="pf-error" id="pfReplyError" hidden>Enter an email address, like name@oracle.com.</p></section>' +
-      '<section class="cfg-card"><h3>Notifications</h3>' +
+      '<section class="cfg-card"><h3 aria-level="2">Notifications</h3>' +
       toggle("A campaign finishes sending", "Delivery summary by email.", true) +
       toggle("Weekly performance digest", "Opens, clicks and the best send times, every Monday.", true) +
-      toggle("Someone asks for your approval", "Also shown in the bell menu.", true) +
+      toggle("Someone asks for your approval", "Sent to your work email.", true) +
       "</section>" +
       '<div class="pf-save"><span class="pf-status" aria-live="polite"></span><button type="submit" class="btn btn-primary" disabled>Save changes</button></div>' +
       "</form>" +
       '<aside class="pf-side">' +
-      '<section class="cfg-card"><h3>Recent drafts</h3><ul class="pf-drafts">' +
+      '<section class="cfg-card"><h3 aria-level="2">Recent drafts</h3><ul class="pf-drafts">' +
       drafts.map(function (d) { return '<li><a href="#/editor" data-tpl="' + d[0] + '"><b>' + d[1] + "</b><span>" + d[2] + "</span></a></li>"; }).join("") +
       "</ul></section>" +
-      '<section class="cfg-card"><h3>Your last 30 days</h3><dl class="pf-stats"><div><dt>Emails generated</dt><dd>46</dd></div><div><dt>Sent</dt><dd>18</dd></div><div><dt>Average open rate</dt><dd>41.2%</dd></div></dl><a class="story-link pf-link" href="#/analytics">See analytics →</a></section>' +
-      '<section class="cfg-card"><h3>API key</h3><p class="pf-note">Use this key to generate and send email from your own tools.</p>' +
+      '<section class="cfg-card"><h3 aria-level="2">Your last 30 days</h3><dl class="pf-stats"><div><dt>Emails generated</dt><dd>46</dd></div><div><dt>Sent</dt><dd>18</dd></div><div><dt>Average open rate</dt><dd>41.2%</dd></div></dl><a class="story-link pf-link" href="#/analytics">See analytics →</a></section>' +
+      '<section class="cfg-card"><h3 aria-level="2">API key</h3><p class="pf-note">Use this key to generate and send email from your own tools.</p>' +
       '<div class="pf-key"><code>oeg_live_••••••••••3f9a</code><button type="button" class="btn btn-outline pf-copy">Copy</button></div>' +
       '<div class="pf-regen"><button type="button" class="pf-text-btn pf-regen-ask">Regenerate key</button>' +
       '<div class="pf-confirm" hidden><p>The current key stops working straight away. Regenerate it?</p><button type="button" class="btn btn-primary pf-regen-yes">Regenerate</button><button type="button" class="btn btn-outline pf-regen-no">Cancel</button></div></div>' +
@@ -877,7 +875,13 @@
     markAvatar();
     requestAnimationFrame(function () { editor(); analytics(); templates(); });
   }
-  window.addEventListener("hashchange", enhance);
+  /* the editor's back button returns to the page that opened it */
+  var PAGES = { "#/": "Home", "#/templates": "Templates", "#/analytics": "Analytics", "#/docs": "API Docs", "#/profile": "Profile" }, cameFrom = ["#/", "Home"];
+  window.addEventListener("hashchange", function (e) {
+    var old = new URL(e.oldURL).hash || "#/";
+    if (location.hash === "#/editor" && PAGES[old]) cameFrom = [old, PAGES[old]];
+    enhance();
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhance);
   else enhance();
 
@@ -890,7 +894,6 @@
       root.innerHTML = markup();
       parent.appendChild(root);
       requestAnimationFrame(function () {
-        Field(root.querySelector(".compose-bg"), root.querySelector(".compose-mail"));
         var tl = new Timeline(root);
         (window.OEGWhenReady || function (cb) { cb(); })(function () { tl.play(true); });
       });

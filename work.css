@@ -33,7 +33,7 @@
 @media (max-width:700px){.x-grid{grid-template-columns:minmax(0,1fr);gap:52px}.w-view{display:none}}
 
 /* ---------- AI Email Generator: 13s. The brief is typed, the mail loads in grey, then its blocks arrive ---------- */
-.x-oracle-ai-email{background:radial-gradient(70% 90% at 100% 0,#ffd9cd,transparent 65%),radial-gradient(70% 90% at 0 100%,#cfe0ff,transparent 65%),#f3eefb}
+.x-oracle-ai-email{background:#4a3f38}
 .em-brief{position:absolute;z-index:3;left:5cqw;top:19cqw;width:38cqw;padding:3cqw;border-radius:2cqw;background:#fff;color:#17191c;box-shadow:0 3cqw 6cqw -3cqw rgba(60,30,80,.4);translate:calc(var(--mx)*.7cqw) calc(var(--my)*.5cqw);transition:translate .9s var(--ease)}
 .em-brief small{display:block;margin-bottom:1.6cqw;font-size:max(11px,1.8cqw);line-height:1;color:#6c727a}
 .em-brief b{display:block;font-weight:500;font-size:3.5cqw;line-height:1.2;letter-spacing:-.03em}
