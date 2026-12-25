@@ -175,7 +175,7 @@ window.PortfolioWork = ({ M }) => {
     "grab-employee-portal": ["square", grab, "Scattered tools, news and tasks, brought to one front door.", "~73% less time finding things"],
     "oracle-autonomous-db": ["wide", photo("oracle-autonomous-db"), "A database that repairs itself, shown instead of explained.", "~30% faster time to first insight"],
     "tata-motors-ai": ["wide", photo("tata-motors-ai"), "Ask in plain language, and get the right AI model back.", "Helped move the deal to its next stage"],
-    "mufg-asia-pacific": ["wide", mufg, "One clear front door for a bank across Asia Pacific.", "A better banking experience, calm and simple on every screen"],
+    "mufg-asia-pacific": ["wide", mufg, "Corporate banking across Asia Pacific, all in one place.", "A better banking experience, calm and simple on every screen"],
     sulyap: ["wide", photo("sulyap"), "Philippine news in short briefs, each linked to its source.", "Catch up on every region from one place"],
     kahera: ["tall", phones("kahera"), "Sell, give change and restock, in Tagalog or English.", "See how the store is doing today, with nothing to add up"],
     courtly: ["square", courtly, "From “I want to play” to a booked court in a few taps.", "Pick a date and a court, pay, and go play"],
