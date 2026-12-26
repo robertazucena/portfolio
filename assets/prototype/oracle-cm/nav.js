@@ -84,6 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const out = (href, text) => `<a href="https://www.oracle.com/${href}" target="_blank" rel="noopener">${text}<span class="mx-visually-hidden"> (opens in a new tab)</span></a>`;
   document.querySelector(".page-footer").innerHTML = `
     <img src="../../logos/oracle.svg" width="111" height="14" alt="Oracle" />
-    <p>Customer Moments is an Oracle programme.<span>© ${new Date().getFullYear()} Oracle</span></p>
+    <p>Customer Moments is an Oracle program.<span>© ${new Date().getFullYear()} Oracle</span></p>
     <nav aria-label="Footer"><a href="help.html">Help</a>${out("legal/privacy/", "Privacy")}${out("legal/terms/", "Terms of use")}${out("corporate/accessibility/", "Accessibility")}</nav>`;
 });
