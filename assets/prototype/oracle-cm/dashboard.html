@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Moments Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<title>Dashboard, Customer Moments</title>
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -22,184 +27,133 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("dashboard");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="page-bg">
       <div class="dash-content">
 
         <div class="dash-header">
           <div>
-            <div class="breadcrumbs">
-              <span class="bc-muted">myDash Workspace</span>
-              <span class="bc-sep">/</span>
-              <span class="bc-active">Performance Analytics</span>
-            </div>
-            <h1>Moments Dashboard</h1>
+            <h1>Moments dashboard</h1>
           </div>
           <div class="dash-filters">
-            <div class="filter-dd">All Campaigns <span id="ic-chev1"></span></div>
-            <div class="filter-dd">Last 30 Days <span id="ic-chev2"></span></div>
-            <a class="primary-cta" href="index.html"><span id="ic-plus"></span>New Moment</a>
+            <select class="filter-dd" id="f-cat" aria-label="Kind of card"></select>
+            <select class="filter-dd" id="f-time" aria-label="Period"><option value="1">This month</option><option value="3">Last 3 months</option><option value="6">Last 6 months</option></select>
+            <a class="primary-cta" href="index.html"><span data-icon="plus"></span>New moment</a>
           </div>
         </div>
 
-        <div class="stats-row">
-          <div class="kpi-card">
-            <div class="kpi-head"><p>Total Cards Sent</p><span class="kpi-icon" id="ic-mail"></span></div>
-            <p class="kpi-value">14,820</p>
-            <div class="kpi-trend"><span class="trend-badge">+12.4%</span><span class="vs">vs last month</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-head"><p>Cards Opened</p><span class="kpi-icon" id="ic-eye"></span></div>
-            <p class="kpi-value">13,190</p>
-            <div class="kpi-trend"><span class="trend-badge">+8.6%</span><span class="vs">vs last month</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-head"><p>Open Rate %</p><span class="kpi-icon" id="ic-trend"></span></div>
-            <p class="kpi-value">89.0%</p>
-            <div class="kpi-trend"><span class="trend-badge">+2.1%</span><span class="vs">vs last month</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-head"><p>Avg Response Time</p><span class="kpi-icon" id="ic-clock"></span></div>
-            <p class="kpi-value">4.2 hrs</p>
-            <div class="kpi-trend"><span class="trend-badge">-15%</span><span class="vs">vs last month</span></div>
-          </div>
-        </div>
+        <div class="stats-row" id="stats"></div>
 
         <div class="charts-row">
           <div class="panel">
-            <h2>Delivery Funnel Status</h2>
-            <p class="panel-sub">Current status distribution of sent cards</p>
+            <h2>What happened to them</h2>
+            <p class="panel-sub">Every card ends in one of these</p>
             <div class="donut-wrap">
-              <div class="donut"><div class="donut-center"><span class="dc-num">95%</span><span class="dc-label">Delivery Rate</span></div></div>
-              <div class="legend">
-                <div class="legend-row"><span><span class="dot" style="background:#387753"></span><span class="l-name">Opened</span></span><span class="l-val">55%</span></div>
-                <div class="legend-row"><span><span class="dot" style="background:#2563eb"></span><span class="l-name">Clicked</span></span><span class="l-val">30%</span></div>
-                <div class="legend-row"><span><span class="dot" style="background:#d97706"></span><span class="l-name">Delivered</span></span><span class="l-val">10%</span></div>
-                <div class="legend-row"><span><span class="dot" style="background:#c74634"></span><span class="l-name">Bounced</span></span><span class="l-val">5%</span></div>
-              </div>
+              <div class="donut" id="donut"><div class="donut-center"><span class="dc-num" id="dc-num"></span><span class="dc-label">opened</span></div></div>
+              <div class="legend" id="legend"></div>
             </div>
           </div>
-
           <div class="panel">
-            <div class="trend-head">
-              <div>
-                <h2>Card Delivery Volume</h2>
-                <p class="panel-sub" style="margin:0;">Monthly trend of cards sent across all workspaces</p>
-              </div>
-              <div class="trend-legend"><span class="dot"></span>Sent Volume</div>
-            </div>
+            <h2>Cards sent each month</h2>
+            <p class="panel-sub" id="line-sub"></p>
             <div class="line-chart-wrap" id="line-chart"></div>
           </div>
         </div>
 
         <div class="recent-activity">
           <div class="ra-head">
-            <div>
-              <h2>Recent Card Activity</h2>
-              <p>Detailed stream of individual card delivery events</p>
-            </div>
-            <a class="view-all" href="#">View All Events</a>
+            <div><h2>Recent cards</h2><p>Yours and your team's, newest first</p></div>
+            <button type="button" class="view-all" id="view-all"></button>
           </div>
-          <table class="activity-table">
-            <thead>
-              <tr><th>Recipient</th><th>Template Used</th><th>Sent Date</th><th>Status</th><th style="text-align:right;">Last Update</th></tr>
-            </thead>
+          <div class="table-wrap"><table class="activity-table t-cards">
+            <thead><tr><th>Recipient</th><th>Card</th><th>Date</th><th>Status</th><th>Last update</th></tr></thead>
             <tbody id="activity-body"></tbody>
-          </table>
+          </table></div>
         </div>
 
-        <div class="page-footer">
-          <span class="f-brand">Customer Moments</span>
-          <span class="f-sep">|</span>
-          <div class="footer-links">
-            <span>About</span><span>Privacy</span><span>Terms</span><span>Contact</span>
-          </div>
-        </div>
+        <footer class="page-footer"></footer>
 
       </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
 <script>
-  mountSidebar("dashboard");
-  document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-  document.getElementById("mobile-logo").innerHTML = ICONS.logo;
-  document.getElementById("ic-chev1").innerHTML = ICONS.chevronDown;
-  document.getElementById("ic-chev2").innerHTML = ICONS.chevronDown;
-  document.getElementById("ic-plus").innerHTML = ICONS.plus;
-  document.getElementById("ic-mail").innerHTML = ICONS.mail;
-  document.getElementById("ic-eye").innerHTML = ICONS.eye;
-  document.getElementById("ic-trend").innerHTML = ICONS.trendingUp;
-  document.getElementById("ic-clock").innerHTML = ICONS.clock;
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cat = $("f-cat"), time = $("f-time"), all = false;
+  cat.innerHTML = '<option value="all">All cards</option>' + Object.entries(CATS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+  const now = new Date(), months = MONTHLY.map((_, i) => new Date(now.getFullYear(), now.getMonth() - 5 + i, 1).toLocaleDateString("en-US", { month: "short" }));
+  const num = (n) => n.toLocaleString("en-US"), pct = (n, d) => Math.round((n / d) * 100);
 
-  // Line chart (SVG) — monthly delivery volume
-  const months = ["May","Jun","Jul","Aug","Sep","Oct"];
-  const values = [2450, 3050, 3550, 3350, 4550, 5800];
-  const w = 630, h = 250, padL = 38, padR = 10, padT = 44, padB = 30;
-  const maxV = 6000;
-  const plotW = w - padL - padR;
-  const plotH = h - padT - padB;
-  const x = (i) => padL + (i / (months.length - 1)) * plotW;
-  const y = (v) => padT + plotH - (v / maxV) * plotH;
-  const gridVals = [0, 1500, 3000, 4500, 6000];
-  const points = values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+  function line(series, active) {
+    const w = $("line-chart").clientWidth < 500 ? 340 : 630, h = 270, L = 44, R = 14, T = 40, B = 30, step = Math.ceil(Math.max(...series) / 4 / 100) * 100, top = step * 4;
+    const x = (i) => L + (i / 5) * (w - L - R), y = (v) => T + (h - T - B) * (1 - v / top);
+    let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Cards sent: ${series.map((v, i) => months[i] + " " + num(v)).join(", ")}">`;
+    for (let g = 0; g <= 4; g++) s += `<text x="${L - 8}" y="${y(g * step) + 4}" font-size="11" fill="#6e6a66" text-anchor="end">${num(g * step)}</text><line x1="${L}" x2="${w - R}" y1="${y(g * step)}" y2="${y(g * step)}" stroke="#e9e9e7"/>`;
+    s += `<polyline points="${series.map((v, i) => x(i) + "," + y(v)).join(" ")}" fill="none" stroke="#387753" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    series.forEach((v, i) => {
+      const on = i >= 6 - active, end = i === 5 ? "end" : i === 0 ? "start" : "middle";
+      s += `<circle cx="${x(i)}" cy="${y(v)}" r="${on ? 5 : 4}" fill="${on ? "#387753" : "#fff"}" stroke="#387753" stroke-width="2"/>` +
+        `<text x="${x(i)}" y="${y(v) - 13}" font-size="12" font-weight="600" fill="${on ? "#312d2a" : "#6e6a66"}" text-anchor="${end}">${num(v)}</text>` +
+        `<text x="${x(i)}" y="${h - 8}" font-size="12" fill="#6e6a66" text-anchor="${end}">${months[i]}</text>`;
+    });
+    return s + "</svg>";
+  }
 
-  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
-  gridVals.forEach((gv) => {
-    svg += `<text x="${padL - 8}" y="${y(gv) + 3}" font-size="10" fill="#a39e9a" text-anchor="end" font-family="Inter, sans-serif">${gv}</text>`;
-    svg += `<line x1="${padL}" y1="${y(gv)}" x2="${w - padR}" y2="${y(gv)}" stroke="#eaeaea" stroke-width="1" />`;
-  });
-  svg += `<polyline points="${points}" fill="none" stroke="#387753" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
-  values.forEach((v, i) => {
-    svg += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#387753" stroke="#fff" stroke-width="2" />`;
-  });
-  const lastI = values.length - 1;
-  const lastX = x(lastI);
-  const lastY = y(values[lastI]);
-  const tipLabel = "Oct: 5.8K Sent";
-  const tipW = 98, tipH = 26, tipGap = 10, arrowH = 6, arrowW = 8;
-  let tipX = lastX - tipW / 2;
-  tipX = Math.max(4, Math.min(tipX, w - padR - tipW));
-  let tipY = lastY - tipH - tipGap - arrowH;
-  tipY = Math.max(4, tipY);
-  const arrowCx = Math.min(Math.max(lastX, tipX + 14), tipX + tipW - 14);
-  const arrowTopY = tipY + tipH;
-  svg += `<g>
-    <rect x="${tipX}" y="${tipY}" width="${tipW}" height="${tipH}" rx="6" fill="#312d2a" />
-    <path d="M ${arrowCx - arrowW / 2} ${arrowTopY} L ${arrowCx + arrowW / 2} ${arrowTopY} L ${arrowCx} ${arrowTopY + arrowH} Z" fill="#312d2a" />
-    <text x="${tipX + tipW / 2}" y="${tipY + tipH / 2 + 4}" font-size="11" font-weight="600" fill="#fff" text-anchor="middle" font-family="Inter, sans-serif">${tipLabel}</text>
-  </g>`;
-  months.forEach((m, i) => {
-    svg += `<text x="${x(i)}" y="${h - 8}" font-size="11" fill="#6e6a66" text-anchor="middle" font-family="Inter, sans-serif">${m}</text>`;
-  });
-  svg += `</svg>`;
-  document.getElementById("line-chart").innerHTML = svg;
+  function figures() {
+    const n = +time.value, t = totals(cat.value, n);
+    const was = n === 1 ? "last month" : "the 3 months before";
+    const kpi = (label, icon, value, note, badge) => `<div class="kpi-card"><div class="kpi-head"><p>${label}</p><span class="kpi-icon">${ICONS[icon]}</span></div><p class="kpi-value">${value}</p><div class="kpi-trend">${badge ? `<span class="trend-badge">${badge}</span>` : ""}<span class="vs">${note}</span></div></div>`;
+    $("stats").innerHTML =
+      kpi("Cards sent", "mail", num(t.sent), t.growth === null ? "over six months" : "vs " + was, t.growth === null ? "" : "+" + t.growth + "%") +
+      kpi("Opened", "eye", num(t.opened), pct(t.opened, t.sent) + "% of cards sent") +
+      kpi("Clicked through", "trendingUp", num(t.clicked), pct(t.clicked, t.opened) + "% of those who opened") +
+      kpi("Bounced", "wrench", num(t.bounced), "check these addresses");
+    const parts = [["Opened and clicked", t.clicked, "#2c5f42"], ["Opened only", t.opened - t.clicked, "#6fa987"], ["Not opened yet", t.waiting, "#d9a441"], ["Bounced", t.bounced, "#c74634"]];
+    let at = 0;
+    $("donut").style.background = `conic-gradient(${parts.map(([, v, c]) => { const a = at; at += (v / t.sent) * 100; return `${c} ${a}% ${at}%`; }).join(",")})`;
+    $("dc-num").textContent = pct(t.opened, t.sent) + "%";
+    $("legend").innerHTML = parts.map(([l, v, c]) => `<div class="legend-row"><span><span class="dot" style="background:${c}"></span><span class="l-name">${l}</span></span><span class="l-val">${num(v)}</span></div>`).join("");
+    $("line-sub").textContent = cat.value === "all" ? "All cards, last six months" : CATS[cat.value] + ", last six months";
+    $("line-chart").innerHTML = line(t.series, n);
+  }
 
-  // Recent activity table
-  const rows = [
-    { name: "Priya Anand", email: "priya.anand@meridianhealth.com", template: "Diwali Celebration E-Card", date: "Oct 28, 2025", status: "opened", updated: "2 min ago" },
-    { name: "Kenji Watanabe", email: "k.watanabe@brightwater.io", template: "Team Welcome E-Card", date: "Oct 28, 2025", status: "clicked", updated: "15 min ago" },
-    { name: "Alex Mercer", email: "alex.m@halycon.tech", template: "Milestone Anniversary", date: "Oct 27, 2025", status: "delivered", updated: "Pending" },
-    { name: "David Vance", email: "d.vance@vanceinc.co", template: "Thank You & Appreciations", date: "Oct 26, 2025", status: "bounced", updated: "--" },
-    { name: "Emma Watson", email: "emma@star-enterprises.com", template: "Annual Holiday Blessing", date: "Oct 25, 2025", status: "opened", updated: "1 day ago" },
-  ];
-  const statusLabel = { opened: "OPENED", clicked: "CLICKED", delivered: "DELIVERED", bounced: "BOUNCED" };
-  document.getElementById("activity-body").innerHTML = rows.map((r) => `
-    <tr>
-      <td><span class="recipient-name">${r.name}</span><span class="recipient-email">${r.email}</span></td>
-      <td>${r.template}</td>
-      <td>${r.date}</td>
-      <td><span class="status-badge status-${r.status}">${statusLabel[r.status]}</span></td>
-      <td>${r.updated}</td>
-    </tr>
-  `).join("");
+  const seed = [
+    ["Priya Anand", "priya.anand@meridianhealth.com", 10, 0, "opened", "2 min ago"], ["Kenji Watanabe", "k.watanabe@brightwater.io", 12, 0, "clicked", "15 min ago"],
+    ["Alex Mercer", "alex.m@halycon.tech", 16, 1, "delivered", "Yesterday"], ["David Vance", "d.vance@vanceinc.co", 9, 2, "bounced", "Address not found"],
+    ["Emma Larsson", "emma@star-enterprises.com", 26, 3, "opened", "1 day ago"], ["Amara Okafor", "amara@northfield.org", 6, 4, "clicked", "3 days ago"],
+    ["Luis Ortega", "l.ortega@casaverde.mx", 26, 5, "opened", "4 days ago"], ["Sofia Rossi", "sofia.rossi@lumenlab.it", 20, 6, "opened", "5 days ago"],
+    ["Wei Zhang", "wei.zhang@harborline.sg", 17, 8, "delivered", "8 days ago"], ["Nora Quinn", "nora@quinnandco.ie", 22, 9, "opened", "8 days ago"]
+  ].map(([name, mail, id, days, status, updated]) => { const m = getMomentById(id); return { name, mail, card: m.title, cat: m.cat, when: daysAgo(days), status, updated }; });
+
+  function rows() {
+    const mine = store.get("sent", []).map((s) => {
+      const waiting = s.status === "scheduled" && new Date(s.when) > new Date();
+      return { ...s, status: waiting ? "scheduled" : "delivered", updated: waiting ? "Goes out " + showTime(s.when) : "Sent by you" };
+    });
+    const list = mine.concat(seed).filter((r) => cat.value === "all" || r.cat === cat.value), shown = all ? list : list.slice(0, 5);
+    $("activity-body").innerHTML = shown.map((r) => `<tr><td><span class="recipient-name">${esc(r.name)}</span><span class="recipient-email">${esc(r.mail)}</span></td><td>${esc(r.card)}</td><td>${showDate(r.when)}</td>
+      <td><span class="status-badge status-${r.status}">${r.status[0].toUpperCase() + r.status.slice(1)}</span></td>
+      <td>${esc(r.updated)}${r.status === "scheduled" ? `<button type="button" class="view-all" data-cancel="${+r.key}" aria-label="Cancel the card for ${esc(r.name)}">Cancel</button>` : ""}</td></tr>`).join("");
+    $("view-all").hidden = list.length <= 5;
+    $("view-all").textContent = all ? "Show fewer" : `Show all ${list.length}`;
+  }
+  $("activity-body").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cancel]");
+    if (!b) return;
+    store.set("sent", store.get("sent", []).filter((s) => s.key !== +b.dataset.cancel));
+    rows(); MX.toast("Cancelled. The card won't be sent.");
+  });
+  $("view-all").addEventListener("click", () => { all = !all; rows(); });
+  cat.addEventListener("change", () => { figures(); rows(); });
+  time.addEventListener("change", figures);
+  figures(); rows();
+})();
 </script>
-<script src="moments.js"></script>
 </body>
 </html>

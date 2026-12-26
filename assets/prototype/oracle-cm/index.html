@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Customer Moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -23,8 +28,9 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("moments");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="moments-bg">
         <section class="mx-hero" aria-labelledby="mx-title">
           <div class="mx-copy">
@@ -32,23 +38,19 @@
             <h1 id="mx-title">Make every customer feel <em>remembered.</em></h1>
             <p class="mx-lede">Pick a moment, add their name and a personal note. AI helps you find the right words.</p>
             <div class="mx-ctas">
-              <a class="mx-btn" href="moment.html?id=2" id="new-moment-cta">Create a moment<span class="mx-btn-ic" data-icon="arrowRight"></span></a>
-              <a class="mx-link" href="#gallery" id="mx-browse">Browse all 8 moments</a>
+              <a class="mx-btn" href="moment.html" id="new-moment-cta">Create a moment<span class="mx-btn-ic" data-icon="arrowRight"></span></a>
+              <a class="mx-link" href="#gallery" id="mx-browse">Browse all moments</a>
             </div>
           </div>
           <div class="mx-deck" id="mx-deck" aria-hidden="true">
             <div class="mx-tilt">
-              <div class="mx-dcard mx-back1"><img src="assets/merry-christmas.jpg" alt="" /></div>
-              <div class="mx-dcard mx-back2"><img src="assets/deal-sealed.jpg" alt="" /></div>
-              <div class="mx-dcard mx-front">
-                <img src="assets/happy-diwali.jpg" alt="" />
-                <div class="mx-msg">
-                  <p class="mx-msg-h">Wishing you light &amp; prosperity, <span class="mx-name">Priya</span></p>
-                  <p class="mx-msg-s">From Fatima at Oracle</p>
-                </div>
-                <span class="mx-sheen"></span>
+              <div class="mx-dcard mx-back1"><img src="../../work/moment-8.webp" alt="" /></div>
+              <div class="mx-dcard mx-back2"><img src="../../work/moment-12.webp" alt="" /></div>
+              <div class="mx-dcard mx-front"><img src="../../work/moment-9.webp" alt="" /></div>
+              <div class="mx-msg">
+                <p class="mx-msg-h">Happy birthday, <span class="mx-name">Priya</span></p>
+                <p class="mx-msg-s">From Fatima at Oracle</p>
               </div>
-              <div class="mx-chip mx-chip-ai"><span class="mx-chip-ic" data-icon="sparkles"></span><span>Message written with AI<small>Warm tone</small></span></div>
               <div class="mx-chip mx-chip-open"><span class="mx-chip-ic" data-icon="check"></span><span>Opened by <b class="mx-chip-name">Priya Anand</b><small>2 minutes ago</small></span></div>
             </div>
           </div>
@@ -57,18 +59,12 @@
         <div class="moments-content" id="gallery">
           <div class="mx-tools">
             <div class="search-box">
-              <span class="icon" id="icon-search"></span>
+              <span class="icon" data-icon="search"></span>
               <input type="search" id="mx-search" placeholder="Search moments, e.g. thank you" aria-label="Search moments" />
             </div>
-            <div class="mx-tabs" role="group" aria-label="Filter by category">
-              <button type="button" class="mx-tab is-on" aria-pressed="true" data-cat="all">All<span class="mx-tab-n" aria-hidden="true"></span></button>
-              <button type="button" class="mx-tab" aria-pressed="false" data-cat="holiday">Holidays<span class="mx-tab-n" aria-hidden="true"></span></button>
-              <button type="button" class="mx-tab" aria-pressed="false" data-cat="wins">Wins &amp; deals<span class="mx-tab-n" aria-hidden="true"></span></button>
-              <button type="button" class="mx-tab" aria-pressed="false" data-cat="ai">AI spotlight<span class="mx-tab-n" aria-hidden="true"></span></button>
-            </div>
+            <div class="mx-tabs" id="mx-tabs" role="group" aria-label="Filter by group"></div>
             <label class="mx-sort"><span class="mx-visually-hidden">Sort moments</span>
               <select id="mx-sort">
-                <option value="recent">Most recent</option>
                 <option value="popular">Most sent</option>
                 <option value="az">A to Z</option>
               </select>
@@ -77,28 +73,20 @@
           <p class="mx-count mx-visually-hidden" id="mx-count" aria-live="polite"></p>
 
           <div class="mx-grid" id="moments-grid"></div>
+          <button type="button" class="btn-secondary mx-more" id="mx-more" hidden></button>
           <div class="mx-empty" id="mx-empty" hidden>
             <p>No moments match <b id="mx-empty-q"></b>.</p>
             <button type="button" class="mx-link" id="mx-clear">Clear search and filters</button>
           </div>
 
-          <div class="moments-footer">
-            <span class="f-brand">Customer Moments</span>
-            <span class="f-sep">|</span>
-            <div class="footer-links">
-              <span>About</span><span>Privacy</span><span>Terms</span><span>Contact</span>
-            </div>
-          </div>
+          <footer class="page-footer"></footer>
         </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
-<script src="moments.js"></script>
-<script src="index-init.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
+<script src="index-init.js?v=4"></script>
 </body>
 </html>

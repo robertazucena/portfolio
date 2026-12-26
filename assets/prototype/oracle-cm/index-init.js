@@ -1,94 +1,73 @@
-mountSidebar("moments");
-document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-document.getElementById("mobile-logo").innerHTML = ICONS.logo;
-document.getElementById("icon-search").innerHTML = ICONS.search;
-
-/* Gallery: one featured moment, then every moment titled and filterable. */
+/* Gallery: the card for this time of year first, then every moment, titled and filterable. */
 (function () {
-  var META = {
-    1: { cat: "wins", sent: 188, order: 3 },
-    2: { cat: "holiday", sent: 312, order: 1 },
-    3: { cat: "holiday", sent: 96, order: 6 },
-    4: { cat: "ai", sent: 141, order: 4 },
-    5: { cat: "holiday", sent: 254, order: 5 },
-    6: { cat: "wins", sent: 207, order: 2 },
-    7: { cat: "holiday", sent: 73, order: 8 },
-    8: { cat: "ai", sent: 119, order: 7 }
-  };
-  var FEATURED = 2;
-  var grid = document.getElementById("moments-grid");
-  var search = document.getElementById("mx-search");
-  var sort = document.getElementById("mx-sort");
-  var count = document.getElementById("mx-count");
-  var empty = document.getElementById("mx-empty");
+  var $ = function (id) { return document.getElementById(id); };
+  /* The card in season, January to December. Festivals that move between months stay in the grid. */
+  var SEASON = [13, 14, 24, 9, 9, 27, 27, 27, 21, 21, 26, 26][new Date().getMonth()];
+  var FIRST = 10; /* cards shown beside the featured one: three full rows */
+  var grid = $("moments-grid"), search = $("mx-search"), sort = $("mx-sort"), more = $("mx-more");
+  var drafts = store.get("drafts", {}), nDrafts = MOMENTS.filter(function (m) { return drafts[m.id]; }).length;
+  var state = { cat: "all", q: "", sort: "popular", all: false };
+
+  $("mx-tabs").innerHTML = [["all", "All"]].concat(Object.entries(CATS), nDrafts ? [["drafts", "Your drafts"]] : []).map(function (c) {
+    return '<button type="button" class="mx-tab" data-cat="' + c[0] + '">' + esc(c[1]) + '<span class="mx-tab-n" aria-hidden="true"></span></button>';
+  }).join("");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".mx-tab"));
-  var state = { cat: "all", q: "", sort: "recent" };
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function type(m) { return m.type === "video" ? "Video" : "E-card"; }
-
+  function type(m) { return m.video ? "Video" : "E-card"; }
+  function matches(m, cat) {
+    var q = state.q.toLowerCase();
+    return (cat === "all" || (cat === "drafts" ? drafts[m.id] : m.cat === cat)) &&
+      (!q || (m.title + " " + CATS[m.cat] + " " + m.message + " " + type(m)).toLowerCase().indexOf(q) > -1);
+  }
   function card(m) {
-    return '<a class="mx-gcard" href="moment.html?id=' + m.id + '">' +
-      '<div class="mx-art"><img src="' + m.img + '" alt="" loading="lazy" />' +
-      (m.type === "video" ? '<span class="mx-play">' + ICONS.playCircle + "Video</span>" : "") + "</div>" +
-      '<div class="mx-meta"><p class="mx-title">' + esc(m.title) + '</p><p class="mx-type">' + type(m) + "</p></div></a>";
+    var note = drafts[m.id] ? "Draft for " + (drafts[m.id].name || "someone") : type(m);
+    return '<a class="mx-gcard" href="moment.html?id=' + m.id + '"><div class="mx-art"><img src="' + m.img + '" alt="" loading="lazy" />' +
+      (m.video ? '<span class="mx-play">' + ICONS.playCircle + "Video</span>" : "") + '</div><div class="mx-meta"><p class="mx-title">' +
+      esc(m.title) + '</p><p class="mx-type">' + esc(note) + "</p></div></a>";
   }
   function feature(m) {
-    return '<a class="mx-gcard mx-feat" href="moment.html?id=' + m.id + '">' +
-      '<div class="mx-art"><img src="' + m.img + '" alt="" /></div>' +
-      '<div class="mx-feat-body"><div><h2>' + esc(m.title) + "</h2>" +
-      "<p>Trending this week. Sent " + META[m.id].sent + " times this month, 91% opened.</p></div>" +
+    return '<a class="mx-gcard mx-feat" href="moment.html?id=' + m.id + '"><div class="mx-art"><img src="' + m.img + '" alt="" /></div>' +
+      '<div class="mx-feat-body"><div><h2>' + esc(m.title) + "</h2><p>In season now. Your team sent it " + m.sent + " times this month.</p></div>" +
       '<span class="mx-link">Personalize this moment<span class="mx-btn-ic">' + ICONS.arrowLeft + "</span></span></div></a>";
   }
-
-  function render(fromUser) {
-    var q = state.q.toLowerCase();
-    var list = MOMENTS.filter(function (m) {
-      var okCat = state.cat === "all" || META[m.id].cat === state.cat;
-      var okQ = !q || (m.title + " " + m.badge + " " + m.heading + " " + type(m)).toLowerCase().indexOf(q) > -1;
-      return okCat && okQ;
-    });
-    list.sort(function (a, b) {
-      if (state.sort === "az") return a.title.localeCompare(b.title);
-      if (state.sort === "popular") return META[b.id].sent - META[a.id].sent;
-      return META[a.id].order - META[b.id].order;
-    });
+  function render() {
+    var list = MOMENTS.filter(function (m) { return matches(m, state.cat); });
+    list.sort(function (a, b) { return state.sort === "az" ? a.title.localeCompare(b.title) : b.sent - a.sent; });
     tabs.forEach(function (t) {
-      var n = MOMENTS.filter(function (m) {
-        return (t.dataset.cat === "all" || META[m.id].cat === t.dataset.cat) &&
-          (!q || (m.title + " " + m.badge + " " + m.heading + " " + type(m)).toLowerCase().indexOf(q) > -1);
-      }).length;
-      t.querySelector(".mx-tab-n").textContent = n;
+      var on = t.dataset.cat === state.cat;
+      t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", String(on));
+      t.querySelector(".mx-tab-n").textContent = MOMENTS.filter(function (m) { return matches(m, t.dataset.cat); }).length;
     });
-    var showFeature = state.cat === "all" && !q && state.sort === "recent";
-    grid.innerHTML = list.map(function (m) { return showFeature && m.id === FEATURED ? feature(m) : card(m); }).join("");
-    grid.classList.toggle("is-instant", !!fromUser);
-    count.textContent = list.length === 1 ? "1 moment" : list.length + " moments";
-    empty.hidden = list.length > 0;
-    document.getElementById("mx-empty-q").textContent = q ? "“" + state.q + "”" : "this filter";
-    if (window.MX) window.MX.cards(grid);
+    var short = state.cat === "all" && !state.q && state.sort === "popular" && !state.all;
+    grid.innerHTML = short
+      ? feature(getMomentById(SEASON)) + list.filter(function (m) { return m.id !== SEASON; }).slice(0, FIRST).map(card).join("")
+      : list.map(card).join("");
+    more.hidden = !short;
+    $("mx-count").textContent = list.length === 1 ? "1 moment" : list.length + " moments";
+    $("mx-empty").hidden = list.length > 0;
+    $("mx-empty-q").textContent = state.q ? "“" + state.q + "”" : "this filter";
   }
 
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      state.cat = t.dataset.cat;
-      tabs.forEach(function (o) { var on = o === t; o.classList.toggle("is-on", on); o.setAttribute("aria-pressed", String(on)); });
-      render(true);
-    });
+  /* a new set of cards settles in, so the change is seen */
+  function settle() { if (!MX.reduced) grid.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: MX.ease }); }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { state.cat = t.dataset.cat; render(); settle(); }); });
+  search.addEventListener("input", function () { state.q = search.value.trim(); render(); });
+  sort.addEventListener("change", function () { state.sort = sort.value; render(); settle(); });
+  $("mx-clear").addEventListener("click", function () {
+    search.value = state.q = ""; state.cat = "all"; sort.value = state.sort = "popular"; render(); search.focus();
   });
-  search.addEventListener("input", function () { state.q = search.value.trim(); render(true); });
-  sort.addEventListener("change", function () { state.sort = sort.value; render(true); });
-  document.getElementById("mx-clear").addEventListener("click", function () {
-    search.value = ""; state.q = ""; state.cat = "all"; sort.value = state.sort = "recent";
-    tabs.forEach(function (o, i) { o.classList.toggle("is-on", i === 0); o.setAttribute("aria-pressed", String(i === 0)); });
-    render(true); search.focus();
+  more.addEventListener("click", function () {
+    state.all = true; render();
+    grid.children[FIRST + 1].focus({ preventScroll: true });
   });
-  document.getElementById("mx-browse").addEventListener("click", function (e) {
+  more.textContent = "Show all " + MOMENTS.length + " moments";
+  $("mx-browse").textContent = "Browse all " + MOMENTS.length + " moments";
+  $("new-moment-cta").href = "moment.html?id=" + SEASON;
+  $("mx-browse").addEventListener("click", function (e) {
     e.preventDefault();
-    document.getElementById("gallery").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    $("gallery").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-
   var h = new Date().getHours();
-  document.getElementById("mx-hello").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", Fatima";
-  render(false);
+  $("mx-hello").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", " + PROFILE.name.split(" ")[0];
+  render();
 })();

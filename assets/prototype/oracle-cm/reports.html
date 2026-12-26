@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Reports — Customer Moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<title>Reports, Customer Moments</title>
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -22,136 +27,125 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("reports");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="page-bg">
       <div class="dash-content">
 
         <div class="dash-header">
           <div>
-            <div class="breadcrumbs">
-              <span class="bc-muted">myDash Workspace</span>
-              <span class="bc-sep">/</span>
-              <span class="bc-active">Reports</span>
-            </div>
             <h1>Reports</h1>
-            <p class="dash-subtitle">Generate, schedule, and share performance reports across every customer moment your team sends.</p>
+            <p class="dash-subtitle">Pick a report and download it as a spreadsheet.</p>
           </div>
           <div class="dash-filters">
-            <div class="filter-dd">All Workspaces <span id="ic-chev1"></span></div>
-            <button class="primary-cta" id="new-report-btn"><span id="ic-plus"></span>New Report</button>
+            <button class="primary-cta" id="new-report-btn"><span id="ic-plus"></span>New report</button>
           </div>
         </div>
 
         <div class="stats-row">
           <div class="kpi-card">
-            <div class="kpi-head"><p>Reports Generated</p><span class="kpi-icon" id="ic-file"></span></div>
+            <div class="kpi-head"><p>Reports made</p><span class="kpi-icon" id="ic-file"></span></div>
             <p class="kpi-value">128</p>
             <div class="kpi-trend"><span class="trend-badge">+18%</span><span class="vs">vs last month</span></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-head"><p>Scheduled Reports</p><span class="kpi-icon" id="ic-clock2"></span></div>
+            <div class="kpi-head"><p>Scheduled reports</p><span class="kpi-icon" id="ic-clock2"></span></div>
             <p class="kpi-value">6</p>
             <div class="kpi-trend"><span class="trend-badge">Active</span><span class="vs">running weekly</span></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-head"><p>Shared with Team</p><span class="kpi-icon" id="ic-users2"></span></div>
+            <div class="kpi-head"><p>Shared with the team</p><span class="kpi-icon" id="ic-users2"></span></div>
             <p class="kpi-value">42</p>
-            <div class="kpi-trend"><span class="trend-badge">+9%</span><span class="vs">recipients</span></div>
+            <div class="kpi-trend"><span class="vs">people get them</span></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-head"><p>Avg Generation Time</p><span class="kpi-icon" id="ic-clock3"></span></div>
+            <div class="kpi-head"><p>Time to make one</p><span class="kpi-icon" id="ic-clock3"></span></div>
             <p class="kpi-value">3.4s</p>
             <div class="kpi-trend"><span class="trend-badge">-22%</span><span class="vs">vs last month</span></div>
           </div>
         </div>
 
         <div class="panel">
-          <h2>Report Templates</h2>
-          <p class="panel-sub">Start from a ready-made template, or build your own from scratch.</p>
+          <h2>Choose a report</h2>
+          <p class="panel-sub">Each one downloads as a CSV file that opens in Excel.</p>
           <div class="template-grid" id="template-grid"></div>
         </div>
 
         <div class="recent-activity">
           <div class="ra-head">
             <div>
-              <h2>Recent Reports</h2>
-              <p>Everything your team has generated in the last 30 days</p>
+              <h2>Recent reports</h2>
+              <p>The newest is at the top</p>
             </div>
-            <a class="view-all" href="#">View All Reports</a>
           </div>
-          <table class="activity-table">
+          <div class="table-wrap"><table class="activity-table t-reports">
             <thead>
-              <tr><th>Report Name</th><th>Type</th><th>Date Range</th><th>Generated By</th><th style="text-align:right;">Status</th></tr>
+              <tr><th>Report</th><th>Type</th><th>Date</th><th>Made by</th><th>Status</th></tr>
             </thead>
             <tbody id="reports-body"></tbody>
-          </table>
+          </table></div>
         </div>
 
-        <div class="page-footer">
-          <span class="f-brand">Customer Moments</span>
-          <span class="f-sep">|</span>
-          <div class="footer-links">
-            <span>About</span><span>Privacy</span><span>Terms</span><span>Contact</span>
-          </div>
-        </div>
+        <footer class="page-footer"></footer>
 
       </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
 <script>
-  mountSidebar("reports");
-  document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-  document.getElementById("mobile-logo").innerHTML = ICONS.logo;
-  document.getElementById("ic-chev1").innerHTML = ICONS.chevronDown;
   document.getElementById("ic-plus").innerHTML = ICONS.plus;
   document.getElementById("ic-file").innerHTML = ICONS.fileText;
   document.getElementById("ic-clock2").innerHTML = ICONS.clock;
   document.getElementById("ic-users2").innerHTML = ICONS.users;
   document.getElementById("ic-clock3").innerHTML = ICONS.trendingUp;
 
+  const groups = () => Object.keys(CATS).map((k) => [CATS[k], totals(k, 1)]);
   const templates = [
-    { icon: "mail", title: "Delivery Performance", desc: "Sent, delivered, bounced, and opened rates across every campaign." },
-    { icon: "eye", title: "Engagement Breakdown", desc: "See who opened, clicked, and responded to each moment." },
-    { icon: "trendingUp", title: "Campaign ROI", desc: "Compare moment types and templates by response and impact." },
-    { icon: "users", title: "Team Leaderboard", desc: "Rank teammates by moments sent and customer response rate." },
+    { icon: "mail", title: "Delivery", desc: "Sent, opened and bounced this month, for each kind of card.", rows: () => [["Kind of card", "Sent", "Opened", "Not opened yet", "Bounced"], ...groups().map(([c, t]) => [c, t.sent, t.opened, t.waiting, t.bounced])] },
+    { icon: "eye", title: "Engagement", desc: "How many people opened a card, and how many clicked through.", rows: () => [["Kind of card", "Opened", "Open rate %", "Clicked"], ...groups().map(([c, t]) => [c, t.opened, Math.round((t.opened / t.sent) * 100), t.clicked])] },
+    { icon: "trendingUp", title: "Popular cards", desc: "All 28 cards, ranked by how often your team sent them.", rows: () => [["Card", "Kind", "Sent this month"], ...[...MOMENTS].sort((a, b) => b.sent - a.sent).map((m) => [m.title, CATS[m.cat], m.sent])] },
+    { icon: "users", title: "Team", desc: "Everyone on the team, with cards sent and open rate.", rows: () => [["Name", "Role", "Sent this month", "Open rate %"], ...TEAM.map((t) => [t.name, t.role, t.sent, t.open])] },
   ];
-  document.getElementById("template-grid").innerHTML = templates.map((t) => `
+  document.getElementById("template-grid").innerHTML = templates.map((t, i) => `
     <div class="template-card">
       <div class="tc-icon">${ICONS[t.icon]}</div>
       <h3>${t.title}</h3>
       <p>${t.desc}</p>
-      <button class="tc-action" type="button">${ICONS.download}Generate</button>
-    </div>
-  `).join("");
+      <button class="tc-action" type="button" data-report="${i}" aria-label="Download the ${t.title} report">${ICONS.download}Download</button>
+    </div>`).join("");
 
   const reports = [
-    { name: "Q4 Delivery Performance", type: "Delivery Performance", range: "Oct 1 – Dec 31, 2025", by: "Fatima Nguyen", status: "opened", label: "READY" },
-    { name: "Holiday Campaign Engagement", type: "Engagement Breakdown", range: "Nov 15 – Dec 25, 2025", by: "Marcus Lee", status: "delivered", label: "PROCESSING" },
-    { name: "Weekly Team Leaderboard", type: "Team Leaderboard", range: "Oct 21 – Oct 28, 2025", by: "Auto-scheduled", status: "clicked", label: "SCHEDULED" },
-    { name: "Diwali Campaign ROI", type: "Campaign ROI", range: "Oct 1 – Oct 22, 2025", by: "Priya Shah", status: "opened", label: "READY" },
-    { name: "September Full Summary", type: "Delivery Performance", range: "Sep 1 – Sep 30, 2025", by: "Fatima Nguyen", status: "opened", label: "READY" },
+    ["Season's Greetings engagement", "Engagement", daysAgo(3), "Marcus Lee", "opened", "Ready"],
+    ["Weekly team report", "Team", daysAgo(5), "Automatic, every Monday", "opened", "Ready"],
+    ["Popular cards", "Popular cards", daysAgo(11), "Priya Shah", "opened", "Ready"],
+    ["Monthly delivery", "Delivery", daysAgo(24), PROFILE.name, "opened", "Ready"],
   ];
-  document.getElementById("reports-body").innerHTML = reports.map((r) => `
-    <tr>
-      <td style="color:var(--ink);font-weight:600;">${r.name}</td>
-      <td>${r.type}</td>
-      <td>${r.range}</td>
-      <td>${r.by}</td>
-      <td style="text-align:right;"><span class="status-badge status-${r.status}">${r.label}</span></td>
-    </tr>
-  `).join("");
-
+  function list() {
+    document.getElementById("reports-body").innerHTML = reports.map(([name, type, date, by, status, label]) => `<tr>
+      <td><span class="recipient-name">${esc(name)}</span></td><td>${type}</td><td>${showDate(date)}</td><td>${esc(by)}</td><td><span class="status-badge status-${status}">${label}</span></td></tr>`).join("");
+  }
+  list();
+  document.getElementById("template-grid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-report]");
+    if (!b) return;
+    const t = templates[b.dataset.report];
+    /* a leading = + - @ would run as a formula in Excel, and names come from Settings */
+    const cell = (v) => typeof v === "number" ? v : '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + t.rows().map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
+    a.download = "customer-moments-" + t.title.toLowerCase().replace(/ /g, "-") + ".csv";
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    reports.unshift([t.title + " report", t.title, new Date(), PROFILE.name, "opened", "Downloaded"]); list();
+    MX.toast(t.title + " report downloaded.");
+  });
   document.getElementById("new-report-btn").addEventListener("click", () => {
-    document.getElementById("template-grid").scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("template-grid").scrollIntoView({ behavior: MX.reduced ? "auto" : "smooth", block: "center" });
+    document.querySelector("[data-report]").focus({ preventScroll: true });
   });
 </script>
-<script src="moments.js"></script>
 </body>
 </html>

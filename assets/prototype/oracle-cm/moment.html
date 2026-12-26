@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Moment Editor — Customer Moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<title>Editor, Customer Moments</title>
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -22,155 +27,107 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("moments");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="editor-content">
         <div class="editor-inner">
 
           <div class="editor-title-row">
             <div>
               <div class="editor-breadcrumbs">
-                <a class="back-btn" href="index.html"><span id="ic-back"></span>Back to Gallery</a>
-                <span class="bc-tail">/ Customizing Template</span>
+                <a class="back-btn" href="index.html"><span data-icon="arrowLeft"></span>Back to gallery</a>
               </div>
-              <h1 id="moment-title">Diwali Celebration E-Card</h1>
+              <h1 id="moment-title"></h1>
             </div>
             <div class="steps-indicator">
-              <span class="step on" id="step1">1. Personalize</span>
+              <button type="button" class="step on" id="step1">1. Personalize</button>
               <span class="step-line"></span>
-              <span class="step off" id="step2">2. Preview &amp; Send</span>
+              <button type="button" class="step off" id="step2">2. Preview &amp; send</button>
             </div>
           </div>
 
           <div class="editor-workspace">
             <div class="preview-column">
-              <div class="preview-head">
-                <p>Interactive Template Preview</p>
-                <span class="badge-special" id="moment-badge">DIWALI SPECIAL</span>
-              </div>
+              <div class="preview-head"><p>What they will see</p><span class="badge-special" id="moment-badge"></span></div>
               <div class="card-art" id="card-art">
-                <img id="art-img" alt="" />
-                <span class="art-play" id="art-play" style="display:none;"></span>
-                <div class="text-overlay">
+                <div class="card-front">
+                  <img id="art-img" alt="" />
+                  <button type="button" class="art-play" id="art-play" hidden></button>
+                </div>
+                <div class="card-note">
                   <p class="to-title" id="ov-title"></p>
                   <p class="to-msg" id="ov-msg"></p>
-                  <hr />
-                  <p class="to-sig" id="ov-sig">From Fatima and the Oracle team</p>
+                  <p class="to-sig" id="ov-sig"></p>
                 </div>
               </div>
-              <div class="tips-box">
-                <span id="ic-lightbulb"></span>
-                <p>Personalize the greeting with customer-specific highlights like project names or joint wins to increase response rates by 42%.</p>
-              </div>
+              <div class="tips-box"><span data-icon="lightbulb"></span><p>Mention a project or a win you shared. It shows the card was written for them.</p></div>
             </div>
 
-            <div class="form-column">
-              <h2>Personalize Moment</h2>
-
+            <div class="form-column" id="form">
+              <h2>Personalize</h2>
               <div class="form-group">
                 <label for="in-name">Recipient name</label>
-                <input class="field-input" id="in-name" type="text" value="Priya Anand" />
+                <input class="field-input" id="in-name" type="text" autocomplete="off" />
               </div>
-
               <div class="form-group">
                 <label for="in-email">Email or phone</label>
-                <input class="field-input" id="in-email" type="text" value="priya.anand@meridianhealth.com" />
+                <input class="field-input" id="in-email" type="text" autocomplete="off" />
               </div>
-
-              <div class="form-group">
-                <div class="label-row">
-                  <label for="in-message">Personal message</label>
-                  <button class="ai-action" id="ai-rewrite" type="button"><span id="ic-sparkles"></span>Rewrite with AI</button>
-                </div>
+              <div class="form-group form-grow">
+                <label for="in-message">Personal message</label>
                 <textarea class="field-textarea" id="in-message"></textarea>
+                <div class="ai-row" role="group" aria-label="Rewrite with AI">
+                  <span class="ai-label"><span data-icon="sparkles"></span>Rewrite with AI</span>
+                  <button class="ai-action" type="button" data-tone="warm">Warmer</button>
+                  <button class="ai-action" type="button" data-tone="short">Shorter</button>
+                  <button class="ai-action" type="button" data-tone="formal">More formal</button>
+                </div>
               </div>
-
               <div class="form-group">
                 <label for="in-signature">Signature</label>
-                <input class="field-input" id="in-signature" type="text" value="From Fatima and the Oracle team" />
+                <input class="field-input" id="in-signature" type="text" />
               </div>
-
-              <hr class="form-divider" />
-
               <div class="form-actions">
-                <button class="btn-primary" id="next-btn">Next: Preview E-Card</button>
-                <button class="btn-secondary" id="save-btn">Save Draft</button>
+                <button class="btn-secondary" id="save-btn" type="button">Save draft</button>
+                <button class="btn-primary" id="next-btn" type="button">Next: preview</button>
+              </div>
+            </div>
+
+            <div class="form-column mx-send" id="send" hidden>
+              <div id="send-main">
+                <h2 tabindex="-1">Preview &amp; send</h2>
+                <dl class="mx-sum">
+                  <div><dt>To</dt><dd><b id="sum-name"></b><span id="sum-mail"></span></dd></div>
+                  <div><dt>Message</dt><dd id="sum-msg"></dd></div>
+                </dl>
+                <fieldset class="mx-when"><legend>When</legend>
+                  <label><input type="radio" name="when" value="now" checked /> Send now</label>
+                  <label><input type="radio" name="when" value="later" /> Schedule for later</label>
+                  <div class="form-group" id="when-box" hidden><label for="when-at">Date and time</label><input class="field-input" id="when-at" type="datetime-local" /></div>
+                </fieldset>
+                <div class="form-actions">
+                  <button class="btn-primary" id="send-btn" type="button">Send moment</button>
+                  <button class="btn-secondary" id="back-btn" type="button">Back to edit</button>
+                </div>
+              </div>
+              <div class="mx-sent" id="sent" hidden>
+                <div id="sent-ic" aria-hidden="true"></div>
+                <h2 id="sent-h" tabindex="-1"></h2><p id="sent-p"></p>
+                <div class="form-actions"><a class="btn-primary" href="dashboard.html">See it on the dashboard</a><a class="btn-secondary" href="index.html">Send another moment</a></div>
               </div>
             </div>
           </div>
 
-          <div class="editor-footer">
-            <span class="f-brand" style="font-weight:700;">Customer Moments</span>
-            <span class="f-sep" style="opacity:.4;">|</span>
-            <div class="footer-links" style="display:flex;gap:18px;">
-              <span style="opacity:.85;">About</span><span style="opacity:.85;">Privacy</span><span style="opacity:.85;">Terms</span><span style="opacity:.85;">Contact</span>
-            </div>
-          </div>
+          <footer class="page-footer"></footer>
 
         </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
-<script>
-  mountSidebar("moments");
-  document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-  document.getElementById("mobile-logo").innerHTML = ICONS.logo;
-  document.getElementById("ic-back").innerHTML = ICONS.arrowLeft;
-  document.getElementById("ic-lightbulb").innerHTML = ICONS.lightbulb;
-  document.getElementById("ic-sparkles").innerHTML = ICONS.sparkles;
-
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get("id") || "2";
-  const moment = getMomentById(id) || MOMENTS[0];
-
-  document.title = moment.title + " — Customer Moments";
-  document.getElementById("moment-title").textContent = moment.title;
-  document.getElementById("moment-badge").textContent = moment.badge;
-  document.getElementById("art-img").src = moment.art || moment.img;
-  document.getElementById("art-img").alt = moment.title;
-  document.getElementById("ov-title").textContent = moment.heading;
-  document.getElementById("ov-msg").textContent = moment.message;
-  document.getElementById("in-message").value = moment.message.replace(/[\u201c\u201d]/g, "");
-
-  if (moment.type === "video") {
-    document.getElementById("art-play").style.display = "flex";
-    document.getElementById("art-play").innerHTML = ICONS.playCircle;
-    document.getElementById("next-btn").textContent = "Next: Preview & Send Video";
-  }
-
-  document.getElementById("in-name").addEventListener("input", (e) => {
-    const first = e.target.value.trim().split(" ")[0] || "there";
-    document.getElementById("ov-title").textContent = moment.heading.replace(/Priya/g, first);
-  });
-  document.getElementById("in-message").addEventListener("input", (e) => {
-    document.getElementById("ov-msg").textContent = e.target.value;
-  });
-  document.getElementById("in-signature").addEventListener("input", (e) => {
-    document.getElementById("ov-sig").textContent = e.target.value;
-  });
-
-  document.getElementById("ai-rewrite").addEventListener("click", () => {
-    const ta = document.getElementById("in-message");
-    ta.value = "What a joy it's been working alongside you and your team, Priya. Here's to celebrating this moment together.";
-    ta.dispatchEvent(new Event("input"));
-  });
-
-  document.getElementById("step2").addEventListener("click", () => {
-    document.getElementById("step1").classList.remove("on");
-    document.getElementById("step1").classList.add("off");
-    document.getElementById("step2").classList.remove("off");
-    document.getElementById("step2").classList.add("on");
-  });
-
-  document.getElementById("next-btn").addEventListener("click", () => {
-    document.getElementById("step2").click();
-  });
-</script>
-<script src="moments.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
+<script src="editor.js?v=4"></script>
 </body>
 </html>

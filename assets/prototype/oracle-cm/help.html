@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Help &amp; Support — Customer Moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<title>Help, Customer Moments</title>
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -22,109 +27,84 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("help");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="page-bg">
       <div class="dash-content">
 
         <div class="dash-header">
           <div>
-            <div class="breadcrumbs">
-              <span class="bc-muted">myDash Workspace</span>
-              <span class="bc-sep">/</span>
-              <span class="bc-active">Help</span>
-            </div>
-            <h1>Help &amp; Support</h1>
+            <h1>Help</h1>
             <p class="dash-subtitle">Find answers, guides, and ways to reach our team.</p>
           </div>
         </div>
 
         <div class="search-box help-hero-search">
           <span class="icon" id="ic-search"></span>
-          <input type="text" placeholder="Search help articles..." />
+          <input type="search" id="help-q" placeholder="Search help, e.g. bounce" aria-label="Search help" />
         </div>
 
         <div class="panel">
-          <h2>Quick Links</h2>
+          <h2>Quick links</h2>
           <p class="panel-sub">The most common places people start</p>
           <div class="quick-link-grid" id="quick-links"></div>
         </div>
 
         <div class="panel">
-          <h2>Frequently Asked Questions</h2>
-          <p class="panel-sub">Can't find what you need? Reach out below.</p>
+          <h2>Common questions</h2>
+          <p class="panel-sub" id="faq-count" aria-live="polite">Can't find it? Email us below.</p>
           <div id="faq-list"></div>
         </div>
 
         <div class="contact-panel">
           <div>
             <h3>Still need a hand?</h3>
-            <p>Our support team typically replies within a few hours on weekdays.</p>
+            <p>Email us and tell us which card it was about.</p>
           </div>
           <div class="contact-actions">
-            <a class="btn-outline" href="mailto:support@mydash.com"><span id="ic-mail"></span>Email Support</a>
-            <button class="btn-fill" type="button" id="chat-btn"><span id="ic-chat"></span>Chat with Us</button>
+            <a class="btn-outline" href="mailto:support@mydash.com"><span id="ic-mail"></span>Email support</a>
           </div>
         </div>
 
-        <div class="page-footer">
-          <span class="f-brand">Customer Moments</span>
-          <span class="f-sep">|</span>
-          <div class="footer-links">
-            <span>About</span><span>Privacy</span><span>Terms</span><span>Contact</span>
-          </div>
-        </div>
+        <footer class="page-footer"></footer>
 
       </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
 <script>
-  mountSidebar("help");
-  document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-  document.getElementById("mobile-logo").innerHTML = ICONS.logo;
   document.getElementById("ic-search").innerHTML = ICONS.search;
   document.getElementById("ic-mail").innerHTML = ICONS.mail;
-  document.getElementById("ic-chat").innerHTML = ICONS.messageCircle;
 
   const quickLinks = [
-    { icon: "rocket", title: "Getting Started", desc: "Set up your workspace and send your first moment in minutes." },
-    { icon: "sparkles", title: "Sending Your First Moment", desc: "A step-by-step walkthrough of the personalization editor." },
-    { icon: "bookOpen", title: "Templates & Personalization", desc: "Tips for writing messages that get opened and remembered." },
-    { icon: "wrench", title: "Troubleshooting Delivery", desc: "What to do when a card bounces or doesn't send." },
+    { icon: "rocket", title: "Pick a card", desc: "Browse all 28 by holiday, milestone or thank you.", go: "Open the gallery", href: "index.html" },
+    { icon: "sparkles", title: "Send your first moment", desc: "Add a name and a note, then preview and send.", go: "Open the editor", href: "moment.html" },
+    { icon: "bookOpen", title: "Set your signature", desc: "Save it once and every new card uses it.", go: "Open settings", href: "settings.html" },
+    { icon: "wrench", title: "Check a bounced card", desc: "See which addresses failed, and fix them.", go: "Open the dashboard", href: "dashboard.html" },
   ];
   document.getElementById("quick-links").innerHTML = quickLinks.map((q) => `
-    <div class="template-card">
-      <div class="tc-icon">${ICONS[q.icon]}</div>
-      <h3>${q.title}</h3>
-      <p>${q.desc}</p>
-      <button class="tc-action" type="button">Read guide${ICONS.externalLink}</button>
-    </div>
-  `).join("");
+    <a class="template-card" href="${q.href}"><div class="tc-icon">${ICONS[q.icon]}</div><h3>${q.title}</h3><p>${q.desc}</p><span class="tc-action">${q.go}</span></a>`).join("");
 
   const faqs = [
-    { q: "How do I schedule a moment to send later?", a: "Open the moment editor, personalize your message, and choose \u201cSchedule\u201d instead of \u201cSend\u201d on the final step. You can pick any future date and time, and edit or cancel it any time before it goes out." },
-    { q: "Can I use my own images or videos in a card?", a: "Yes \u2014 open any template, click the preview image, and upload your own artwork or a short video clip. We support PNG, JPG, and MP4 up to 50MB." },
-    { q: "Why did a card bounce?", a: "Bounces usually mean the recipient's email address was mistyped or their inbox rejected the message. Check the Recent Card Activity table on your Dashboard for the exact reason next to each bounced send." },
-    { q: "Can teammates see moments I've sent?", a: "Yes, if your workspace has team visibility turned on. Anyone on your team can see aggregate stats on the Team Activity page, though personal message content stays private to the sender and recipient." },
-    { q: "How do I connect Salesforce or Slack?", a: "Head to Settings \u2192 Connected Apps and click Connect next to the tool you'd like to sync. You'll be asked to sign in and authorize access \u2014 it takes about a minute." },
+    ["How do I send a card later?", "Personalize the card, go to Preview & send, and choose Schedule for later. Pick any date and time. Until it goes out, you can cancel it on the dashboard."],
+    ["Where do my drafts go?", "Press Save draft in the editor. A Your drafts filter then appears in the gallery. Drafts stay in this browser."],
+    ["What does Rewrite with AI do?", "It gives you a warmer, shorter or more formal version of your note. You can edit the result before you send it."],
+    ["Why did a card bounce?", "Usually the address was mistyped or no longer exists. The dashboard shows a Bounced label beside the person's name."],
+    ["Can teammates see what I send?", "They see how many cards you sent and how many were opened. Your personal messages stay private."],
+    ["How do I connect Salesforce or Slack?", "Go to Settings, then Connected apps, and press Connect beside the tool you use."],
   ];
-  document.getElementById("faq-list").innerHTML = faqs.map((f, i) => `
-    <details class="faq-item" ${i === 0 ? "open" : ""}>
-      <summary>${f.q}<span class="faq-chevron">${ICONS.chevronDown}</span></summary>
-      <p>${f.a}</p>
-    </details>
-  `).join("");
-
-  document.getElementById("chat-btn").addEventListener("click", () => {
-    alert("Live chat isn't wired up in this prototype yet \u2014 try Email Support instead!");
+  document.getElementById("faq-list").innerHTML = faqs.map(([q, a], i) => `
+    <details class="faq-item" ${i ? "" : "open"}><summary>${q}<span class="faq-chevron">${ICONS.chevronDown}</span></summary><p>${a}</p></details>`).join("");
+  document.getElementById("help-q").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase(), items = [...document.querySelectorAll(".faq-item")];
+    items.forEach((d) => { d.hidden = q !== "" && !d.textContent.toLowerCase().includes(q); });
+    const n = items.filter((d) => !d.hidden).length;
+    document.getElementById("faq-count").textContent = !q ? "Can't find it? Email us below." : n ? n + (n === 1 ? " answer" : " answers") : "Nothing matches that. Try another word, or email us below.";
   });
 </script>
-<script src="moments.js"></script>
 </body>
 </html>

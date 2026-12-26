@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Settings — Customer Moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<title>Settings, Customer Moments</title>
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -22,42 +27,40 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("settings");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="page-bg">
       <div class="dash-content" style="max-width:820px;">
 
         <div class="dash-header">
           <div>
-            <div class="breadcrumbs">
-              <span class="bc-muted">myDash Workspace</span>
-              <span class="bc-sep">/</span>
-              <span class="bc-active">Settings</span>
-            </div>
             <h1>Settings</h1>
-            <p class="dash-subtitle">Manage your profile, notifications, sender branding, and connected apps.</p>
+            <p class="dash-subtitle">Your profile, signature, notifications and connected apps.</p>
           </div>
         </div>
 
         <div class="settings-panel">
           <div class="settings-head"><h2>Profile</h2><p>This information appears on moments you send and across your workspace.</p></div>
           <div class="settings-profile-row">
-            <div class="settings-avatar"><img src="assets/avatar-fn.jpg" alt="Fatima Nguyen" /></div>
+            <div class="settings-avatar"><img id="sa-photo" alt="" /></div>
             <div class="settings-avatar-meta">
-              <p class="sa-name">Fatima Nguyen</p>
-              <p class="sa-role">Marketing Ops · myDash Workspace</p>
-              <button type="button">Change photo</button>
+              <p class="sa-name" id="sa-name"></p>
+              <p class="sa-role" id="sa-role"></p>
             </div>
           </div>
           <div class="settings-grid">
-            <div class="form-group"><label>FULL NAME</label><input class="field-input" type="text" value="Fatima Nguyen" /></div>
-            <div class="form-group"><label>ROLE</label><input class="field-input" type="text" value="Marketing Ops" /></div>
-            <div class="form-group"><label>EMAIL</label><input class="field-input" type="text" value="fatima.nguyen@mydash.com" /></div>
-            <div class="form-group"><label>PHONE</label><input class="field-input" type="text" value="+1 (555) 019-2837" /></div>
+            <div class="form-group"><label for="p-name">Full name</label><input class="field-input" id="p-name" type="text" /></div>
+            <div class="form-group"><label for="p-role">Role</label><input class="field-input" id="p-role" type="text" /></div>
+            <div class="form-group"><label for="p-email">Email</label><input class="field-input" id="p-email" type="email" /></div>
+            <div class="form-group"><label for="p-phone">Phone</label><input class="field-input" id="p-phone" type="tel" /></div>
           </div>
-          <div class="form-actions" style="flex-direction:row;gap:12px;margin-top:24px;padding-top:0;">
-            <button class="btn-primary" style="width:auto;padding-left:24px;padding-right:24px;">Save Changes</button>
-          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-head"><h2>Signature</h2><p>Added to every new card. You can still change it on each one.</p></div>
+          <div class="form-group"><label for="p-signature">Signature</label><input class="field-input" id="p-signature" type="text" /></div>
+          <div class="form-actions settings-save"><button class="btn-primary" type="button" id="save">Save changes</button></div>
         </div>
 
         <div class="settings-panel">
@@ -66,53 +69,43 @@
         </div>
 
         <div class="settings-panel">
-          <div class="settings-head"><h2>Sender Branding</h2><p>Applied by default whenever you personalize a new moment.</p></div>
-          <div class="form-group" style="margin-bottom:20px;">
-            <label>SENDER SIGNATURE</label>
-            <input class="field-input" type="text" value="From your partners at myDash" />
-          </div>
-          <div class="form-group">
-            <label>DEFAULT EMAIL SIGN-OFF</label>
-            <textarea class="field-textarea" style="min-height:90px;">Warm regards,
-Fatima Nguyen
-Marketing Ops, myDash</textarea>
-          </div>
-        </div>
-
-        <div class="settings-panel">
-          <div class="settings-head"><h2>Connected Apps</h2><p>Sync moments and customer data with the tools your team already uses.</p></div>
+          <div class="settings-head"><h2>Connected apps</h2><p>Sync moments and customer data with the tools your team already uses.</p></div>
           <div id="integrations-list"></div>
         </div>
 
-        <div class="page-footer">
-          <span class="f-brand">Customer Moments</span>
-          <span class="f-sep">|</span>
-          <div class="footer-links">
-            <span>About</span><span>Privacy</span><span>Terms</span><span>Contact</span>
-          </div>
-        </div>
+        <footer class="page-footer"></footer>
 
       </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
 <script>
-  mountSidebar("settings");
-  document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-  document.getElementById("mobile-logo").innerHTML = ICONS.logo;
 
+  const keys = ["name", "role", "email", "phone", "signature"], field = (k) => document.getElementById("p-" + k);
+  function showProfile() { document.getElementById("sa-name").textContent = PROFILE.name; document.getElementById("sa-role").textContent = PROFILE.role; }
+  keys.forEach((k) => { field(k).value = PROFILE[k]; });
+  showProfile(); document.getElementById("sa-photo").src = AVATAR;
+  document.getElementById("save").addEventListener("click", () => {
+    if (!field("name").value.trim()) { field("name").focus(); return MX.toast("Add your name first."); }
+    if (!field("email").checkValidity()) { field("email").focus(); return MX.toast("That email address doesn't look right."); }
+    keys.forEach((k) => { PROFILE[k] = field(k).value.trim(); });
+    const ok = store.set("profile", PROFILE);
+    showProfile();
+    document.querySelector(".profile-name").textContent = PROFILE.name; document.querySelector(".profile-role").textContent = PROFILE.role;
+    MX.toast(ok ? "Changes saved." : "Your browser is blocking storage, so this wasn't saved.");
+  });
+
+  const savedToggles = store.get("toggles", {}), savedApps = store.get("apps", {});
   const toggles = [
     { title: "Email me when a moment is opened", sub: "Get a real-time alert the moment a recipient views their card.", on: true },
     { title: "Weekly performance digest", sub: "A Monday-morning summary of everything your team sent last week.", on: true },
     { title: "Product updates & tips", sub: "Occasional emails about new templates and features.", on: false },
     { title: "SMS alerts for bounced sends", sub: "Text me immediately if a moment fails to deliver.", on: false },
   ];
-  document.getElementById("toggle-list").innerHTML = toggles.map((t, i) => `
+  document.getElementById("toggle-list").innerHTML = toggles.map((t, i) => ({ ...t, on: savedToggles[i] ?? t.on })).map((t, i) => `
     <div class="toggle-row">
       <div class="toggle-copy">
         <p class="tr-title">${t.title}</p>
@@ -125,6 +118,7 @@ Marketing Ops, myDash</textarea>
     btn.addEventListener("click", () => {
       const isOn = btn.classList.toggle("on");
       btn.setAttribute("aria-pressed", isOn);
+      savedToggles[btn.dataset.index] = isOn; store.set("toggles", savedToggles);
     });
   });
 
@@ -134,17 +128,24 @@ Marketing Ops, myDash</textarea>
     { icon: "calendar", name: "Outlook", desc: "Trigger moments from calendar milestones and renewal dates.", connected: false },
     { icon: "layers", name: "Google Calendar", desc: "Keep DemGen and marketing events in sync automatically.", connected: false },
   ];
-  document.getElementById("integrations-list").innerHTML = integrations.map((a) => `
-    <div class="integration-row">
-      <div class="integration-icon">${ICONS[a.icon]}</div>
-      <div class="integration-meta">
-        <p class="im-name">${a.name}</p>
-        <p class="im-status ${a.connected ? "connected" : "disconnected"}">${a.connected ? ICONS.check + "Connected" : "Not connected"}</p>
-      </div>
-      <button class="integration-btn ${a.connected ? "connected" : ""}" type="button">${a.connected ? "Disconnect" : "Connect"}</button>
-    </div>
-  `).join("");
+  const apps = document.getElementById("integrations-list");
+  function showApps() {
+    apps.innerHTML = integrations.map((a) => ({ ...a, connected: savedApps[a.name] ?? a.connected })).map((a) => `
+      <div class="integration-row">
+        <div class="integration-icon">${ICONS[a.icon]}</div>
+        <div class="integration-meta"><p class="im-name">${a.name}</p><p class="im-status ${a.connected ? "connected" : "disconnected"}">${a.connected ? ICONS.check + "Connected" : a.desc}</p></div>
+        <button class="integration-btn" type="button" data-app="${a.name}" data-on="${a.connected}" aria-label="${a.connected ? "Disconnect" : "Connect"} ${a.name}">${a.connected ? "Disconnect" : "Connect"}</button>
+      </div>`).join("");
+  }
+  apps.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-app]");
+    if (!b) return;
+    const app = b.dataset.app, on = b.dataset.on !== "true";
+    savedApps[app] = on; store.set("apps", savedApps); showApps();
+    apps.querySelector(`[data-app="${app}"]`).focus();
+    MX.toast(app + (on ? " connected." : " disconnected."));
+  });
+  showApps();
 </script>
-<script src="moments.js"></script>
 </body>
 </html>

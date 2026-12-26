@@ -3,14 +3,19 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
+<script>/* hide the content until the preloader is up, so nothing flashes; the timer is a safety net */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("mx-wait"); setTimeout(function () { document.documentElement.classList.remove("mx-wait"); }, 5000); }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Team Activity — Customer Moments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=2" />
-<link rel="stylesheet" href="moments.css" />
+<title>Team activity, Customer Moments</title>
+<link rel="stylesheet" href="inter.css" />
+<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="moments.css?v=4" />
+<!-- the menu is built before the browser paints anything, so it never blinks -->
+<link rel="expect" href="#main" blocking="render" />
+<script src="icons.js"></script>
+<script src="data.js?v=4"></script>
+<script src="nav.js?v=4"></script>
 </head>
 <body>
 
@@ -22,45 +27,40 @@
 
   <div class="app">
     <div id="sidebar-mount"></div>
+    <script>mountSidebar("team");</script>
 
-    <main class="main">
+    <main class="main" id="main">
       <div class="page-bg">
       <div class="dash-content">
 
         <div class="dash-header">
           <div>
-            <div class="breadcrumbs">
-              <span class="bc-muted">myDash Workspace</span>
-              <span class="bc-sep">/</span>
-              <span class="bc-active">Team Activity</span>
-            </div>
-            <h1>Team Activity</h1>
+            <h1>Team activity</h1>
             <p class="dash-subtitle">See how your team is connecting with customers through personalized moments.</p>
           </div>
           <div class="dash-filters">
-            <div class="filter-dd">This Month <span id="ic-chev1"></span></div>
-            <button class="primary-cta" id="invite-btn"><span id="ic-userplus"></span>Invite Teammate</button>
+            <button class="primary-cta" id="invite-btn"><span id="ic-userplus"></span>Invite a teammate</button>
           </div>
         </div>
 
         <div class="stats-row">
           <div class="kpi-card">
-            <div class="kpi-head"><p>Active Members</p><span class="kpi-icon" id="ic-users"></span></div>
+            <div class="kpi-head"><p>Active members</p><span class="kpi-icon" id="ic-users"></span></div>
             <p class="kpi-value">18</p>
             <div class="kpi-trend"><span class="trend-badge">+2</span><span class="vs">new this month</span></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-head"><p>Moments Sent</p><span class="kpi-icon" id="ic-mail"></span></div>
+            <div class="kpi-head"><p>Moments sent</p><span class="kpi-icon" id="ic-mail"></span></div>
             <p class="kpi-value">1,240</p>
-            <div class="kpi-trend"><span class="trend-badge">+9%</span><span class="vs">vs last month</span></div>
+            <div class="kpi-trend"><span class="trend-badge">+18%</span><span class="vs">vs last month</span></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-head"><p>Team Response Rate</p><span class="kpi-icon" id="ic-trend"></span></div>
-            <p class="kpi-value">91%</p>
-            <div class="kpi-trend"><span class="trend-badge">+3%</span><span class="vs">vs last month</span></div>
+            <div class="kpi-head"><p>Average open rate</p><span class="kpi-icon" id="ic-trend"></span></div>
+            <p class="kpi-value">89%</p>
+            <div class="kpi-trend"><span class="trend-badge">+3 pts</span><span class="vs">vs last month</span></div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-head"><p>Avg Moments / Member</p><span class="kpi-icon" id="ic-award"></span></div>
+            <div class="kpi-head"><p>Moments per person</p><span class="kpi-icon" id="ic-award"></span></div>
             <p class="kpi-value">68.9</p>
             <div class="kpi-trend"><span class="trend-badge">+5%</span><span class="vs">vs last month</span></div>
           </div>
@@ -69,88 +69,61 @@
         <div class="recent-activity">
           <div class="ra-head">
             <div>
-              <h2>Team Leaderboard</h2>
+              <h2>Leaderboard</h2>
               <p>Ranked by moments sent this month</p>
             </div>
-            <a class="view-all" href="#">View Full Team</a>
+            <button type="button" class="view-all" id="view-all"></button>
           </div>
-          <table class="activity-table">
+          <div class="table-wrap"><table class="activity-table t-team">
             <thead>
-              <tr><th>Rank</th><th>Member</th><th>Moments Sent</th><th>Open Rate</th><th style="text-align:right;">Last Active</th></tr>
+              <tr><th>Rank</th><th>Member</th><th>Moments sent</th><th>Open rate</th><th>Last active</th></tr>
             </thead>
             <tbody id="leaderboard-body"></tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="panel">
-          <h2>Recent Team Activity</h2>
-          <p class="panel-sub">Live stream of moments sent across your workspace</p>
+          <h2>Latest from the team</h2>
+          <p class="panel-sub">What people sent, and what came back</p>
           <div class="activity-feed" id="activity-feed"></div>
         </div>
 
-        <div class="page-footer">
-          <span class="f-brand">Customer Moments</span>
-          <span class="f-sep">|</span>
-          <div class="footer-links">
-            <span>About</span><span>Privacy</span><span>Terms</span><span>Contact</span>
-          </div>
-        </div>
+        <footer class="page-footer"></footer>
 
       </div>
       </div>
     </main>
   </div>
 
-<script src="transitions.js"></script>
-<script src="icons.js"></script>
-<script src="data.js"></script>
-<script src="nav.js"></script>
+<script src="transitions.js?v=4"></script>
+<script src="moments.js?v=4"></script>
 <script>
-  mountSidebar("team");
-  document.getElementById("sidebar-open").innerHTML = ICONS.menu;
-  document.getElementById("mobile-logo").innerHTML = ICONS.logo;
-  document.getElementById("ic-chev1").innerHTML = ICONS.chevronDown;
   document.getElementById("ic-userplus").innerHTML = ICONS.userPlus;
   document.getElementById("ic-users").innerHTML = ICONS.users;
   document.getElementById("ic-mail").innerHTML = ICONS.mail;
   document.getElementById("ic-trend").innerHTML = ICONS.trendingUp;
   document.getElementById("ic-award").innerHTML = ICONS.award;
 
-  const FN_AVATAR = "assets/avatar-fn.jpg";
-
-  const leaderboard = [
-    { name: "Fatima Nguyen", you: true, role: "Marketing Ops", sent: 214, open: "94%", active: "Just now", avatar: FN_AVATAR },
-    { name: "Sarah Jenkins", role: "Customer Success", sent: 198, open: "91%", active: "12 min ago" },
-    { name: "Priya Shah", role: "Sales Enablement", sent: 176, open: "89%", active: "1 hour ago" },
-    { name: "Marcus Lee", role: "Account Management", sent: 152, open: "88%", active: "3 hours ago" },
-    { name: "Alex Chen", role: "Marketing Ops", sent: 121, open: "85%", active: "Yesterday" },
-    { name: "David Vance", role: "Sales", sent: 98, open: "82%", active: "2 days ago" },
-  ];
   const initials = (n) => n.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
-  document.getElementById("leaderboard-body").innerHTML = leaderboard.map((m, i) => `
-    <tr>
-      <td><span class="rank-pill ${i === 0 ? "top" : ""}">${i + 1}</span></td>
-      <td>
-        <div class="member-cell">
-          <div class="member-avatar">${m.avatar ? `<img src="${m.avatar}" alt="${m.name}" />` : initials(m.name)}</div>
-          <div>
-            <div style="font-weight:600;color:var(--ink);${m.you ? "color:var(--green);" : ""}">${m.name}${m.you ? " (You)" : ""}</div>
-            <div style="font-size:12px;color:var(--muted-2);">${m.role}</div>
-          </div>
-        </div>
-      </td>
-      <td>${m.sent}</td>
-      <td>${m.open}</td>
-      <td style="text-align:right;">${m.active}</td>
-    </tr>
-  `).join("");
+  let all = false;
+  function board() {
+    document.getElementById("leaderboard-body").innerHTML = TEAM.slice(0, all ? TEAM.length : 6).map((m, i) => `<tr>
+      <td><span class="rank-pill ${i ? "" : "top"}">${i + 1}</span></td>
+      <td><div class="member-cell"><div class="member-avatar">${i ? initials(m.name) : `<img src="${AVATAR}" alt="" />`}</div>
+        <div><span class="recipient-name">${esc(m.name)}${i ? "" : " (you)"}</span><span class="recipient-email">${esc(m.role)}</span></div></div></td>
+      <td>${m.sent}</td><td>${m.open}%</td><td>${m.active}</td></tr>`).join("");
+    document.getElementById("view-all").textContent = all ? "Show the top 6" : `Show all ${TEAM.length}`;
+  }
+  document.getElementById("view-all").addEventListener("click", () => { all = !all; board(); });
+  board();
+  document.getElementById("invite-btn").addEventListener("click", () => MX.ask({ title: "Invite a teammate", label: "Work email", type: "email", placeholder: "name@company.com", button: "Send invite" }, (v) => MX.toast("Invite ready for " + v + ". This prototype doesn't send email.")));
 
   const feed = [
-    { icon: "heart", text: `<b>Sarah Jenkins</b> sent a Team Welcome E-Card to <b>Priya Anand</b>`, time: "12 minutes ago" },
-    { icon: "eye", text: `<b>Priya Anand</b> opened the Diwali Celebration E-Card from Fatima Nguyen`, time: "48 minutes ago" },
-    { icon: "heart", text: `<b>Marcus Lee</b> sent a Milestone Anniversary video to <b>Alex Mercer</b>`, time: "1 hour ago" },
-    { icon: "trendingUp", text: `<b>Priya Shah</b> hit a 96% open rate on this week's sends`, time: "3 hours ago" },
-    { icon: "heart", text: `<b>Fatima Nguyen</b> scheduled 8 Happy Easter cards for next week`, time: "Yesterday" },
+    { icon: "heart", text: `<b>Sarah Jenkins</b> sent a Welcome Aboard card to <b>Priya Anand</b>`, time: "12 minutes ago" },
+    { icon: "eye", text: `<b>Priya Anand</b> opened the Happy Birthday card from Fatima Nguyen`, time: "48 minutes ago" },
+    { icon: "heart", text: `<b>Marcus Lee</b> sent a Work Anniversary card to <b>Alex Mercer</b>`, time: "1 hour ago" },
+    { icon: "trendingUp", text: `<b>Priya Shah</b> had 24 of 25 cards opened this week`, time: "3 hours ago" },
+    { icon: "heart", text: `<b>Fatima Nguyen</b> scheduled 8 Happy New Year cards`, time: "Yesterday" },
     { icon: "userPlus", text: `<b>Alex Chen</b> joined the workspace`, time: "2 days ago" },
   ];
   document.getElementById("activity-feed").innerHTML = feed.map((f) => `
@@ -163,6 +136,5 @@
     </div>
   `).join("");
 </script>
-<script src="moments.js"></script>
 </body>
 </html>

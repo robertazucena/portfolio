@@ -48,8 +48,8 @@ f p 4 0 Preview|and send
 g e 5 0 See who|opened it @B
 n n 1 1 A small gesture|needs a|fast tool`,
       links: "a>b, b>c, c>d, d>e Yes, d>f No, e>f, f>g",
-      A: ["Making it personal", `v 96 0 96 300\nl 14 30 60 6\nh 114 34 Deal sealed!\nk 316 14 88 26 1 Personal\nc 410 14 58 26 2 Send\nb 114 56 180 230\np 124 66 160 140\no 204 136 16\nt 126 232 Deal sealed, Priya!\nl 126 248 140 2\nb 308 56 160 230\nt 320 80 Name\nb 320 88 136 26\nt 320 138 Message\nb 320 146 136 62\nl 330 164 110 3\nk 320 240 136 32 Next: preview`],
-      B: ["The results", `t 14 30 Moments\nk 14 42 112 28 New moment\nb 14 84 172 72\nt 26 106 Cards sent\nh 26 136 14,820\nb 14 166 172 72\nt 26 188 Opened\nh 26 218 13,190\nb 14 248 172 72\nt 26 270 Open rate\nh 26 300 89%\nb 14 330 172 70`],
+      A: ["Making it personal", `v 96 0 96 300\nl 14 30 60 6\nh 114 34 Deal Sealed\nk 316 14 88 26 1 Personal\nc 410 14 58 26 2 Send\nb 114 56 180 230\np 124 66 160 140\no 204 136 16\nt 126 232 It’s official, Priya!\nl 126 248 140 2\nb 308 56 160 230\nt 320 80 Name\nb 320 88 136 26\nt 320 138 Message\nb 320 146 136 62\nl 330 164 110 3\nk 320 240 136 32 Next: preview`],
+      B: ["The results", `t 14 30 Moments\nk 14 42 112 28 New moment\nb 14 84 172 72\nt 26 106 Cards sent\nh 26 136 5,800\nb 14 166 172 72\nt 26 188 Opened\nh 26 218 5,162\nb 14 248 172 72\nt 26 270 Open rate\nh 26 300 89%\nb 14 330 172 70`],
       notes: ["The card changes while you type", "Only two steps. A third would lose people", "Every card reports back"]
     },
     "changi-oracle-cloud": {
