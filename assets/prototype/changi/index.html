@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#f4f5f7">
 <script>try{if(localStorage.getItem("changi-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <title>Changi Airport Group + Oracle | Cloud Mission Control</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,11 +35,11 @@
     </a>
 
     <nav class="tabs" role="tablist" aria-label="Views">
-      <button class="tab" role="tab" data-page="control" aria-selected="true" aria-controls="page-control" id="tab-control">Mission Control</button>
-      <button class="tab" role="tab" data-page="pricing" aria-selected="false" aria-controls="page-pricing" id="tab-pricing" tabindex="-1">Pricing</button>
-      <button class="tab" role="tab" data-page="roi" aria-selected="false" aria-controls="page-roi" id="tab-roi" tabindex="-1">ROI</button>
-      <button class="tab" role="tab" data-page="configure" aria-selected="false" aria-controls="page-configure" id="tab-configure" tabindex="-1">Configure</button>
-      <button class="tab" role="tab" data-page="dashboard" aria-selected="false" aria-controls="page-dashboard" id="tab-dashboard" tabindex="-1">Optimizer</button>
+      <button class="tab" role="tab" data-page="control" aria-selected="true" aria-controls="page-control" id="tab-control"><svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 10.500h3l2.500-6 4 11 2.500-5h3"/></svg><span class="tab-long">Mission </span>Control</button>
+      <button class="tab" role="tab" data-page="pricing" aria-selected="false" aria-controls="page-pricing" id="tab-pricing" tabindex="-1"><svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.300 3H16a1 1 0 0 1 1 1v5.700L10.200 16.500a1.400 1.400 0 0 1-2 0l-4.700-4.700a1.400 1.400 0 0 1 0-2z"/><path d="M13.400 6.600h.01"/></svg>Pricing</button>
+      <button class="tab" role="tab" data-page="roi" aria-selected="false" aria-controls="page-roi" id="tab-roi" tabindex="-1"><svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14.500 8 9.500l3 3 6-6.500M12.800 6H17v4.200"/></svg>ROI</button>
+      <button class="tab" role="tab" data-page="configure" aria-selected="false" aria-controls="page-configure" id="tab-configure" tabindex="-1"><svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.500h7.200M14.300 6.500H17M3 13.500h2.700M9.800 13.500H17"/><circle cx="12.200" cy="6.500" r="2"/><circle cx="7.700" cy="13.500" r="2"/></svg>Configure</button>
+      <button class="tab" role="tab" data-page="dashboard" aria-selected="false" aria-controls="page-dashboard" id="tab-dashboard" tabindex="-1"><svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.700 3.600a6.800 6.800 0 1 0 7.700 7.700H8.700z"/><path d="M12 2.900A6.800 6.800 0 0 1 17.100 8H12z"/></svg>Optimizer</button>
     </nav>
 
     <div class="bar-side">
@@ -49,7 +47,7 @@
         <svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-      <p class="clock"><span class="live-dot" aria-hidden="true"></span><time id="sgtClock">--:--:--</time><span class="clock-tz">SGT</span></p>
+      <p class="clock"><span class="live">Live</span><time id="sgtClock">--:--:--</time><span class="clock-tz">SGT</span></p>
       <label class="seg">
         <span class="seg-label">Personalised for</span>
         <select id="segment" aria-label="Personalised for">
@@ -77,16 +75,16 @@
     </div>
 
     <div class="kpis">
+      <article class="kpi kpi-lead">
+        <p class="kpi-label">Spend this month, against budget</p>
+        <p class="kpi-value mono-num" id="kMtd">$0</p>
+        <div class="meter" aria-hidden="true"><i id="kMtdBar"></i><b id="kMtdMark"></b></div>
+        <p class="kpi-note"><span id="kMtdPct">0%</span> of the <span id="kBudget">$0</span> budget · forecast <span id="kForecast">$0</span> · the line marks today</p>
+      </article>
       <article class="kpi">
         <p class="kpi-label">Spend today</p>
         <p class="kpi-value mono-num" id="kSpendToday">$0.00</p>
         <p class="kpi-note">Ticking live at <span id="kBurn">$0.00</span> an hour</p>
-      </article>
-      <article class="kpi">
-        <p class="kpi-label">Month to date</p>
-        <p class="kpi-value mono-num" id="kMtd">$0</p>
-        <div class="meter" aria-hidden="true"><i id="kMtdBar"></i><b id="kMtdMark"></b></div>
-        <p class="kpi-note"><span id="kMtdPct">0%</span> of the <span id="kBudget">$0</span> budget · forecast <span id="kForecast">$0</span></p>
       </article>
       <article class="kpi">
         <p class="kpi-label">Saved vs hyperscalers this month</p>
@@ -96,7 +94,7 @@
       <article class="kpi">
         <p class="kpi-label">Active compute nodes</p>
         <p class="kpi-value mono-num" id="kNodes">0</p>
-        <p class="kpi-note"><span id="kAvail">99.99%</span> availability · p95 <span id="kLatency">1.8</span> ms FastConnect</p>
+        <p class="kpi-note"><span id="kBase">10</span> base instances, scaled by passengers</p>
       </article>
     </div>
 
@@ -105,7 +103,7 @@
         <header class="panel-head">
           <div>
             <h2 class="h3">Passengers drive compute</h2>
-            <p class="sub">Terminal throughput and the auto-scaled node count, last 24 hours to the next 6 (forecast dashed)</p>
+            <p class="sub">The last 24 hours and the next 6. Dashed lines are the forecast.</p>
           </div>
           <p class="legend"><span><i class="sw sw-pax"></i>Passengers / hour</span><span><i class="sw sw-nodes"></i>Compute nodes</span></p>
         </header>
@@ -134,7 +132,7 @@
       </article>
 
       <article class="panel log-panel">
-        <header class="panel-head"><h2 class="h3">Event log</h2><p class="pill good"><i aria-hidden="true"></i>Streaming</p></header>
+        <header class="panel-head"><h2 class="h3">Event log</h2><p class="pill good"><i aria-hidden="true"></i>Live</p></header>
         <ol class="log" id="eventLog" aria-live="polite"></ol>
       </article>
     </div>
@@ -147,8 +145,8 @@
         </header>
         <div class="topo airmap" id="topo">
           <svg viewBox="0 0 720 280" role="img" aria-label="Schematic of Changi's terminals and Jewel, linked over FastConnect to the ap-singapore-1 and ap-singapore-2 regions">
-            <g class="am-rwy"><rect x="20" y="20" width="520" height="16" rx="3"/><line x1="40" y1="28" x2="520" y2="28"/><text x="30" y="14">02L / 20R</text></g>
-            <g class="am-rwy"><rect x="20" y="244" width="520" height="16" rx="3"/><line x1="40" y1="252" x2="520" y2="252"/><text x="30" y="276">02C / 20C</text></g>
+            <g class="am-rwy" id="rwyA"><rect x="20" y="20" width="520" height="16" rx="3"/><line x1="40" y1="28" x2="520" y2="28"/><text x="30" y="14">02L / 20R</text></g>
+            <g class="am-rwy" id="rwyB"><rect x="20" y="244" width="520" height="16" rx="3"/><line x1="40" y1="252" x2="520" y2="252"/><text x="30" y="276">02C / 20C</text></g>
             <path id="amL1" class="link" d="M262 100 C 300 100, 300 140, 330 140"/>
             <path id="amL2" class="link" d="M262 180 C 300 180, 300 140, 330 140"/>
             <path id="amL3" class="link" d="M124 140 C 140 140, 140 100, 150 100"/>
@@ -156,20 +154,20 @@
             <path id="amL5" class="link" d="M516 92 C 540 92, 540 140, 560 140"/>
             <path id="lnkA" class="link link-up" d="M560 140 C 590 140, 590 80, 620 80"/>
             <path id="lnkB" class="link link-up" d="M560 140 C 590 140, 590 200, 620 200"/>
-            <path class="link link-rep" d="M660 110 L 660 170"/>
+            <path id="lnkR" class="link link-rep" d="M660 110 L 660 170"/>
             <circle r="3" class="pkt"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#amL1"/></animateMotion></circle>
             <circle r="3" class="pkt"><animateMotion dur="2.6s" begin=".5s" repeatCount="indefinite"><mpath href="#amL2"/></animateMotion></circle>
             <circle r="3" class="pkt"><animateMotion dur="2.4s" begin=".2s" repeatCount="indefinite"><mpath href="#amL5"/></animateMotion></circle>
             <circle r="4" class="pkt"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#lnkA"/></animateMotion></circle>
             <circle r="3" class="pkt pkt-rep"><animateMotion dur="2.8s" begin=".3s" repeatCount="indefinite"><mpath href="#lnkB"/></animateMotion></circle>
-            <g class="am-term" id="amT3"><rect class="am-box" x="150" y="72" width="112" height="56" rx="10"/><rect class="am-track" x="162" y="114" width="88" height="4" rx="2"/><rect class="am-fill" x="162" y="114" width="0" height="4" rx="2" data-w="88"/><text class="am-name" x="162" y="96">T3</text><text class="am-val" x="250" y="96">0%</text></g>
-            <g class="am-term" id="amT2"><rect class="am-box" x="150" y="152" width="112" height="56" rx="10"/><rect class="am-track" x="162" y="194" width="88" height="4" rx="2"/><rect class="am-fill" x="162" y="194" width="0" height="4" rx="2" data-w="88"/><text class="am-name" x="162" y="176">T2</text><text class="am-val" x="250" y="176">0%</text></g>
-            <g class="am-term" id="amT1"><rect class="am-box" x="404" y="64" width="112" height="56" rx="10"/><rect class="am-track" x="416" y="106" width="88" height="4" rx="2"/><rect class="am-fill" x="416" y="106" width="0" height="4" rx="2" data-w="88"/><text class="am-name" x="416" y="88">T1</text><text class="am-val" x="504" y="88">0%</text></g>
-            <g class="am-term" id="amT4"><rect class="am-box" x="40" y="112" width="84" height="56" rx="10"/><rect class="am-track" x="52" y="154" width="60" height="4" rx="2"/><rect class="am-fill" x="52" y="154" width="0" height="4" rx="2" data-w="60"/><text class="am-name" x="52" y="136">T4</text><text class="am-val" x="112" y="136">0%</text></g>
+            <g class="am-term" id="amT3"><rect class="am-box" x="150" y="72" width="112" height="56" rx="6"/><rect class="am-track" x="162" y="114" width="88" height="4" rx="2"/><rect class="am-fill" x="162" y="114" width="0" height="4" rx="2" data-w="88"/><text class="am-name" x="162" y="96">T3</text><text class="am-val" x="250" y="96">0%</text></g>
+            <g class="am-term" id="amT2"><rect class="am-box" x="150" y="152" width="112" height="56" rx="6"/><rect class="am-track" x="162" y="194" width="88" height="4" rx="2"/><rect class="am-fill" x="162" y="194" width="0" height="4" rx="2" data-w="88"/><text class="am-name" x="162" y="176">T2</text><text class="am-val" x="250" y="176">0%</text></g>
+            <g class="am-term" id="amT1"><rect class="am-box" x="404" y="64" width="112" height="56" rx="6"/><rect class="am-track" x="416" y="106" width="88" height="4" rx="2"/><rect class="am-fill" x="416" y="106" width="0" height="4" rx="2" data-w="88"/><text class="am-name" x="416" y="88">T1</text><text class="am-val" x="504" y="88">0%</text></g>
+            <g class="am-term" id="amT4"><rect class="am-box" x="40" y="112" width="84" height="56" rx="6"/><rect class="am-track" x="52" y="154" width="60" height="4" rx="2"/><rect class="am-fill" x="52" y="154" width="0" height="4" rx="2" data-w="60"/><text class="am-name" x="52" y="136">T4</text><text class="am-val" x="112" y="136">0%</text></g>
             <g class="am-term am-jewel" id="amJewel"><circle class="am-box" cx="360" cy="140" r="30"/><circle class="am-ring-track" cx="360" cy="140" r="24"/><circle class="am-ring" cx="360" cy="140" r="24" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 360 140)"/><text class="am-jname" x="360" y="137">Jewel</text><text class="am-jval" x="360" y="152">0%</text></g>
-            <g class="am-hub"><circle cx="560" cy="140" r="7"/><text x="552" y="164">FastConnect</text></g>
-            <g class="node node-primary"><rect x="620" y="50" width="80" height="60" rx="10"/><text x="660" y="76">SG-1</text><text x="660" y="94" class="t-sub">primary</text></g>
-            <g class="node"><rect x="620" y="170" width="80" height="60" rx="10"/><text x="660" y="196">SG-2</text><text x="660" y="214" class="t-sub">standby</text></g>
+            <g class="am-hub" id="amHub"><circle cx="560" cy="140" r="7"/><text x="552" y="164">FastConnect</text></g>
+            <g class="node node-primary" id="nodeA"><rect x="620" y="50" width="80" height="60" rx="6"/><text x="660" y="76">SG-1</text><text x="660" y="94" class="t-sub">primary</text></g>
+            <g class="node" id="nodeB"><rect x="620" y="170" width="80" height="60" rx="6"/><text x="660" y="196">SG-2</text><text x="660" y="214" class="t-sub">standby</text></g>
             <text x="590" y="74" class="t-link" id="latA">1.8 ms</text>
             <text x="590" y="216" class="t-link" id="latB">2.4 ms</text>
           </svg>
@@ -196,13 +194,13 @@
     <div class="page-head">
       <div>
         <h1 class="h1">Pricing comparison</h1>
-        <p class="lede">List prices for the same shapes on four clouds. Oracle Cloud Infrastructure runs Changi's stack for <strong id="prSaveLede">less</strong> than the hyperscaler average.</p>
+        <p class="lede">The same products on four clouds, from the project's price list. One of each costs <strong id="prSaveLede">less</strong> on Oracle than the hyperscaler average.</p>
       </div>
     </div>
 
     <div class="pr-summary">
       <div class="pr-total">
-        <p class="kpi-label">Oracle, monthly list total</p>
+        <p class="kpi-label">One of each on Oracle, monthly</p>
         <p class="pr-big mono-num" id="prOracleTotal">$0</p>
       </div>
       <div class="pr-vs" id="prVs"></div>
@@ -233,7 +231,7 @@
       </table>
       <p class="empty" id="prEmpty" hidden>No products match that search.</p>
     </div>
-    <p class="footnote">Monthly list prices in USD for Singapore regions. GPU rows are one 8-GPU node. Percentages show how much more each provider charges than Oracle.</p>
+    <p class="footnote">Monthly prices in USD for Singapore, from the project's own price list. They are not current quotes. GPU rows are one 8-GPU node. Percentages show how much more each provider charges than Oracle.</p>
   </div>
 </section>
 
@@ -271,12 +269,12 @@
             <button role="radio" aria-checked="false" data-v="gcp">Google</button>
           </div>
         </div>
-        <p class="footnote">Workload grows with passengers. Prices are held at today's list rates.</p>
+        <p class="footnote">Workload grows with passengers. Prices are held at the project's price list.</p>
       </aside>
 
       <div class="roi-main">
         <div class="kpis kpis-3">
-          <article class="kpi"><p class="kpi-label">Total saved</p><p class="kpi-value mono-num accent" id="roiSaved">$0</p><p class="kpi-note" id="roiSavedNote">over 5 years</p></article>
+          <article class="kpi kpi-lead"><p class="kpi-label">Total saved</p><p class="kpi-value mono-num accent" id="roiSaved">$0</p><p class="kpi-note" id="roiSavedNote">over 5 years</p></article>
           <article class="kpi"><p class="kpi-label">TCO reduction</p><p class="kpi-value mono-num" id="roiPct">0%</p><p class="kpi-note">Oracle total against the comparison</p></article>
           <article class="kpi"><p class="kpi-label">Payback</p><p class="kpi-value mono-num" id="roiPayback">0 mo</p><p class="kpi-note">Migration recovered from monthly savings</p></article>
         </div>
@@ -295,9 +293,9 @@
     <div class="benefits">
       <h2 class="h2">Why the case holds</h2>
       <div class="benefit-cols">
-        <div><p class="b-num mono-num">2×</p><h3 class="h4">Performance per dollar</h3><p>AMD EPYC shapes and a flat, non-blocking network keep check-in and baggage transactions under 20 ms at peak.</p></div>
-        <div><p class="b-num mono-num">5×</p><h3 class="h4">Cheaper data out</h3><p>Egress costs about a fifth of hyperscaler rates, so flight-data feeds to airlines and ground handlers stay cheap.</p></div>
-        <div><p class="b-num mono-num">2 min</p><h3 class="h4">Scale-out to a flight bank</h3><p>Node pools follow the passenger forecast and pre-scale before each departure wave, then release capacity overnight.</p></div>
+        <div><p class="b-num mono-num">½</p><h3 class="h4">The price of the same server</h3><p>An AMD server with 8 vCPUs is $274 a month on Oracle, against an average of $552 on the other three clouds.</p></div>
+        <div><p class="b-num mono-num">5×</p><h3 class="h4">Cheaper data out</h3><p>Sending data out costs about a fifth as much on this price list, so flight-data feeds to airlines and ground handlers stay cheap.</p></div>
+        <div><p class="b-num mono-num">15 min</p><h3 class="h4">Ahead of every peak</h3><p>Node pools follow the passenger forecast. They grow fifteen minutes before a departure wave and shrink again overnight.</p></div>
       </div>
     </div>
   </div>
@@ -371,7 +369,7 @@
           <button type="button" class="btn btn-primary" id="cfgApply">Apply to Mission Control</button>
           <button type="button" class="btn btn-ghost" id="cfgReset">Reset</button>
         </div>
-        <p class="footnote">Premium support and Changi enterprise credits included. SGD at an indicative 1.35.</p>
+        <p class="footnote">Premium support and Changi enterprise credits included. Prices come from the project's price list, not current quotes. SGD at an indicative 1.35.</p>
       </aside>
     </div>
   </div>
@@ -392,7 +390,7 @@
     </div>
 
     <div class="kpis">
-      <article class="kpi"><p class="kpi-label">Annual savings</p><p class="kpi-value mono-num accent" id="oAnnual">$0</p><p class="kpi-note">Against the hyperscaler average</p></article>
+      <article class="kpi kpi-lead"><p class="kpi-label">Annual savings</p><p class="kpi-value mono-num accent" id="oAnnual">$0</p><p class="kpi-note">Against the hyperscaler average</p></article>
       <article class="kpi"><p class="kpi-label">5-year TCO reduction</p><p class="kpi-value mono-num" id="oTco">0%</p><p class="kpi-note">Including a one-time migration</p></article>
       <article class="kpi"><p class="kpi-label">Payback</p><p class="kpi-value mono-num" id="oPayback">0 mo</p><p class="kpi-note">From the first month on OCI</p></article>
       <article class="kpi"><p class="kpi-label">Monthly OCI spend</p><p class="kpi-value mono-num" id="oMonthly">$0</p><p class="kpi-note" id="oMonthlyNote">Current topology</p></article>
@@ -430,50 +428,22 @@
         <div class="chart" id="saveChart" aria-label="Cumulative savings against the hyperscaler average"></div>
       </article>
     </div>
-
-    <div class="drivers">
-      <div><h3 class="h4">AMD EPYC compute</h3><p>Twice the transaction throughput per dollar for check-in, baggage and flight-information systems.</p></div>
-      <div><h3 class="h4">Zero-trust by default</h3><p>Isolated network virtualisation keeps every airport tenant segmented at the fabric, with no performance penalty.</p></div>
-      <div><h3 class="h4">Scaling that follows flights</h3><p>Node pools track the passenger forecast, pre-scaling before each departure bank and releasing overnight.</p></div>
-    </div>
   </div>
 </section>
 
 </main>
 
 <footer class="cag-footer">
-  <div class="wrap">
-    <div class="cag-footer-top">
-      <img src="images/changi-logo.webp" alt="Changi Airport Group" class="cag-footer-logo" width="126" height="34" loading="lazy">
-      <div class="cag-footer-sites">
-        <span class="cag-sites-label">Changi sites</span>
-        <nav class="cag-sites-nav" aria-label="Changi sites">
-          <a href="#">Airport</a><a href="#" class="active">Corporate</a><a href="#">Careers</a><a href="#">CAI</a><a href="#">Jewel</a><a href="#">Now Boarding</a>
-        </nav>
-      </div>
-    </div>
-
-    <div class="cag-footer-grid">
-      <div class="cag-col"><p class="cag-col-title">About us</p><a href="#">The Changi Airport Story</a><a href="#">Future Developments</a><a href="#">Accolades</a><a href="#">Leadership</a><a href="#">Business Expertise</a><a href="#">Air Traffic Statistics</a></div>
-      <div class="cag-col"><p class="cag-col-title">Sustainability</p><a href="#">Environment</a><a href="#">Social</a></div>
-      <div class="cag-col"><p class="cag-col-title">Partnering us</p><a href="#">Opportunities</a><a href="#">Contact Information</a></div>
-      <div class="cag-col"><p class="cag-col-title">Media hub</p><a href="#">Newsroom</a><a href="#">Publications</a><a href="#">Image Gallery</a></div>
-      <div class="cag-col"><p class="cag-col-title">Airport community</p><a href="#">ONE Changi Newsletter</a><a href="#">Changi Service G.E.M</a><a href="#">Extra Mile Award</a><a href="#">Forms and Manuals</a></div>
-      <div class="cag-col"><p class="cag-col-title">Follow us</p>
-        <div class="cag-social">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.76-2 4 0 4.74 2.6 4.74 6V21H18v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.7H10V9Z"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M22 12s0-3.2-.4-4.6c-.24-.85-.9-1.5-1.75-1.75C18.4 5.2 12 5.2 12 5.2s-6.4 0-7.85.4c-.85.25-1.5.9-1.75 1.75C2 8.8 2 12 2 12s0 3.2.4 4.6c.25.85.9 1.5 1.75 1.75 1.45.45 7.85.45 7.85.45s6.4 0 7.85-.45c.85-.25 1.5-.9 1.75-1.75.4-1.4.4-4.6.4-4.6ZM10 15V9l5.2 3-5.2 3Z"/></svg></a>
-          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 3h4.6l4 5.6L16.4 3H21l-6.9 8.4L21.4 21h-4.6l-4.3-6-5.1 6H3l7.3-8.7L3 3Z"/></svg></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="cag-footer-bottom">
-      <nav class="cag-legal" aria-label="Legal"><a href="#">Conditions of Use</a><a href="#">Privacy Policy</a><a href="#">Vulnerability Disclosure Policy</a></nav>
-      <p class="cag-copy">&copy; 2026 Changi Airport</p>
-    </div>
+  <div class="wrap cag-footer-in">
+    <img src="images/changi-logo.webp" alt="Changi Airport Group" class="cag-footer-logo" width="126" height="34" loading="lazy">
+    <nav class="cag-nav" aria-label="Footer">
+      <a href="#control" data-goto="control">Mission Control</a>
+      <a href="#pricing" data-goto="pricing">Pricing</a>
+      <a href="#roi" data-goto="roi">ROI</a>
+      <a href="#configure" data-goto="configure">Configure</a>
+      <a href="#dashboard" data-goto="dashboard">Optimizer</a>
+    </nav>
+    <p class="cag-copy">&copy; 2026 Changi Airport</p>
   </div>
 </footer>
 

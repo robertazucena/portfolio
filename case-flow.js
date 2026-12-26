@@ -64,7 +64,7 @@ g p 4 1 Change|one input
 n n 0 1 One cost model|behind|every page`,
       links: "a>b, b>c, c>d, d>e, e>f Yes, e>g No, g>b",
       A: ["Configure the stack", `t 16 24 Changi + Oracle\nv 0 38 480 38\nh 16 70 Configure the stack\nb 16 84 270 64\nt 28 106 Compute\nb 28 114 74 24\nb 110 114 74 24\nb 192 114 74 24\nb 16 158 270 64\nt 28 180 Storage\nb 28 188 74 24\nb 110 188 74 24\nb 192 188 74 24\nb 16 232 270 68\nt 28 254 Network\nb 302 84 162 206\nt 314 108 Per month\nH 314 144 $7,035\nf 314 158 138 10\nl 314 188 136 4\nk 314 250 138 30 Apply`],
-      B: ["Mission Control", `h 14 34 Mission|Control\nb 14 72 172 70\nt 26 94 Spend today\nh 26 124 $88.99\nb 14 152 172 84\nt 26 174 This month\nh 26 204 $4,550\nf 26 216 148 8\nk 26 216 84 8\nb 14 246 172 70\nt 26 268 Saved\nh 26 298 $8,625\nb 14 326 172 74\nz M26 380C50 340 70 390 96 356S140 340 174 372`],
+      B: ["Mission Control", `h 14 34 Mission|Control\nt 14 88 Spend this month\nh 14 118 $4,403\nf 14 130 172 8\nk 14 130 95 8\nv 14 154 172 154\nt 14 176 Saved\nh 14 206 $8,347\nv 14 224 172 224\nt 14 246 Passengers\nz M14 318C40 266 64 326 92 290S146 272 186 306\nv 0 344 200 344\nk 18 354 24 14\nb 53 354 20 14\nb 90 354 20 14\nb 127 354 20 14\nb 164 354 20 14`],
       notes: ["Let them change the inputs in the meeting", "The total never leaves the screen", "Spend follows the passengers"]
     },
     "tata-motors-ai": {

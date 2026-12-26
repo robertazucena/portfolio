@@ -76,10 +76,10 @@
     backup: [2.4, 2.3, 2.5], egress: [5.45, 5.2, 4.92], links: [3.27, 3.41, 3.25], db: [2.95, 3.06, 3], dbStorage: [2.6, 2.7, 2.65]
   };
   var GROUPS = [
-    { k: "Compute", color: "var(--s-oracle)" },
-    { k: "Storage", color: "var(--pax)" },
-    { k: "Network", color: "var(--s-aws)" },
-    { k: "Database", color: "var(--s-gcp)" }
+    { k: "Compute", color: "var(--g-compute)" },
+    { k: "Storage", color: "var(--g-storage)" },
+    { k: "Network", color: "var(--g-network)" },
+    { k: "Database", color: "var(--g-database)" }
   ];
 
   function costLines(c) {
@@ -132,6 +132,14 @@
     roi: { years: 5, growth: .06, migration: 36000, against: "avg" }
   };
 
+  // What an optimisation really saves on this stack: never more than a quarter of its service group
+  function recSave(r) {
+    var spend = costLines(state.cfg).reduce(function (s, l) { return s + (l.group === r.group ? l.oracle : 0); }, 0);
+    return Math.min(r.save, spend * .25);
+  }
+  function idleSave() { return money(recSave(RECS.filter(function (r) { return r.id === "rightsize"; })[0])); }
+  function nodeChange(from, to) { var d = to - from; return (d > 0 ? "+" : "−") + Math.abs(d) + (Math.abs(d) === 1 ? " node" : " nodes") + ", now " + to + ", following the passenger forecast"; }
+
   /* Monthly figures after optimisations, split by service group */
   function model() {
     var lines = costLines(state.cfg), t = totals(lines), groups = {};
@@ -140,7 +148,7 @@
     var flat = 0;
     RECS.forEach(function (r) {
       if (!state.applied[r.id] || r.rate) return;
-      var cut = Math.min(r.save, groups[r.group] * .5);
+      var cut = recSave(r);
       groups[r.group] -= cut; flat += cut;
     });
     var gross = t.oracle - flat, rate = state.applied.credits ? RECS[4].rate : 0;
@@ -171,6 +179,7 @@
 
   /* Passengers per hour across the terminals, thousands, by hour of day */
   var PAX = [5.2, 3.6, 2.1, 1.5, 2.0, 4.8, 8.6, 10.9, 11.6, 10.8, 9.4, 8.7, 8.9, 9.1, 8.6, 8.2, 8.8, 9.6, 10.2, 10.9, 11.3, 10.6, 9.0, 7.1];
+  var FLIGHTS = 1025; // a day: 374,000 movements in 2025
   function wobble(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return (x - Math.floor(x) - .5) * .07; }
   function paxAt(h) {
     var hh = ((h % 24) + 24) % 24, i = Math.floor(hh), f = hh - i, a = PAX[i], b = PAX[(i + 1) % 24];
@@ -222,8 +231,13 @@
       svgEl("line", { x1: m.l, x2: m.l + iw, y1: y, y2: y }, g);
       svgEl("text", { x: m.l - 10, y: y + 4, "text-anchor": "end" }, ax).textContent = opts.yFmt(v);
     }
-    (opts.xTicks || []).forEach(function (t) {
-      svgEl("text", { x: X(t.i), y: h - 6, "text-anchor": t.anchor || "middle" }, ax).textContent = t.label;
+    // Last label first, then left to right: any that would touch a neighbour is dropped
+    var placed = [], ticks = opts.xTicks || [];
+    ticks.slice(-1).concat(ticks.slice(0, -1)).forEach(function (t) {
+      var tx = svgEl("text", { x: X(t.i), y: h - 6, "text-anchor": t.anchor || "middle" }, ax);
+      tx.textContent = t.label;
+      var len = tx.getComputedTextLength(), x0 = X(t.i) - (t.anchor === "start" ? 0 : t.anchor === "end" ? len : len / 2), x1 = x0 + len;
+      if (placed.some(function (p) { return x0 < p[1] + 8 && x1 > p[0] - 8; })) tx.remove(); else placed.push([x0, x1]);
     });
 
     if (opts.nowAt != null) {
@@ -243,8 +257,8 @@
     opts.series.forEach(function (s) {
       var last = n - 1, cut = s.dashFrom == null ? last : s.dashFrom;
       if (s.area) {
-        svgEl("path", { d: pathFor(s.values, 0, cut, s.step) + "V" + (m.t + ih) + "H" + X(0) + "Z", style: "fill:" + s.color + ";opacity:.14" }, svg);
-        if (cut < last) svgEl("path", { d: pathFor(s.values, cut, last, s.step) + "V" + (m.t + ih) + "H" + X(cut) + "Z", style: "fill:" + s.color + ";opacity:.06" }, svg);
+        svgEl("path", { d: pathFor(s.values, 0, cut, s.step) + "V" + Y(0) + "H" + X(0) + "Z", style: "fill:" + s.color + ";opacity:.14" }, svg);
+        if (cut < last) svgEl("path", { d: pathFor(s.values, cut, last, s.step) + "V" + Y(0) + "H" + X(cut) + "Z", style: "fill:" + s.color + ";opacity:.06" }, svg);
       }
       var line = svgEl("path", { d: pathFor(s.values, 0, cut, s.step), fill: "none", "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", style: "stroke:" + s.color + (s.dim ? ";opacity:.3" : "") }, svg);
       if (!reduceMotion && opts.draw) {
@@ -342,6 +356,29 @@
     watch(paxEl); watch(nodeEl);
   }
 
+  // Phones get the schematic stacked upright, so all of it fits at a readable size
+  var MAP_TALL = [
+    ["#topo svg", "viewBox", "0 0 340 410"],
+    ["#rwyB rect", "width", 212], ["#rwyB line", "x2", 212], ["#rwyB", "transform", "translate(0 40)"],
+    ["#rwyA rect", "width", 300], ["#rwyA line", "x2", 300],
+    ["#amT3", "transform", "translate(-130 -16)"], ["#amT4", "transform", "translate(-20 20)"], ["#amT2", "transform", "translate(-130 56)"],
+    ["#amT1", "transform", "translate(-196 -8)"], ["#amJewel", "transform", "translate(-170 20)"], ["#amHub", "transform", "translate(-280 60)"],
+    ["#nodeA", "transform", "translate(-380 290)"], ["#nodeB", "transform", "translate(-560 170)"],
+    ["#latA", "transform", "translate(-286 196)"], ["#latB", "transform", "translate(-400 120)"],
+    ["#amL1", "d", "M132 84 C 155 84, 148 150, 160 160"], ["#amL2", "d", "M132 236 C 155 236, 148 170, 160 160"], ["#amL3", "d", "M62 132 L 62 112"],
+    ["#amL4", "d", "M220 160 C 262 160, 280 170, 280 200"], ["#amL5", "d", "M280 112 L 280 200"],
+    ["#lnkA", "d", "M280 200 L 280 340"], ["#lnkB", "d", "M280 200 L 280 308 Q 280 322 266 322 L 114 322 Q 100 322 100 340"], ["#lnkR", "d", "M140 370 L 240 370"]
+  ].map(function (r) { var e = $(r[0]); return { el: e, attr: r[1], tall: r[2], wide: e.getAttribute(r[1]) }; });
+  var phone = window.matchMedia("(max-width: 720px)");
+  function layoutMap() {
+    MAP_TALL.forEach(function (r) {
+      var v = phone.matches ? r.tall : r.wide;
+      if (v == null) r.el.removeAttribute(r.attr); else r.el.setAttribute(r.attr, v);
+    });
+  }
+  phone.addEventListener("change", layoutMap);
+  layoutMap();
+
   // Same load drives the airfield schematic: a bar per terminal, a ring for Jewel
   function mapTerminal(name, load) {
     var g = $("#am" + name), f = Math.min(1, load);
@@ -384,12 +421,12 @@
 
   function renderGuards() {
     var m = model(), c = state.cfg, s = sgt(), dim = new Date(Date.UTC(s.d.getUTCFullYear(), s.d.getUTCMonth() + 1, 0)).getUTCDate();
-    var elapsed = (s.d.getUTCDate() - 1 + s.h / 24) / dim, budget = budgetFor(m), used = m.eff * elapsed / budget;
+    var elapsed = (s.d.getUTCDate() - 1 + s.h / 24) / dim, budget = BUDGET, used = m.eff * elapsed / budget;
     var idle = state.applied.rightsize ? 0 : 3;
     var items = [
       { t: "Monthly budget", st: used <= elapsed * 1.02 ? "good" : "warn", label: used <= elapsed * 1.02 ? "On pace" : "Ahead of pace", sub: pct(used) + " used with " + pct(elapsed) + " of the month gone" },
       { t: "Egress allowance", st: c.egress <= 20 ? "good" : "warn", label: c.egress <= 20 ? "Within cap" : "Over cap", sub: c.egress + " TB of the 20 TB monthly cap" },
-      { t: "Idle resources", st: idle ? "warn" : "good", label: idle ? idle + " found" : "None", sub: idle ? "Over-provisioned retail POS nodes, $412 a month" : "Retail POS nodes rightsized" },
+      { t: "Idle resources", st: idle ? "warn" : "good", label: idle ? idle + " found" : "None", sub: idle ? "Over-provisioned retail POS nodes, " + idleSave() + " a month" : "Retail POS nodes rightsized" },
       { t: "Cloud Guard posture", st: "good", label: "Clean", sub: "0 critical problems across 4 compartments" }
     ];
     $("#guardList").innerHTML = items.map(function (g) {
@@ -397,7 +434,7 @@
     }).join("");
   }
 
-  function budgetFor(m) { return Math.ceil(m.eff * 1.08 / 500) * 500; }
+  var BUDGET = 8000; // a month; fixed, so a bigger stack can go over it
 
   function tickKpis() {
     var m = model(), s = sgt(), h = s.h, burn = burnAt(h, m);
@@ -406,7 +443,7 @@
     for (var q = 0; q < Math.floor(h * 4); q++) spent += burnAt(q / 4, m) / 4;
     spent += burn * (h - Math.floor(h * 4) / 4);
     var dim = new Date(Date.UTC(s.d.getUTCFullYear(), s.d.getUTCMonth() + 1, 0)).getUTCDate();
-    var elapsed = (s.d.getUTCDate() - 1 + h / 24) / dim, mtd = m.eff * elapsed, budget = budgetFor(m);
+    var elapsed = (s.d.getUTCDate() - 1 + h / 24) / dim, mtd = m.eff * elapsed, budget = BUDGET;
     $("#kSpendToday").textContent = money(spent, 2);
     $("#kBurn").textContent = money(burn, 2);
     $("#kMtd").textContent = money(mtd);
@@ -418,7 +455,7 @@
     $("#kSaved").textContent = money((m.t.avg - m.eff) * elapsed);
     $("#kNodes").textContent = nodesAt(h);
     var la = 1.8 * jitter(.18), lb = 2.4 * jitter(.18);
-    $("#kLatency").textContent = la.toFixed(1);
+    $("#kBase").textContent = state.cfg.instances;
     $("#latA").textContent = la.toFixed(1) + " ms";
     $("#latB").textContent = lb.toFixed(1) + " ms";
     var util = .22 + paxAt(h) / 11.6 * .46;
@@ -441,13 +478,13 @@
     var h = sgt().h, prev = nodesAt(h - 3), evs = [];
     for (var q = -11; q <= 0; q++) {
       var t = h + q / 4, n = nodesAt(t);
-      if (n !== prev) evs.push([t, "Autoscale", "scale", (n > prev ? "+" : "") + (n - prev) + " nodes to " + n + ", following the passenger forecast"]);
+      if (n !== prev) evs.push([t, "Autoscale", "scale", nodeChange(prev, n)]);
       prev = n;
     }
     var m = model();
     evs.push([h - 3.6, "Security", "warn", "WAF blocked 1,284 bot requests on iShopChangi checkout"]);
     evs.push([h - 3.3, "Deploy", "scale", "Flight information displays v4.12 rolled out, zero downtime"]);
-    evs.push([h - 2.9, "Optimiser", "cost", "Idle retail POS nodes flagged, $412 a month"]);
+    evs.push([h - 2.9, "Optimiser", "cost", "Idle retail POS nodes flagged, " + idleSave() + " a month"]);
     evs.push([h - 2.6, "Backup", "ops", "HeatWave snapshot complete, " + state.cfg.dbStorage + " TB in 4 min"]);
     evs.push([h - 2.1, "Security", "ops", "Cloud Guard scan clean across 4 compartments"]);
     evs.push([h - 1.7, "Replication", "ops", "SG-2 standby in sync, lag 4 s"]);
@@ -459,7 +496,7 @@
   var lastNodes = null;
   function streamLog() {
     var h = sgt().h, n = nodesAt(h), m = model(), pick = Math.random();
-    if (lastNodes != null && n !== lastNodes) { logLine(hhmm(h), "Autoscale", "scale", (n > lastNodes ? "+" : "") + (n - lastNodes) + " nodes to " + n + ", following the passenger forecast", true); lastNodes = n; return; }
+    if (lastNodes != null && n !== lastNodes) { logLine(hhmm(h), "Autoscale", "scale", nodeChange(lastNodes, n), true); lastNodes = n; return; }
     lastNodes = n;
     var opts = [
       ["Network", "ops", "FastConnect p95 " + (1.8 * jitter(.2)).toFixed(1) + " ms between Changi DC and SG-1"],
@@ -674,7 +711,7 @@
     // Recommendations, the one suggested for this segment first
     var recs = RECS.slice().sort(function (a, b) { return (b.seg === state.segment) - (a.seg === state.segment); });
     $("#recList").innerHTML = recs.map(function (x) {
-      var save = x.rate ? m.gross * x.rate : x.save;
+      var save = x.rate ? m.gross * x.rate : recSave(x);
       var isOn = !!state.applied[x.id], suggested = x.seg === state.segment;
       return '<li class="rec' + (isOn ? " on" : "") + '"><p class="rec-title">' + x.title + (suggested ? ' <span class="rec-tag">Suggested for ' + SEGMENTS[state.segment].name + "</span>" : "") + "</p>" +
         '<p class="sub">' + x.desc + '</p><span class="rec-save">−' + money(save) + "/mo</span>" +
@@ -718,7 +755,7 @@
     var paxMonth = 0; for (var q = 0; q < 24; q++) paxMonth += PAX[q] * 1000; paxMonth *= 30.4;
     $("#unitList").innerHTML = [
       ["Per passenger", money(m.eff / paxMonth * 100, 2).replace("$", "") + "¢", money(m.t.avg / paxMonth * 100, 2).replace("$", "") + "¢"],
-      ["Per flight", money(m.eff / (1100 * 30.4), 2), money(m.t.avg / (1100 * 30.4), 2)],
+      ["Per flight", money(m.eff / (FLIGHTS * 30.4), 2), money(m.t.avg / (FLIGHTS * 30.4), 2)],
       ["Per node-hour", money(m.groups.Compute / (state.cfg.instances * AVG_FACTOR * 730), 3), money(m.groups.Compute * 2.01 / (state.cfg.instances * AVG_FACTOR * 730), 3)]
     ].map(function (u) { return "<li><span>" + u[0] + "</span><b>" + u[1] + "</b><small>vs " + u[2] + "</small></li>"; }).join("");
 
@@ -800,15 +837,19 @@
     else if (id === "configure") { writeForm(state.draft); renderEstimate(); }
     else if (id === "dashboard") renderOptimizer(draw);
   }
-  function activate(id, animate) {
-    $$(".page").forEach(function (p) { p.classList.remove("active", "entering"); });
-    var page = $("#page-" + id);
-    page.classList.add("active");
-    if (animate) { page.offsetWidth; page.classList.add("entering"); }
+  function mark(id) {
+    $(".tabs").style.setProperty("--i", PAGES.indexOf(id)); /* where the phone menu's highlight slides to */
     tabs.forEach(function (t) {
       var on = t.getAttribute("data-page") === id;
       t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
     });
+  }
+  function activate(id, animate) {
+    mark(id);
+    $$(".page").forEach(function (p) { p.classList.remove("active", "entering"); });
+    var page = $("#page-" + id);
+    page.classList.add("active");
+    if (animate) { page.offsetWidth; page.classList.add("entering"); }
     current = id;
     document.title = page.getAttribute("data-title") + " · Changi + Oracle";
     renderPage(id, animate);
@@ -839,10 +880,11 @@
   }
 
   function go(id) {
-    if (PAGES.indexOf(id) < 0 || id === current || busy) return;
+    if (id === current) { window.scrollTo({ top: 0 }); return; }
+    if (PAGES.indexOf(id) < 0 || busy) return;
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     if (reduceMotion) { activate(id, false); window.scrollTo(0, 0); return; }
-    busy = true;
+    busy = true; mark(id);
     $("#bootStatus").textContent = "Opening " + $("#page-" + id).getAttribute("data-title");
     pre.classList.add("nav");
     runBoard(id, {
