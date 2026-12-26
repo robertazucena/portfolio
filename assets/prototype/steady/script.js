@@ -99,12 +99,14 @@
   const icon = (n, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
   /* ---------- dates ---------- */
-  const now = new Date();
+  // ?t=19:30 previews any time of day, on every page
+  const tq = /^(\d{1,2}):(\d{2})$/.exec(new URLSearchParams(location.search).get('t') || '');
+  const clock = () => { const d = new Date(); if (tq) d.setHours(+tq[1], +tq[2], 0, 0); return d; };
+  const now = clock();
   const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const fmtShort = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
   $$('[data-date]').forEach(el => { el.textContent = fmtLong.format(now); });
-  const tq = /^(\d{1,2}):\d{2}$/.exec(new URLSearchParams(location.search).get('t') || '');
-  const h = tq ? +tq[1] : now.getHours();
+  const h = now.getHours();
   $$('[data-greet]').forEach(el => { el.textContent = h < 12 ? 'Morning' : h < 18 ? 'Afternoon' : 'Evening'; });
   const lastDays = n => Array.from({ length: n }, (_, i) => { const d = new Date(now); d.setDate(d.getDate() - (n - 1 - i)); return d; });
 
@@ -281,8 +283,8 @@
   const ANSWERS = [
     [/sleep|slept|night|tired/i, 'You slept 7h 32m, 45 minutes more than the night before, with 1h 28m of deep sleep. Going to bed around 11 again tonight would keep the streak going.'],
     [/walk|move|steps|exercise|run/i, 'You’re at 8,240 steps, about 1,760 short of 10,000. A 15-minute walk after lunch would close most of the gap. Want me to add it to Up next?'],
-    [/eat|lunch|food|meal|hungry|dinner/i, 'Lunch and breakfast came to 1,005 kcal. A dinner around 500–600 kcal with some protein, like the salmon you had on Tuesday, would land you near your goal.'],
-    [/heart|bpm|pulse|stress/i, 'Your heart is at 68 bpm, close to your resting 62. Afternoon peaks line up with your meetings; a two-minute pause usually brings it back down.'],
+    [/eat|lunch|food|meal|hungry|dinner/i, 'Breakfast, lunch and snacks came to 1,240 kcal. A dinner around 500–600 kcal with some protein, like the salmon you had on Tuesday, would land you near your goal.'],
+    [/heart|bpm|pulse|stress/i, 'Your resting average is 62 bpm. Your heart usually climbs around 5 PM; a two-minute pause usually brings it back down.'],
     [/water|drink|hydrat/i, 'Steady doesn’t track water any more, so there’s nothing to log. If you’re thirsty, that’s your cue.']
   ];
   const reply = q => (ANSWERS.find(([re]) => re.test(q)) || [0, 'I can help with sleep, movement, meals and your heart rate. Try asking how you slept, or for a short walk plan.'])[1];
@@ -325,13 +327,6 @@
     set(v) { try { localStorage.setItem(BOOK_KEY, JSON.stringify(v)); } catch (e) {} }
   };
   if (momentEl) {
-    // ?t=19:30 previews any time of day
-    const q = new URLSearchParams(location.search).get('t');
-    const clock = () => {
-      const d = new Date();
-      if (q && /^\d{1,2}:\d{2}$/.test(q)) { const [H, M] = q.split(':').map(Number); d.setHours(H, M, 0, 0); }
-      return d;
-    };
     const PERIODS = [
       [0, 'midnight', 'Midnight', 'Late, quiet hours. Sleep is the only goal right now.', 'sleep.html', 'See last night'],
       [5 * 60, 'morning', 'Morning', 'A fresh start. Your routine is there when you are.', 'sleep.html#routine', 'Open routine'],
@@ -345,7 +340,7 @@
     const events = d => {
       const list = [
         { s: '06:30', e: '08:30', title: 'Morning routine', sub: 'Four small steps, at your pace', href: 'sleep.html#routine', ic: 'sleep', cta: 'Open routine', sky: 'morning' },
-        { s: '16:30', e: '16:45', title: 'A two-minute pause', sub: 'Your heart usually climbs around now', href: 'index.html', ic: 'wind', cta: 'Start breathing', sky: 'morning' },
+        { s: '16:30', e: '16:45', title: 'A two-minute pause', sub: 'Your heart usually climbs around now', href: 'index.html', ic: 'wind', cta: 'Start breathing', sky: 'afternoon' },
         { s: '22:30', e: '23:00', title: 'Wind down', sub: 'Lights low, screens away', href: 'sleep.html', ic: 'sleep', cta: 'Sleep plan', sky: 'midnight' }
       ];
       if (d.getDay() === 0) list.push({ s: '08:00', e: '09:00', title: 'Sunday walk with Nina K.', sub: '5k loop, meet at the park', href: 'circle.html#chat-walkers', ic: 'walk', cta: 'Message the group', sky: 'lunch' });
@@ -460,7 +455,7 @@
       const head = now ? now.title : lead;
       const sub = now ? `Until ${fmtT(now.em)} · ${now.sub}` : rest;
       const scene = now && now.sky || per[1];
-      momentEl.innerHTML = `<i class="moment__scene" aria-hidden="true" style="background-image:url('media/poster-${scene}.webp')"></i><i class="moment__stars" aria-hidden="true"></i><div class="moment__in"><div class="moment__txt"><p class="moment__eyebrow">${eyebrow}</p>${pageHead ? '' : `<p class="moment__h">${head}</p>${sub ? `<p class="moment__sub">${sub}</p>` : ''}`}</div><div class="moment__arc" aria-hidden="true"><svg class="moment__sky" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 86 Q50 -46 94 86"/></svg><i class="moment__orb" style="--x:${x.toFixed(2)};--y:${y.toFixed(2)}"></i><p class="moment__info">${arcInfo}</p></div></div>`;
+      momentEl.innerHTML = `<i class="moment__scene" aria-hidden="true" style="background-image:url('media/poster-${scene}.webp')"></i><div class="moment__in"><div class="moment__txt"><p class="moment__eyebrow">${eyebrow}</p>${pageHead ? '' : `<p class="moment__h">${head}</p>${sub ? `<p class="moment__sub">${sub}</p>` : ''}`}</div><div class="moment__arc" aria-hidden="true"><svg class="moment__sky" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 86 Q50 -46 94 86"/></svg><i class="moment__orb" style="--x:${x.toFixed(2)};--y:${y.toFixed(2)}"></i><p class="moment__info">${arcInfo}</p></div></div>`;
       // inner pages: the page's own title and action replace the tagline (the same node is moved back in on every refresh)
       if (pageHead) $('.moment__txt', momentEl).append(pageHead);
       // a slow, muted clip of the same scene plays over its poster; the same element survives each minute's refresh
@@ -471,7 +466,7 @@
           sceneVid.setAttribute('aria-hidden', 'true'); sceneVid.setAttribute('muted', ''); sceneVid.setAttribute('playsinline', '');
           sceneVid.addEventListener('playing', () => sceneVid.classList.add('is-on'));
         }
-        if (sceneVid.dataset.k !== scene) { sceneVid.dataset.k = scene; sceneVid.classList.remove('is-on'); sceneVid.poster = `media/poster-${scene}.webp`; sceneVid.src = `media/scene-${scene}.mp4`; }
+        if (sceneVid.dataset.k !== scene) { sceneVid.dataset.k = scene; sceneVid.classList.remove('is-on'); sceneVid.poster = `media/poster-${scene}.webp`; sceneVid.src = `media/scene-${scene}${innerWidth < 720 ? '-m' : ''}.mp4`; }
         $('.moment__scene', momentEl).after(sceneVid);
         sceneVid.play().catch(() => {});
       }
@@ -479,24 +474,26 @@
       momentEl.setAttribute('role', 'region');
     };
     render();
-    if (!q) setInterval(render, 60000);
+    if (!tq) setInterval(render, 60000);
   }
 
   /* ======================= TODAY ======================= */
   if (page === 'today') {
     const heart = [58, 57, 56, 56, 55, 57, 62, 70, 74, 72, 69, 71, 76, 73, 70, 68, 72, 80, 75, 70, 66, 63, 61, 60];
-    const hrNow = new Date().getHours();
-    const upto = heart.slice(0, Math.max(8, hrNow + 1));
-    const hh = i => `${String(i).padStart(2, '0')}:00`;
+    // the last 12 hours, ending now, so the chart is full at any time of day
+    const hourAt = i => (h + 12 + i) % 24, upto = Array.from({ length: 13 }, (_, i) => heart[hourAt(i)]);
+    const hh = i => `${(hourAt(i) % 12) || 12} ${hourAt(i) < 12 ? 'AM' : 'PM'}`;
     chart(lineChart, $('#heartLine'), {
-      values: upto, min: 50, max: 84, base: 62, baseLabel: 'Resting 62', area: true, h: 170, fill: true, label: 'Heart rate today, hourly',
-      labels: [[0, '00:00'], [Math.floor((upto.length - 1) / 2), hh(Math.floor((upto.length - 1) / 2))], [upto.length - 1, 'Now']],
+      values: upto, min: 50, max: 84, base: 62, baseLabel: 'Resting 62', area: true, h: 170, fill: true, label: 'Heart rate over the last 12 hours',
+      labels: [[0, hh(0)], [Math.floor((upto.length - 1) / 2), hh(Math.floor((upto.length - 1) / 2))], [upto.length - 1, 'Now']],
       tip: i => tipHTML(`${upto[i]} bpm`, i === upto.length - 1 ? 'Now' : hh(i)),
       table: { head: ['Hour', 'Beats per minute'], rows: upto.map((v, i) => [hh(i), v]) }
     });
     $('#hrNow').textContent = upto[upto.length - 1];
     chart(lineChart, $('#heartMini'), { values: upto, min: 50, max: 84, h: 64, endDot: true, label: 'Heart rate trend today', padT: 6 });
 
+    // the last seven days, today at the end
+    $('#pzDays').innerHTML = lastDays(7).map((d, i) => `<span><i${[1, 0, 1, 0, 1, 0, 1][i] ? ' class="on"' : ''}></i>${fmtShort.format(d)[0]}</span>`).join('');
     // pause: three patterns, each phase = [cue, seconds, orb scale]
     const pause = $('#pause');
     if (pause) {
@@ -553,10 +550,10 @@
     if (radarHost) {
       const AX = ['Sleep', 'Steps', 'Nourish', 'Active', 'Pauses'];
       const R = {
-        day:   { a: 'Today', b: 'Your usual', A: [94, 82, 62, 107, 50], B: [93, 70, 93, 80, 29],
-                 va: ['7h 32m', '8,240', '1,240 kcal', '32 min', '1 of 2'], vb: ['7h 24m', '7,024', '1,860 kcal', '24 min', '0.6'] },
-        week:  { a: 'This week', b: 'Last week', A: [93, 70, 91, 80, 29], B: [90, 74, 88, 72, 14],
-                 va: ['7h 24m', '7,024', '1,820 kcal', '24 min', '4 pauses'], vb: ['7h 12m', '7,410', '1,760 kcal', '22 min', '2 pauses'] },
+        day:   { a: 'Today', b: 'Your usual', A: [94, 82, 62, 107, 50], B: [93, 70, 98, 80, 29],
+                 va: ['7h 32m', '8,240', '1,240 kcal', '32 min', '1 of 2'], vb: ['7h 24m', '7,024', '1,957 kcal', '24 min', '0.6'] },
+        week:  { a: 'This week', b: 'Last week', A: [93, 70, 98, 80, 29], B: [90, 74, 88, 72, 14],
+                 va: ['7h 24m', '7,024', '1,957 kcal', '24 min', '4 pauses'], vb: ['7h 12m', '7,410', '1,760 kcal', '22 min', '2 pauses'] },
         month: { a: 'This month', b: 'Last month', A: [91, 72, 90, 76, 21], B: [86, 68, 87, 70, 9],
                  va: ['7h 18m', '7,180', '1,800 kcal', '23 min', '13 pauses'], vb: ['6h 54m', '6,820', '1,740 kcal', '21 min', '5 pauses'] }
       };
@@ -623,8 +620,8 @@
     const meals = {
       Breakfast: { target: 500, items: [['Avocado & sourdough toast', '1 slice sourdough, half an avocado', 280], ['Poached eggs', '2 large eggs, pinch of salt', 140]] },
       Lunch: { target: 600, items: [['Quinoa bowl with roasted beets', '1.5 cups quinoa, kale, goat cheese', 420], ['Grilled herb chicken', '120g chicken breast', 165]] },
-      Dinner: { target: 600, items: [['Baked wild salmon', '150g fillet, lemon & dill', 235]] },
-      Snacks: { target: 300, items: [] }
+      Dinner: { target: 600, items: [], none: 'Nothing yet. Planned for 7:05 PM.' },
+      Snacks: { target: 300, items: [['Oat flat white', '350 ml', 140], ['Apple', '1 medium', 95]] }
     };
     const macros = { carbs: [145, 250], protein: [68, 120], sugar: [42, 65] };
     const FOODS = [
@@ -635,7 +632,7 @@
       ['Hummus & carrots', '3 tbsp hummus, 1 carrot', 150, { carbs: 15, protein: 5, sugar: 5 }],
       ['Miso soup', '1 bowl', 80, { carbs: 8, protein: 6, sugar: 2 }],
       ['Brown rice', '1 cup, cooked', 215, { carbs: 45, protein: 5, sugar: 1 }],
-      ['Oat flat white', '12oz', 140, { carbs: 16, protein: 3, sugar: 9 }],
+      ['Oat flat white', '350 ml', 140, { carbs: 16, protein: 3, sugar: 9 }],
       ['Dark chocolate', '2 squares, 20g', 115, { carbs: 9, protein: 2, sugar: 6 }]
     ];
     const listEl = $('#meals');
@@ -657,7 +654,7 @@
           art.append(ul);
         } else {
           const e = document.createElement('div'); e.className = 'meal__empty';
-          e.innerHTML = `<span>Nothing yet. Fruit or a few nuts count.</span><button class="btn btn--ghost btn--s" type="button" data-meal="${name}">${icon('plus')}Add</button>`;
+          e.innerHTML = `<span>${m.none || 'Nothing yet.'}</span><button class="btn btn--ghost btn--s" type="button" data-meal="${name}">${icon('plus')}Add</button>`;
           art.append(e);
         }
         listEl.append(art);
@@ -676,7 +673,7 @@
     }
     render();
     // log food sheet
-    let meal = new Date().getHours() < 11 ? 'Breakfast' : new Date().getHours() < 15 ? 'Lunch' : new Date().getHours() < 20 ? 'Dinner' : 'Snacks';
+    let meal = h < 11 ? 'Breakfast' : h < 15 ? 'Lunch' : h < 20 ? 'Dinner' : 'Snacks';
     const segBtns = $$('#mealSeg button');
     const setMeal = m => { meal = m; segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m))); };
     setMeal(meal);
@@ -719,11 +716,11 @@
       tip: i => tipHTML(NAMES[hyp[i]], tm(i)),
       table: { head: ['Time', 'Stage'], rows: hyp.map((v, i) => [tm(i), NAMES[v]]) }
     });
-    const days = lastDays(7), hrs = [7.1, 6.8, 7.6, 8.2, 7.0, 7.4, 7.5];
+    const days = lastDays(7), hrs = [7.4, 6.9, 7.7, 8.2, 7.283, 6.783, 7.533];
     const hm = v => `${Math.floor(v)}h ${String(Math.round((v % 1) * 60)).padStart(2, '0')}m`;
     chart(barChart, $('#sleepWeek'), {
-      values: hrs, labels: days.map(d => fmtShort.format(d).slice(0, 2)), max: 9.4, goal: 8, h: 230, label: 'Hours slept each night this week, goal 8 hours',
-      hi: (i, v) => v >= 8, tip: i => tipHTML(hm(hrs[i]), `${fmtShort.format(days[i])}${hrs[i] >= 8 ? ', goal met' : ''}`),
+      values: hrs, labels: days.map((d, i) => i === 6 ? 'Today' : fmtShort.format(d)), max: 9.4, goal: 8, h: 230, label: 'Hours slept each night this week, goal 8 hours',
+      hi: i => i === 6, tip: i => tipHTML(hm(hrs[i]), `${fmtShort.format(days[i])}${hrs[i] >= 8 ? ', goal met' : ''}`),
       table: { head: ['Night', 'Hours'], rows: hrs.map((v, i) => [fmtLong.format(days[i]), hm(v)]) }
     });
     // routine
@@ -766,12 +763,12 @@
     };
     $$('#stepsSeg button').forEach(b => b.addEventListener('click', () => { $$('#stepsSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(b.dataset.mode); }));
     draw('week'); charts.push(() => barChart($('#steps'), so));
-    // today, by the hour (6 AM to 8 PM)
-    const HRS = [80, 420, 960, 1240, 380, 260, 610, 1720, 890, 240, 120, 180, 560, 420, 160];
+    // a usual day, by the hour (6 AM to 8 PM); adds up to the usual 7,024
+    const HRS = [68, 358, 818, 1057, 324, 222, 520, 1466, 759, 205, 102, 153, 477, 358, 137];
     const hName = i => { const h = 6 + i; return `${(h % 12) || 12} ${h < 12 ? 'AM' : 'PM'}`; };
     chart(barChart, $('#hours'), {
-      values: HRS, labels: HRS.map((_, i) => i % 3 ? '' : hName(i)), h: 190, max: 1900,
-      label: 'Steps in each hour today, 6 AM to 8 PM', hi: (i, v) => v === Math.max(...HRS),
+      values: HRS, labels: HRS.map((_, i) => i % 3 ? '' : hName(i)), h: 190, max: 1620,
+      label: 'Usual steps in each hour, 6 AM to 8 PM', hi: (i, v) => v === Math.max(...HRS),
       tip: i => tipHTML(`${fmtN(HRS[i])} steps`, `${hName(i)} to ${hName(i + 1)}`),
       table: { head: ['Hour', 'Steps'], rows: HRS.map((v, i) => [`${hName(i)} to ${hName(i + 1)}`, fmtN(v)]) }
     });
@@ -808,6 +805,7 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-toast]'); if (b) toast(b.dataset.toast); });
 
   if (page === 'profile') {
+    $('#pkMonths').textContent = (now.getFullYear() - 2025) * 12 + now.getMonth() - 2; // since March 2025
     const fmtV = (v, f) => f === 'hm' ? `${Math.floor(v / 60)}h${v % 60 ? ' ' + (v % 60) + 'm' : ''}` : f === 't' ? (H => `${(H % 12) || 12}:${String(v % 60).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`)(Math.floor(v / 60) % 24) : v.toLocaleString('en-US');
     $$('.stepper').forEach(s => {
       const out = $('output', s), k = 'steady:goal:' + s.dataset.goal, st = +s.dataset.step, lo = +s.dataset.min, hi = +s.dataset.max;
@@ -841,13 +839,15 @@
     };
     const MORE = ['Aiden P.', 'Bea S.', 'Carlos M.', 'Dana O.', 'Farah N.', 'Grace T.', 'Hiro S.', 'Isla B.', 'Jon R.', 'Kai W.', 'Lena V.', 'Omar H.', 'Rosa D.', 'Theo G.'];
     MORE.forEach((n, k) => { P['f' + k] = { n, i: n.split(' ').map(w => w[0]).join(''), av: [1, 3, 4, 5, 6, 7][k % 6], st: k % 3 ? 'Active today' : 'Active this week' }; });
+    const PHOTO = { nina: 1, david: 1, emma: 1, marcus: 1, aris: 1, dan: 1, elena: 1 };
     const FRIENDS = ['nina', 'david', 'emma', 'marcus', ...MORE.map((_, k) => 'f' + k)];
-    const ago = m => Date.now() - m * 60000;
+    const ago = m => clock().getTime() - m * 60000;
+    const lastNight = (H, M) => { const d = clock(); d.setDate(d.getDate() - 1); d.setHours(H, M, 0, 0); return (clock() - d) / 60000; };
     const C = [
-      { id: 'nina', with: 'nina', msgs: [['nina', 'Morning! 5k done before work 🙌', 150], ['me', 'Nice pace on that one', 138], ['nina', 'Joining the Sunday walk?', 22]], unread: 1, quick: ['I’m in for Sunday', '👏 Great run'] },
+      { id: 'nina', with: 'nina', msgs: [['nina', '5k done, and it felt easy 🙌', 150], ['me', 'Nice pace on that one', 138], ['nina', 'Joining the Sunday walk?', 22]], unread: 1, quick: ['I’m in for Sunday', '👏 Great run'] },
       { id: 'aris', with: 'aris', msgs: [['aris', 'Your resting heart rate has been steady all month. Keep the evening walks.', 300], ['aris', 'I added a beetroot salad to your Nourish ideas.', 298]], unread: 2, quick: ['Thank you, doctor', 'Can we talk this week?'] },
       { id: 'walkers', group: 'Sunday walkers', members: ['nina', 'david', 'marcus'], msgs: [['david', 'Same loop this Sunday?', 1500], ['marcus', 'Yes, 8 AM by the fountain', 1490], ['nina', 'Bringing coffee ☕', 1420]], quick: ['See you at 8', 'Running 10 minutes late'] },
-      { id: 'sleep', group: 'Sleep Challenge', members: ['marcus', 'nina', 'emma'], msgs: [['marcus', 'Night 4 done. In bed 10:52 😴', 600], ['nina', '10:41 here. Who is still up?', 590]], quick: ['Night 4 done', 'Heading to bed now'] },
+      { id: 'sleep', group: 'Sleep Challenge', members: ['marcus', 'nina', 'emma'], msgs: [['nina', 'In bed 10:41. Who is still up?', lastNight(22, 41)], ['marcus', 'Night 4 done. In bed 10:52 😴', lastNight(22, 52)]], quick: ['Night 4 done', 'Heading to bed now'] },
       { id: 'david', with: 'david', msgs: [['david', 'That beetroot salad from Dr. Aris is actually good.', 1700], ['me', 'Told you!', 1690]], quick: ['👍', 'Walk tomorrow?'] },
       { id: 'emma', with: 'emma', req: true, msgs: [['emma', 'Hi Sarah! We’re both in the Sleep Challenge. Connect?', 1440]] },
       { id: 'marcus', with: 'marcus', msgs: [['marcus', 'Rest day today. Legs say thanks.', 2900]], quick: ['Enjoy it', 'Gym Thursday?'] }
@@ -874,13 +874,13 @@
 
     /* ---------- helpers ---------- */
     const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-    const av = (k, cls = 'avatar') => { const p = P[k]; return `<span class="${cls} av-${p.av}" aria-hidden="true">${p.i}</span>`; };
+    const av = (k, cls = 'avatar') => { const p = P[k]; return k in PHOTO ? `<span class="${cls} avatar--photo" aria-hidden="true"><img class="avatar__img" src="media/people/${k}.webp" alt="" width="52" height="52"></span>` : `<span class="${cls} av-${p.av}" aria-hidden="true">${p.i}</span>`; };
     const cAv = c => c.group ? `<span class="avatar avatar--grp" aria-hidden="true">${icon('circle')}</span>` : av(c.with);
     const cName = c => c.group || P[c.with].n;
     const cSub = c => c.group ? c.members.map(k => P[k].n.split(' ')[0]).join(', ') + ' and you' : (c.id === 'emma' && !c.req ? 'Active today' : P[c.with].st);
     const fT = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
     const fD = new Intl.DateTimeFormat('en-GB', { weekday: 'long' });
-    const dayOf = t => { const d = new Date(t), n = new Date(); const k = Math.round((new Date(n.toDateString()) - new Date(d.toDateString())) / 864e5); return k === 0 ? 'Today' : k === 1 ? 'Yesterday' : fD.format(d); };
+    const dayOf = t => { const d = new Date(t), n = clock(); const k = Math.round((new Date(n.toDateString()) - new Date(d.toDateString())) / 864e5); return k === 0 ? 'Today' : k === 1 ? 'Yesterday' : fD.format(d); };
     const when = t => { const k = dayOf(t); return k === 'Today' ? fT.format(t) : k === 'Yesterday' ? 'Yesterday' : k.slice(0, 3); };
     const last = c => c.msgs[c.msgs.length - 1];
 
@@ -961,7 +961,7 @@
     let replyT = 0;
     function send(text, card) {
       const c = convo(openId); if (!c || c.req) return;
-      const m = { f: 'me', t: text, at: Date.now() }; if (card) m.card = card;
+      const m = { f: 'me', t: text, at: clock().getTime() }; if (card) m.card = card;
       c.msgs.push(m); (saved.sent[c.id] = saved.sent[c.id] || []).push(m); save();
       drawThread(c); drawList();
       clearTimeout(replyT);
@@ -969,13 +969,13 @@
       const from = c.group ? c.members[Math.floor(Math.random() * c.members.length)] : c.with;
       if (p && p.pro && !REPLY[c.with]) {
         // a doctor does not answer instantly: say so once
-        if (!c.msgs.some(x => x.f === 'sys')) setTimeout(() => { c.msgs.push({ f: 'sys', t: PRO_NOTE(p), at: Date.now() }); m.seen = false; drawThread(c); }, 700);
+        if (!c.msgs.some(x => x.f === 'sys')) setTimeout(() => { c.msgs.push({ f: 'sys', t: PRO_NOTE(p), at: clock().getTime() }); m.seen = false; drawThread(c); }, 700);
         return;
       }
       const pool = REPLY[from] || ['👍', 'Sounds good'];
       setTimeout(() => { if (openId !== c.id) return; m.seen = true; save(); drawThread(c); msgsEl.insertAdjacentHTML('beforeend', `<div class="bub bub--typing" aria-label="${esc(P[from].n)} is typing"><p><i></i><i></i><i></i></p></div>`); msgsEl.scrollTop = msgsEl.scrollHeight; }, 900);
       replyT = setTimeout(() => {
-        const r = { f: from, t: pool[Math.floor(Math.random() * pool.length)], at: Date.now() };
+        const r = { f: from, t: pool[Math.floor(Math.random() * pool.length)], at: clock().getTime() };
         c.msgs.push(r); (saved.sent[c.id] = saved.sent[c.id] || []).push(r); save();
         if (openId === c.id) drawThread(c); else c.unread = (c.unread || 0) + 1;
         drawList();
@@ -990,7 +990,7 @@
     const settleEmma = () => { const c = convo('emma'); if (!c.req && emmaSt) { emmaSt.textContent = c.gone ? 'Declined' : 'Active'; emmaSt.previousElementSibling.className = c.gone ? 'away' : ''; } };
     $('#reqYes').addEventListener('click', () => {
       const c = convo('emma'); c.req = false; saved.emma = 'yes'; save();
-      c.msgs.push({ f: 'sys', t: 'You’re now connected with Emma W.', at: Date.now() });
+      c.msgs.push({ f: 'sys', t: 'You’re now connected with Emma W.', at: clock().getTime() });
       c.quick = ['Welcome! 👋', 'How’s night 4 going?'];
       settleEmma(); openConvo('emma'); toast('You and Emma W. are connected');
     });

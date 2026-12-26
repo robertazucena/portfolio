@@ -44,11 +44,11 @@
           <h1 id="ovH" class="ov__h"><span><span data-greet>Morning</span>, Sarah.</span> Your space is steady today.</h1>
           <p class="ov__k">Steps so far</p>
           <p class="ov__big num">8,240</p>
-          <p class="ov__note"><span class="delta">+1,216</span> more than your usual by now</p>
+          <p class="ov__note"><span class="delta">+1,216</span> more than your usual day</p>
           <table class="ov__t">
             <caption class="sr">Today compared with your usual day</caption>
             <thead><tr><th scope="col">Reading</th><th scope="col">Today</th><th scope="col">Usual</th></tr></thead>
-            <tbody><tr><th scope="row">Sleep</th><td class="num">7h 32m</td><td class="num">7h 24m</td></tr><tr><th scope="row">Steps</th><td class="num">8,240</td><td class="num">7,024</td></tr><tr><th scope="row">Eaten, kcal</th><td class="num">1,240</td><td class="num">1,860</td></tr><tr><th scope="row">Active</th><td class="num">32 min</td><td class="num">24 min</td></tr><tr><th scope="row">Pauses</th><td class="num">1</td><td class="num">0.6</td></tr></tbody>
+            <tbody><tr><th scope="row">Sleep</th><td class="num">7h 32m</td><td class="num">7h 24m</td></tr><tr><th scope="row">Steps</th><td class="num">8,240</td><td class="num">7,024</td></tr><tr><th scope="row">Eaten, kcal</th><td class="num">1,240</td><td class="num">1,957</td></tr><tr><th scope="row">Active</th><td class="num">32 min</td><td class="num">24 min</td></tr><tr><th scope="row">Pauses</th><td class="num">1</td><td class="num">0.6</td></tr></tbody>
           </table>
         </div>
         <div class="ov__c">
@@ -75,7 +75,7 @@
         <div id="heartLine"></div>
         <div class="hero-line__now">
           <p class="big num"><span id="hrNow">68</span><small>bpm now</small></p>
-          <p class="mute">Resting average 62. Today&rsquo;s peaks lined up with your afternoon.</p>
+          <p class="mute">Resting average 62. It usually climbs around 5 PM.</p>
         </div>
       </section>
 
@@ -88,10 +88,10 @@
             <button type="button" role="radio" aria-checked="false" data-pz="calm"><b>Calm</b><small>4 · 7 · 8</small></button>
             <button type="button" role="radio" aria-checked="false" data-pz="quick"><b>Quick</b><small>1 minute</small></button>
           </div>
-          <p class="pz-hint"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Best moment: around 4:30 PM.</b> Your heart rate climbed to 80 bpm at 5 PM yesterday.</span></p>
+          <p class="pz-hint"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Best moment: around 4:30 PM.</b> Your heart rate climbed to 80 bpm at 5&nbsp;PM yesterday.</span></p>
           <div class="pz-week">
-            <div class="pz-week__h"><span>This week</span><b class="num">4 pauses</b></div>
-            <div class="pz-week__days" role="img" aria-label="Paused on Monday, Tuesday, Thursday and Friday"><span><i class="on"></i>M</span><span><i class="on"></i>T</span><span><i class=""></i>W</span><span><i class="on"></i>T</span><span><i class="on"></i>F</span><span><i class=""></i>S</span><span><i class="today"></i>S</span></div>
+            <div class="pz-week__h"><span>Last 7 days</span><b class="num">4 pauses</b></div>
+            <div class="pz-week__days" role="img" id="pzDays" aria-label="Paused on four of the last seven days, today included"></div>
           </div>
           <button class="btn btn--ink pz-go" type="button" id="pauseStart"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Start breathing</button>
         </div>
