@@ -78,9 +78,9 @@ f e 5 0 Add to a project|and deploy
 g p 4 1 Compare|another
 n n 0 1 People know|what they need,|not where it is`,
       links: "a>b, b>c, c>d, d>e, e>f Yes, e>g No, g>c",
-      A: ["Search and synthesis", `f 0 0 36 300\no 18 24 7\no 18 60 5\no 18 90 5\no 18 120 5\nh 56 34 All assets\nb 56 48 408 34\nt 70 70 Which battery models are ready?\nk 392 53 66 24 Ask\nc 56 92 50 24 All\nc 112 92 92 24 Production\nc 210 92 74 24 Staging\nb 56 128 408 74\nt 70 150 AI summary\nl 70 168 370 2\nb 56 212 408 78\nt 70 236 Vehicle telemetry model\nl 70 252 220 2\nk 372 252 82 28 Deploy`],
-      B: ["One model’s page", `t 14 30 Battery health\nb 14 44 172 176\nt 26 66 AI summary\nl 26 84 146 7\no 34 196 8\no 58 196 8\no 82 196 8\nt 14 246 Used with\nb 14 256 172 36\nt 26 279 1  Brake wear\nb 14 300 172 36\nt 26 323 2  Charging\nb 14 344 172 36\nt 26 367 3  Battery cost`],
-      notes: ["Every answer links to the real models behind it", "The busiest models come first", "Numbered sources, so anyone can check"]
+      A: ["Search and synthesis", `f 0 0 36 300\no 18 24 7\no 18 60 5\no 18 90 5\no 18 120 5\nh 56 34 Which battery models are ready?\nb 56 48 408 34\nt 70 70 Ask again\nk 392 53 66 24 Search\nc 56 92 50 24 All\nc 112 92 92 24 Production\nc 210 92 74 24 Staging\nb 56 128 408 84\nt 70 148 AI answer\nl 70 160 370 1\nb 70 176 186 26\nt 80 194 1  Battery health\nb 266 176 186 26\nt 276 194 2  Battery cost\nf 56 224 62 62\nt 130 240 Battery health\nl 130 254 210 2\nk 372 240 82 28 Deploy`],
+      B: ["One model’s page", `t 14 30 Battery health\nf 14 42 40 4\nf 58 42 40 4\nf 102 42 40 4\nf 146 42 40 4\nb 14 58 172 162\nt 26 80 AI summary\nl 26 98 146 6\no 34 196 8\no 58 196 8\no 82 196 8\nt 14 246 Used with\nb 14 256 172 36\nt 26 279 1  Brake wear\nb 14 300 172 36\nt 26 323 2  Charging\nb 14 344 172 36\nt 26 367 3  Battery cost`],
+      notes: ["Every answer links to the real models behind it", "See how close each model is to production", "Numbered sources, so anyone can check"]
     },
     "mufg-asia-pacific": {
       say: "Dense banking content, sorted by what a company came for.",

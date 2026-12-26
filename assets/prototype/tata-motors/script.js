@@ -13,7 +13,12 @@
   function compact(n) { return n >= 1e5 ? (n / 1e5).toFixed(1).replace(/\.0$/, "") + " lakh" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : num(n); }
   function ms(v) { return v >= 1000 ? (v / 1000).toFixed(1) + " s" : v + " ms"; }
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function date(iso) { var d = iso.split("-"); return MONTHS[+d[1] - 1] + " " + +d[2] + ", " + d[0]; }
+  function short(iso) { var d = iso.split("-"); return +d[2] + " " + MONTHS[+d[1] - 1]; }
+  function date(iso) { return short(iso) + " " + iso.slice(0, 4); }
+  // The sample data was written for 29 Oct 2026; whole weeks roll it forward so due dates never sit in the past
+  var ROLL = Math.max(0, Math.floor((Date.now() - Date.UTC(2026, 9, 29)) / 6048e5)) * 7;
+  function roll(iso) { var d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + ROLL); return d.toISOString().slice(0, 10); }
+  $$("time[data-roll]").forEach(function (t) { var iso = roll(t.getAttribute("data-roll")); t.textContent = t.hasAttribute("data-year") ? date(iso) : short(iso); });
   function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function clause(t) { return t.charAt(0).toLowerCase() + t.slice(1).replace(/\.\s*$/, ""); }
   function sentence(t) { return /[.!?]$/.test(t) ? t : t + "."; }
@@ -31,7 +36,6 @@
     Generative: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>'
   };
   var CAT_CLASS = { "Natural language": "c-lang", "Computer vision": "c-vision", "Predictive maintenance": "c-maint", "Fleet telemetry": "c-tele", Generative: "c-gen" };
-  var PALETTE = ["#2563eb", "#7c3aed", "#60a5fa", "#a78bfa", "#1e40af", "#c4b5fd"];
 
   /* ---------- Catalogue (sample data, labelled as such in the footer) ---------- */
   var CATEGORIES = ["Natural language", "Computer vision", "Predictive maintenance", "Fleet telemetry", "Generative"];
@@ -44,7 +48,7 @@
     return a;
   }
   var ASSETS = [
-    A("battery-degradation", "Battery Degradation Predictor", "Predictive maintenance", "Production", 94.7, 120, 52000, ["Pune", "Sanand"], "Rayven Weathers", "2026-10-21", "2.4",
+    A("battery-degradation", "Battery Degradation Predictor", "Predictive maintenance", "Production", 94.7, 120, 52000, ["Pune", "Sanand"], "Eugene Sharma", "2026-10-21", "2.4",
       "Forecasts state of health for EV battery packs from the telemetry of 12,000+ commercial vehicles, and flags packs for service before range drops.", ["EV", "battery", "forecasting", "telemetry"],
       { data: ["Pack telemetry, 2023–2026 (4.1 TB)", "Service records from Tata Motors dealers", "Cell lab cycling tests"], oci: ["Data Science", "Generative AI Agents", "Autonomous Database"] }),
     A("feedback-classifier", "Tata Customer Feedback Classifier", "Natural language", "Production", 98.2, 42, 18400, ["Pune", "Jamshedpur", "Lucknow"], "Priya Sharma", "2026-10-14", "3.2",
@@ -59,7 +63,7 @@
     A("cabin-voice", "Smart Cabin Voice Assistant", "Natural language", "Production", 95.1, 230, 41000, ["Pune", "Sanand"], "Rayven Weathers", "2026-10-02", "2.2",
       "Understands Hindi, Marathi and English commands for climate, media and navigation in passenger cars.", ["NLP", "voice", "multilingual", "cabin"],
       { data: ["In-cabin voice samples in 3 languages", "Command transcripts"], oci: ["Speech", "Language"] }),
-    A("charging-demand", "Charging Demand Forecaster", "Fleet telemetry", "Production", 93.2, 90, 15600, ["Pune", "Sanand"], "Arjun Mehta", "2026-10-05", "1.9",
+    A("charging-demand", "Charging Demand Forecaster", "Fleet telemetry", "Production", 93.2, 90, 15600, ["Pune", "Sanand"], "Eugene Sharma", "2026-10-05", "1.9",
       "Forecasts depot charging load by the hour so fleet operators avoid peak tariffs.", ["EV", "charging", "forecasting", "depot"],
       { data: ["Depot charger sessions", "State tariff calendars"], oci: ["Data Science", "Autonomous Database"] }),
     A("manual-copilot", "Service Manual Copilot", "Generative", "Production", 93.8, 820, 8700, ["Pune", "Jamshedpur", "Lucknow", "Pantnagar", "Sanand", "Dharwad"], "Priya Sharma", "2026-10-19", "2.0",
@@ -85,7 +89,7 @@
       { data: ["Cabin camera clips from night shifts", "Annotated fatigue events"], oci: ["Vision", "Data Science"], gate: "Night-shift validation on 40 trucks" }),
     A("adas-lane", "ADAS Lane Detection Engine", "Computer vision", "In review", 91.3, 18, 34000, ["Pune"], "Sneha Iyer", "2026-10-18", "4.1",
       "Detects lane markings in camera frames for lane-keep assist.", ["ADAS", "camera", "lane"],
-      { data: ["Highway camera footage, 1.2M frames", "Monsoon night set"], oci: ["Vision", "Data Science"], gate: "Performance audit on monsoon night footage, due 4 Nov" }),
+      { data: ["Highway camera footage, 1.2M frames", "Monsoon night set"], oci: ["Vision", "Data Science"], gate: "Performance audit on monsoon night footage, due " + short(roll("2026-11-04")) }),
     A("lidar-seg", "LiDAR Segmentation Network", "Computer vision", "In review", 90.2, 46, 12500, ["Pune"], "Arjun Mehta", "2026-09-24", "2.0",
       "Segments point clouds into road, vehicle, pedestrian and kerb classes for ADAS validation.", ["ADAS", "lidar", "segmentation"],
       { data: ["LiDAR test-track captures", "Urban drive logs"], oci: ["Data Science", "Object Storage"], gate: "Kerb class is below target (84%) and retraining is queued" }),
@@ -101,12 +105,12 @@
     A("assembly-defect", "Assembly Line Defect Detector", "Computer vision", "PoC", 85.4, 54, 3400, ["Pune"], "Vikram Patel", "2026-09-15", "0.6",
       "Spots paint and panel-gap defects on the body-shop line from overhead cameras.", ["quality", "paint", "camera"],
       { data: ["Body-shop camera frames"], oci: ["Vision"] }),
-    A("tyre-pressure", "Tyre Pressure Anomaly Model", "Fleet telemetry", "PoC", 86.1, 30, 4800, ["Lucknow"], "Vikram Patel", "2026-09-27", "0.5",
+    A("tyre-pressure", "Tyre Pressure Anomaly Model", "Fleet telemetry", "PoC", 86.1, 30, 4800, ["Lucknow"], "Eugene Sharma", "2026-09-27", "0.5",
       "Finds slow leaks and under-inflation in bus fleets from TPMS readings.", ["tyres", "TPMS", "buses"],
       { data: ["TPMS readings from the Lucknow fleet"], oci: ["Anomaly Detection"] })
   ];
-  var BY_ID = Object.create(null); ASSETS.forEach(function (a) { BY_ID[a.id] = a; });
-  var AVATAR = { "Priya Sharma": "av-47", "Arjun Mehta": "av-12", "Vikram Patel": "av-33", "Sneha Iyer": "av-44", "Rayven Weathers": "av-15", "Eugene Sharma": "av-45" };
+  var BY_ID = Object.create(null); ASSETS.forEach(function (a) { a.updated = roll(a.updated); BY_ID[a.id] = a; });
+  var AVATAR = { "Priya Sharma": "priya-sharma", "Arjun Mehta": "arjun-mehta", "Vikram Patel": "vikram-patel", "Sneha Iyer": "sneha-iyer", "Rayven Weathers": "rayven-weathers", "Eugene Sharma": "eugene-sharma" };
   var PROJECTS = [
     { name: "EV Battery Cost Optimization", desc: "4 scenario models minimising cobalt per pack.", state: "In Progress", stage: "Model training", pct: 72, due: "2026-11-24", team: ["Priya Sharma", "Arjun Mehta", "Sneha Iyer"], asset: "cobalt-optimizer" },
     { name: "Supply Chain Risk Assessment", desc: "Semiconductor dependency mapping for the Pune pipeline.", state: "In Progress", stage: "Data validation", pct: 45, due: "2026-12-02", team: ["Vikram Patel", "Rayven Weathers"], asset: "supplier-risk" },
@@ -115,6 +119,7 @@
     { name: "LiDAR Kerb Class Retraining", desc: "Lift the kerb class above the 90% target.", state: "Awaiting Review", stage: "Retraining", pct: 64, due: "2026-11-27", team: ["Arjun Mehta", "Vikram Patel"], asset: "lidar-seg" },
     { name: "Telemetry Feature Store v5", desc: "One CAN-bus feature store for every downstream model.", state: "Completed", stage: "Sign-off", pct: 100, due: "2026-10-15", team: ["Arjun Mehta", "Priya Sharma"], asset: "telemetry-model" }
   ];
+  PROJECTS.forEach(function (p) { p.due = roll(p.due); });
 
   // Requests per plant: the first-listed plant is the lead site, the rest taper off
   function plantSplit(a) {
@@ -130,7 +135,10 @@
   var BLOCK_WORDS = /^(blocking|blocked|deployments|deployment|week|waiting|pending|review|audit|stuck|attention|needs)$/;
 
   function tokens(q) {
-    return q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
+    var words = q.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
+    // "the Lucknow plant" is about Lucknow; the word "plant" alone would match a model with it in its name
+    var named = PLANTS.some(function (p) { return words.indexOf(p.toLowerCase()) >= 0; });
+    return named ? words.filter(function (w) { return !/^plants?$/.test(w); }) : words;
   }
   function has(hay, w) { return new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (w.length < 4 ? "\\b" : "")).test(hay); }
   function score(a, toks) {
@@ -158,12 +166,20 @@
     if (intent === "blocked" && !toks.some(function (t) { return !BLOCK_WORDS.test(t); })) {
       // "What is blocking deployments?" has no subject, so it means everything in staging or review
       hits = hits.filter(function (h) { return h.a.status === "In review" || h.a.status === "Staging"; }).map(function (h) { h.s += h.a.status === "In review" ? 2 : 1; return h; });
-    } else if (toks.length) hits = hits.filter(function (h) { return h.s > 0; });
+    } else if (toks.length) {
+      // A passing mention, such as only sharing the plant, is not a match for a specific question
+      var most = Math.max.apply(null, hits.map(function (h) { return h.s; }));
+      hits = hits.filter(function (h) { return h.s > 0 && h.s >= most * .25; });
+    }
     if (intent === "ready") hits.forEach(function (h) { h.s += { Production: 3, Staging: 1.5, "In review": 0, PoC: -1 }[h.a.status]; });
     hits.sort(function (x, y) { return y.s - x.s || y.a.acc - x.a.acc; });
     var top = hits.length ? hits[0].s || 1 : 1;
     return { q: q, intent: intent, hits: hits.map(function (h) { return h.a; }), match: hits.reduce(function (m, h) { m[h.a.id] = Math.max(62, Math.min(99, Math.round(70 + 29 * h.s / top))); return m; }, {}) };
   }
+
+  // What the person chose in Settings; the form's own values are the defaults
+  var PREFS_KEY = "tataWorkspacePrefs", prefs = {};
+  try { prefs = JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) {}
 
   // An answer is a list of segments: plain text, or a citation keyed to a source card
   function compose(res) {
@@ -177,11 +193,13 @@
     else if (res.intent === "blocked") t(hits.length + (hits.length === 1 ? " asset is" : " assets are") + " waiting on a review or a promotion step. The ones that matter most this week: ");
     else t("I found " + hits.length + " catalogue asset" + (hits.length === 1 ? "" : "s") + " for “" + res.q + "”. The strongest " + (refs.length === 1 ? "match" : refs.length) + ": ");
     refs.forEach(function (a) {
+      if (prefs.len === "brief") return;
       t(a.name + " "); c(a);
       if (a.status === "Production") t(" runs in production at " + list(a.plants) + " with " + a.acc + "% validation accuracy and " + ms(a.lat) + " p95 latency. ");
       else if (a.status === "Staging") t(" is in staging at " + a.acc + "%; " + clause(a.gate) + ". ");
       else if (a.status === "In review") t(" is in review: " + clause(a.gate) + ". ");
       else t(" is a proof of concept at " + a.acc + "%, not yet validated for production. ");
+      if (prefs.len === "detailed") t(sentence(a.desc) + " ");
     });
     var ready = refs.filter(function (a) { return a.status === "Production"; });
     var best = (ready.length ? ready : refs).slice().sort(function (x, y) { return y.acc - x.acc; })[0];
@@ -193,14 +211,16 @@
   var BADGE = { Production: "success", Staging: "info", "In review": "warning", PoC: "neutral" };
   function badge(s) { return '<span class="badge ' + BADGE[s] + '">' + esc(s === "PoC" ? "Proof of concept" : s) + "</span>"; }
   function assetHref(a) { return "asset-detail.html?id=" + a.id; }
-  function catIcon(cat) { return '<span class="file-icon-box ' + CAT_CLASS[cat] + '" aria-hidden="true"><span class="icon">' + ICON[cat] + "</span></span>"; }
+  // A small photo of what the model works on; the name always sits beside it, so it stays silent for screen readers
+  function thumb(a) { return '<img class="model-thumb" src="images/models/' + a.id + '.webp" alt="" width="48" height="48" loading="lazy" decoding="async">'; }
   function avatar(name) {
-    return AVATAR[name] ? '<span class="author-avatar" style="background-image:url(\'images/' + AVATAR[name] + '.svg\')" aria-hidden="true"></span>' : '<span class="author-avatar initials" aria-hidden="true">' + esc(initials(name)) + "</span>";
+    return AVATAR[name] ? '<span class="author-avatar" style="background-image:url(\'images/people/' + AVATAR[name] + '.webp\')" aria-hidden="true"></span>' : '<span class="author-avatar initials" aria-hidden="true">' + esc(initials(name)) + "</span>";
   }
 
   // Renders an answer card: prose with citations, then its source cards; streams unless motion is reduced
   function renderAnswer(root, ans, opts) {
     opts = opts || {};
+    root.classList.toggle("no-sources", prefs.tCite === false);
     var prose = $(".ans-prose", root), srcs = $(".src-row", root), think = $(".thinking", root);
     root.hidden = false;
     srcs.innerHTML = ans.refs.map(function (a, i) {
@@ -223,7 +243,7 @@
     function finish() { root.removeAttribute("aria-busy"); root.classList.remove("is-streaming"); root.classList.add("is-done"); if (opts.done) opts.done(); }
     clearTimeout(root._stream);
     root.classList.remove("is-done");
-    if (reduceMotion || opts.instant) {
+    if (reduceMotion || opts.instant || prefs.tStream === false) {
       if (think) think.hidden = true;
       prose.innerHTML = words.map(tokenHtml).join("");
       words.forEach(reveal);
@@ -415,9 +435,9 @@
       var s = svg("svg", { viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": o.label }, null);
       var defs = svg("defs", {}, s);
       var lg = svg("linearGradient", { id: id + "l", x1: "0", x2: "1", y1: "0", y2: "0" }, defs);
-      svg("stop", { offset: "0", "stop-color": "#2563eb" }, lg); svg("stop", { offset: "1", "stop-color": "#8b5cf6" }, lg);
+      svg("stop", { offset: "0", "stop-color": "#2563eb" }, lg); svg("stop", { offset: "1", "stop-color": "#2563eb" }, lg);
       var ag = svg("linearGradient", { id: id + "a", x1: "0", x2: "0", y1: "0", y2: "1" }, defs);
-      svg("stop", { offset: "0", "stop-color": "#6366f1", "stop-opacity": ".22" }, ag); svg("stop", { offset: "1", "stop-color": "#6366f1", "stop-opacity": "0" }, ag);
+      svg("stop", { offset: "0", "stop-color": "#2563eb", "stop-opacity": ".1" }, ag); svg("stop", { offset: "1", "stop-color": "#2563eb", "stop-opacity": "0" }, ag);
       var every = w < 420 ? (o.every || 1) * 2 : (o.every || 1);
       for (var g = 0; g <= 4; g++) {
         var v = min + (max - min) * g / 4, gy = y(v);
@@ -427,7 +447,6 @@
       o.labels.forEach(function (l, i) { if (i % every === 0 || i === o.labels.length - 1) svg("text", { x: x(i), y: h - 8, class: "ax", "text-anchor": i === 0 ? "start" : i === o.labels.length - 1 ? "end" : "middle" }, s).textContent = l; });
       var d = o.values.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
       svg("path", { d: d + " L" + x(o.values.length - 1) + " " + y(min) + " L" + x(0) + " " + y(min) + " Z", fill: "url(#" + id + "a)" }, s);
-      svg("path", { d: d, class: "line-glow", stroke: "url(#" + id + "l)" }, s);
       svg("path", { d: d, class: "line", stroke: "url(#" + id + "l)" }, s);
       var li = o.values.length - 1;
       svg("circle", { cx: x(li), cy: y(o.values[li]), r: 9, class: "dot-halo" }, s);
@@ -453,18 +472,14 @@
     return '<div class="sr-only"><table><caption>' + esc(caption) + "</caption><thead><tr>" + head.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") +
       "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (x) { return "<td>" + esc(x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
-  // Donut from a list of {label, value}; the legend shows share and value
-  function donut(el, legend, rows, fmt) {
-    var total = rows.reduce(function (s, r) { return s + r.value; }, 0) || 1, at = 0;
-    el.style.background = "conic-gradient(" + rows.map(function (r, i) {
-      var from = at; at += r.value / total * 100;
-      return PALETTE[i % PALETTE.length] + " " + from.toFixed(2) + "% " + at.toFixed(2) + "%";
-    }).join(", ") + ")";
-    legend.innerHTML = rows.map(function (r, i) {
-      return '<div class="legend-row"><span class="dotname"><span class="legend-dot" style="background:' + PALETTE[i % PALETTE.length] + '"></span>' + esc(r.label) +
-        '</span><span class="amt">' + Math.round(r.value / total * 100) + "%<small>" + esc(fmt(r.value)) + "</small></span></div>";
+  // Shares as bars, longest first, so plants can be compared by eye
+  function shares(el, rows, fmt) {
+    var total = rows.reduce(function (s, r) { return s + r.value; }, 0) || 1;
+    el.innerHTML = rows.map(function (r) {
+      var p = Math.round(r.value / total * 100);
+      return '<div class="share-row"><span class="share-name">' + esc(r.label) + '</span><span class="share-val"><b>' + (r.value && !p ? "&lt;1" : p) + "%</b> " + esc(fmt(r.value)) +
+        '</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:' + (r.value / total * 100).toFixed(1) + '%"></span></span></div>';
     }).join("");
-    el.setAttribute("aria-label", rows.map(function (r) { return r.label + " " + Math.round(r.value / total * 100) + "%"; }).join(", "));
   }
   // Horizontal bars in the original bar-row style; parts stack inside one track
   function bars(el, rows, o) {
@@ -475,6 +490,32 @@
         parts.map(function (p) { return '<div class="bar-fill" style="width:' + (p.v / max * 100).toFixed(2) + "%;background:" + p.c + '"></div>'; }).join("") +
         '</div><span class="amt">' + esc(o.fmt(r.total)) + "</span></div>";
     }).join("");
+  }
+
+  // The line: every model at its station, higher when it is more accurate, larger when it is busier
+  var STAGES = ["PoC", "In review", "Staging", "Production"], LOW = 84;
+  function stageName(s) { return s === "PoC" ? "Proof of concept" : s; }
+  function theLine(plot, note) {
+    var shown = ASSETS;
+    plot.innerHTML = [95, 90, 85].map(function (v) { return '<i class="tl-grid" style="--y:' + (100 - v) / (100 - LOW) + '"><span>' + v + "%</span></i>"; }).join("") + STAGES.map(function (s, c) {
+      var col = ASSETS.filter(function (a) { return a.status === s; }).sort(function (x, y) { return x.acc - y.acc; });
+      return '<div class="tl-stage"><p><b>' + col.length + "</b> " + stageName(s) + '</p><div class="tl-area">' + col.map(function (a, i) {
+        return '<a class="tl-model' + (c === 3 ? " live" : "") + '" tabindex="-1" href="' + assetHref(a) + '" data-id="' + a.id + '" style="--x:' + ((i + .5) / col.length).toFixed(3) + ";--y:" + ((100 - a.acc) / (100 - LOW)).toFixed(3) +
+          ";--s:" + Math.sqrt(a.req / 210000).toFixed(3) + ";--d:" + (c * 90 + i * 25) + 'ms"></a>';
+      }).join("") + "</div></div>";
+    }).join("");
+    function say(a, lead) {
+      note.innerHTML = "<span>" + lead + '</span><a href="' + assetHref(a) + '">' + esc(a.name) + "</a><span>" + a.acc + "% accurate · " + (a.gate && lead !== "" ? esc(a.gate) : esc(stageName(a.status)) + " · " + compact(a.req) + " requests a day") + "</span>";
+      $$(".tl-model", plot).forEach(function (d) { d.classList.toggle("on", d.getAttribute("data-id") === a.id); });
+    }
+    function rest() {
+      var next = shown.filter(function (a) { return a.status !== "Production"; }).sort(function (x, y) { return STAGES.indexOf(y.status) - STAGES.indexOf(x.status) || y.acc - x.acc; })[0];
+      if (next) say(next, "Next in line");
+      else { note.innerHTML = "<span>" + (shown.length ? "Everything here is already in production." : "No models match.") + "</span>"; $$(".tl-model.on", plot).forEach(function (d) { d.classList.remove("on"); }); }
+    }
+    plot.addEventListener("pointerover", function (e) { var d = e.target.closest(".tl-model"); if (d) say(BY_ID[d.getAttribute("data-id")], ""); });
+    plot.addEventListener("pointerleave", rest);
+    return function (view) { shown = view; $$(".tl-model", plot).forEach(function (d) { d.classList.toggle("off", view.indexOf(BY_ID[d.getAttribute("data-id")]) < 0); }); rest(); };
   }
 
   /* ---------- Pages ---------- */
@@ -538,14 +579,14 @@
       var refs = ans.refs || [];
       $("#results").innerHTML = slice.map(function (a) {
         var r = refs.indexOf(a) + 1, m = res.match[a.id];
-        return '<article class="result-card"><div class="result-top"><div class="result-title-group">' + catIcon(a.cat) +
+        return '<article class="result-card"><div class="result-top"><div class="result-title-group">' + thumb(a) +
           '<span class="tt"><h2 class="rc-title"><a href="' + assetHref(a) + '">' + esc(a.name) + "</a>" + (r ? '<span class="cite static" title="Cited as source ' + r + '">' + r + "</span>" : "") + "</h2><p>" +
-          (m ? m + "% match · " : "") + esc(a.cat) + " · " + a.acc + '% accuracy</p></span></div><div class="result-status">' + badge(a.status) +
+          (m ? m + "% match · " : "") + esc(a.cat) + " · " + a.acc + '% accuracy</p><p class="desc">' + esc(a.desc) + '</p></span></div><div class="result-status">' + badge(a.status) +
           '<button class="icon-btn" type="button" data-save="' + a.id + '" aria-pressed="' + !!saved[a.id] + '" aria-label="Save ' + esc(a.name) + '"><span class="icon">' + ICON.bookmark + "</span></button></div></div>" +
-          '<p class="desc">' + esc(a.desc) + '</p><div class="tags-row">' + a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+          '<div class="tags-row">' + a.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
           '<hr class="divider"><div class="result-footer"><span class="author-info">' + avatar(a.owner) + esc(a.owner) + " · Updated " + date(a.updated) + "</span>" +
           '<div class="action-btns"><a class="btn btn-ghost" href="' + assetHref(a) + '">Details</a>' +
-          (a.status === "Production" ? '<button class="btn btn-primary" type="button" data-deploy="' + a.id + '">Deploy Model</button>' : "") + "</div></div></article>";
+          (a.status === "Production" ? '<button class="btn btn-secondary" type="button" data-deploy="' + a.id + '">Deploy Model</button>' : "") + "</div></div></article>";
       }).join("") || '<div class="empty-state"><h2>No assets match these filters</h2><p>Clear the status filter, or ask about a system, a plant or a problem instead.</p><button class="btn btn-secondary" type="button" id="clearStatus">Show all results</button></div>';
     }
     $("#statusFilters").addEventListener("click", function (e) {
@@ -572,6 +613,8 @@
     $("#crumbName").textContent = a.name; $("#aName").textContent = a.name;
     $("#aStatus").innerHTML = badge(a.status);
     $("#aDesc").textContent = a.desc;
+    var at = STAGES.indexOf(a.status);
+    $("#aStage").innerHTML = STAGES.map(function (s, i) { return '<li class="' + (i < at ? "done" : i === at ? "now" : "") + '"' + (i === at ? ' aria-current="step"' : "") + ">" + stageName(s) + "</li>"; }).join("");
     $("#aGate").hidden = !a.gate; if (a.gate) $("#aGateText").textContent = sentence(a.gate);
     var live = a.status === "Production";
     $("#dcBody").textContent = live ? "Add this model to a project and Oracle provisions an OCI Data Science endpoint for your team." : "This model isn't validated for production yet. You can request early access for a pilot project.";
@@ -594,7 +637,7 @@
       $(el).innerHTML = rows.map(function (k) { return '<div class="stat-card"><span class="stat-lbl">' + esc(k[0]) + '</span><span class="stat-val">' + esc(k[1]) + '</span><span class="stat-delta' + (k[3] ? " " + k[3] : "") + '">' + esc(k[2]) + "</span></div>"; }).join("");
     }
     function tile(x) {
-      return '<a class="asset-tile" href="' + assetHref(x) + '"><span class="ref-glyph ' + CAT_CLASS[x.cat] + '" aria-hidden="true">' + ICON[x.cat] + "</span>" +
+      return '<a class="asset-tile" href="' + assetHref(x) + '">' + thumb(x) +
         '<span class="at-body"><span class="rm-name">' + esc(x.name) + '</span><span class="rm-sub">' + esc(x.cat) + " · " + x.acc + "%</span></span>" + badge(x.status) + "</a>";
     }
     var stage = { Production: "Live", Staging: "Staging", "In review": "In review", PoC: "Proof of concept" }[a.status];
@@ -622,10 +665,7 @@
 
     // Requests by plant
     var split = plantSplit(a), rows = a.plants.map(function (p) { return { label: p, value: split[p] }; });
-    if (rows.length) {
-      donut($("#plantDonut"), $("#plantLegend"), rows, function (v) { return compact(v) + "/day"; });
-      $("#donutLbl").textContent = rows[0].label; $("#donutVal").textContent = Math.round(rows[0].value / a.req * 100) + "%";
-    } else { $("#plantDonut").parentNode.innerHTML = '<p class="results-count">Not serving any plant yet.</p>'; }
+    shares($("#plantShares"), rows, function (v) { return compact(v) + (live ? " a day" : " a day in pilot"); });
 
     /* Performance: everything derives from the catalogue entry so the tabs always agree */
     var vMajor = parseFloat(a.ver), vStep = vMajor >= 2 ? .3 : .1, steps = Math.max(2, Math.min(8, Math.round(vMajor * 3), Math.floor(vMajor / vStep) + 1)), vals = [], labels = [];
@@ -639,12 +679,12 @@
     kpis("#perfStats", [["Validation accuracy", a.acc + "%", "+" + (a.acc - vals[0]).toFixed(1) + " pts since " + labels[0], "up"], ["F1 score", f1.toFixed(1), "Balanced precision and recall"],
       ["p95 latency", ms(a.lat), "p50 " + ms(Math.round(a.lat * .45))], ["Drift (PSI)", "0.04", "Stable, threshold 0.2", "up"]]);
     var evals = [["Precision", a.acc + .6], ["Recall", a.acc - 1.4], ["F1 score", f1], ["Robustness", a.acc - 4.2], ["Drift check", Math.min(99, a.acc + 2.1)]];
-    bars($("#evalBars"), evals.map(function (e, i) { return { label: e[0], total: Math.min(99.4, +e[1].toFixed(1)), color: PALETTE[i % 4] }; }), { max: 100, fmt: function (v) { return v.toFixed(1); } });
-    var lat = [["p50", .45], ["p90", .8], ["p95", 1], ["p99", 1.6]].map(function (q, i) { return { label: q[0], total: Math.round(a.lat * q[1]), color: PALETTE[i % 4] }; });
+    bars($("#evalBars"), evals.map(function (e, i) { return { label: e[0], total: Math.min(99.4, +e[1].toFixed(1)) }; }), { max: 100, fmt: function (v) { return v.toFixed(1); } });
+    var lat = [["p50", .45], ["p90", .8], ["p95", 1], ["p99", 1.6]].map(function (q, i) { return { label: q[0], total: Math.round(a.lat * q[1]) }; });
     bars($("#latBars"), lat, { max: Math.round(a.lat * 1.6), fmt: ms });
     if (a.plants.length) {
       var offs = [.3, -.4, .6, -.9, .2, -.2];
-      bars($("#plantAcc"), a.plants.map(function (p, i) { return { label: p, total: +Math.min(99.4, a.acc + offs[i]).toFixed(1), color: PALETTE[i % 4] }; }), { max: 100, fmt: function (v) { return v.toFixed(1) + "%"; } });
+      bars($("#plantAcc"), a.plants.map(function (p, i) { return { label: p, total: +Math.min(99.4, a.acc + offs[i]).toFixed(1) }; }), { max: 100, fmt: function (v) { return v.toFixed(1) + "%"; } });
     } else $("#plantAcc").innerHTML = '<p class="results-count">Plant-level accuracy appears after the first rollout.</p>';
     var accDrawn = false;
     function drawAcc() {
@@ -701,7 +741,7 @@
 
     /* Logs */
     var vers = [["v" + a.ver, a.updated, { Production: "Promoted to production", Staging: "Promoted to staging", "In review": "Submitted for review", PoC: "Registered as a proof of concept" }[a.status]],
-      [labels[labels.length - 2], "2026-08-30", "Retrained on Q2 data"], [labels[Math.max(0, labels.length - 4)], "2026-04-14", "New evaluation set added"], [labels[0], "2025-11-12", "First registered in the catalogue"]];
+      [labels[labels.length - 2], roll("2026-08-30"), "Retrained on Q2 data"], [labels[Math.max(0, labels.length - 4)], roll("2026-04-14"), "New evaluation set added"], [labels[0], roll("2025-11-12"), "First registered in the catalogue"]];
     vers = vers.filter(function (v, i) { return vers.findIndex(function (u) { return u[0] === v[0]; }) === i; });
     kpis("#logKpis", [["Uptime, 30 days", live ? "99.97%" : "—", live ? "SLA 99.9%" : "Not in production", live ? "up" : ""], ["Error rate", live ? "0.04%" : "0.3%", live ? "Last 24 hours" : "Pilot runs"],
       ["Last deploy", date(a.updated), "v" + a.ver], ["Open alerts", "0", "All rules passing", "up"]]);
@@ -709,7 +749,7 @@
     $("#alerts").innerHTML = [["Drift PSI above 0.2", "Passing"], ["p95 latency above " + ms(a.lat * 2), "Passing"], ["Error rate above 1%", "Passing"], ["Accuracy below " + (a.acc - 3).toFixed(1) + "%", live ? "Passing" : "Paused until rollout"]]
       .map(function (r) { var ok = r[1] === "Passing"; return '<li><span class="nd ' + (ok ? "ok" : "") + '" aria-hidden="true"></span><span>' + esc(r[0]) + '</span><span class="badge ' + (ok ? "success" : "neutral") + '">' + esc(r[1]) + "</span></li>"; }).join("");
     $("#events").innerHTML = (live ? [["10:42", "Batch scored " + compact(a.req / 24) + " requests from " + a.plants[0]], ["09:15", "Drift check passed (PSI 0.04)"], ["07:30", "Nightly evaluation: " + a.acc + "% on the holdout set"], ["Yesterday", "Endpoint autoscaled to 3 instances"], ["Mon", "Token rotated for " + (a.plants[1] || a.plants[0]) + " integration"]]
-      : [["Today", "Pilot evaluation on 1,200 samples: " + a.acc + "%"], ["Yesterday", a.owner + " updated the model card"], ["Oct 20", "Reviewer comment: " + (a.gate || "awaiting results")]])
+      : [["Today", "Pilot evaluation on 1,200 samples: " + a.acc + "%"], ["Yesterday", a.owner + " updated the model card"], [short(roll("2026-10-20")), "Reviewer comment: " + (a.gate || "awaiting results")]])
       .map(function (v) { return "<li><b>" + esc(v[0]) + "</b><span>" + esc(v[1]) + "</span></li>"; }).join("");
 
     // Tabs: arrow keys, Home and End move between them
@@ -732,11 +772,13 @@
     var state = { cat: params.get("cat") || "All", sort: "updated", dir: -1, page: 1, filter: "" }, PER = 8;
     if (CATEGORIES.indexOf(state.cat) < 0) state.cat = "All";
     var live = ASSETS.filter(function (a) { return a.status === "Production"; }).length;
+    var showOnLine = theLine($("#line"), $("#lineNote"));
     $("#totalSplit").textContent = live + " in production · " + (ASSETS.length - live) + " in the pipeline";
     function rank(a, key) { return key === "status" ? STATUSES.indexOf(a.status) : key === "updated" ? a.updated : String(a[key]).toLowerCase(); }
     function draw() {
       var f = state.filter.toLowerCase();
       var view = ASSETS.filter(function (a) { return (state.cat === "All" || a.cat === state.cat) && (!f || (a.name + " " + a.owner + " " + a.tags.join(" ")).toLowerCase().indexOf(f) > -1); });
+      showOnLine(view);
       view.sort(function (x, y) { var p = rank(x, state.sort), q = rank(y, state.sort); return (p < q ? -1 : p > q ? 1 : 0) * state.dir; });
       var pages = Math.max(1, Math.ceil(view.length / PER)); state.page = Math.min(state.page, pages);
       var start = (state.page - 1) * PER, slice = view.slice(start, start + PER);
@@ -745,12 +787,12 @@
       $("#libCount").textContent = view.length ? "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + view.length + " results" : "No results";
       $$("th[data-sort]").forEach(function (th) { th.setAttribute("aria-sort", th.getAttribute("data-sort") === state.sort ? (state.dir > 0 ? "ascending" : "descending") : "none"); });
       $("#libBody").innerHTML = slice.map(function (a) {
-        return '<tr><td><a class="col-name-cell" href="' + assetHref(a) + '">' + catIcon(a.cat) + '<span class="tt"><span class="nm">' + esc(a.name) + '</span><span class="sub">' + a.acc + "% accuracy · " + esc(a.cat) + "</span></span></a></td>" +
+        return '<tr><td><a class="col-name-cell" href="' + assetHref(a) + '">' + thumb(a) + '<span class="tt"><span class="nm">' + esc(a.name) + '</span><span class="sub">' + a.acc + "% accuracy · " + esc(a.cat) + "</span></span></a></td>" +
           "<td>" + date(a.updated) + '</td><td><span class="col-author">' + avatar(a.owner) + esc(a.owner) + "</span></td><td>" + badge(a.status) + "</td>" +
           '<td><button class="icon-btn" type="button" data-copy="' + a.id + '" aria-label="Copy link to ' + esc(a.name) + '"><span class="icon">' + ICON.copy + "</span></button></td></tr>";
       }).join("") || '<tr><td colspan="5" class="empty-row">No assets match “' + esc(state.filter) + '”. <button class="link-btn" type="button" id="clearLib">Clear the filter</button></td></tr>';
       $("#libCards").innerHTML = slice.map(function (a) {
-        return '<a class="asset-card" href="' + assetHref(a) + '"><div class="asset-card-top"><div class="title-row">' + catIcon(a.cat) + "<p>" + esc(a.name) + "</p></div>" + badge(a.status) + "</div>" +
+        return '<a class="asset-card" href="' + assetHref(a) + '"><div class="asset-card-top"><div class="title-row">' + thumb(a) + "<p>" + esc(a.name) + "</p></div>" + badge(a.status) + "</div>" +
           '<div class="asset-card-footer"><span>' + esc(a.owner) + " · " + a.acc + "%</span><span>" + date(a.updated) + "</span></div></a>";
       }).join("") || '<p class="results-count">No assets match “' + esc(state.filter) + '”.</p>';
       $("#pageNums").innerHTML = Array.apply(null, { length: pages }).map(function (_, i) {
@@ -778,22 +820,21 @@
   PAGES.analytics = function () {
     var prod = ASSETS.filter(function (a) { return a.status === "Production"; });
     var weeks = [3.1, 3.3, 3.4, 3.6, 3.7, 3.9, 4.2, 4.1, 4.5, 4.7, 4.9, 5.2].map(function (v) { return v * 1e5; });
-    var labels = ["10 Aug", "17 Aug", "24 Aug", "31 Aug", "7 Sep", "14 Sep", "21 Sep", "28 Sep", "5 Oct", "12 Oct", "19 Oct", "26 Oct"];
+    var labels = ["08-10", "08-17", "08-24", "08-31", "09-07", "09-14", "09-21", "09-28", "10-05", "10-12", "10-19", "10-26"].map(function (d) { return short(roll("2026-" + d)); });
     var avg = prod.reduce(function (s, a) { return s + a.acc; }, 0) / prod.length;
     var k = $$("#kpis .stat-val");
     k[0].textContent = ASSETS.length; k[1].textContent = prod.length; k[2].textContent = avg.toFixed(1) + "%"; k[3].textContent = compact(weeks[11]);
-    $("#trendNow").textContent = "+" + Math.round((weeks[11] / weeks[7] - 1) * 100) + "% in the last 4 weeks";
+    var growth = "+" + Math.round((weeks[11] / weeks[7] - 1) * 100) + "% in ";
+    $("#trendNow").textContent = growth + "the last 4 weeks"; $("#kpis .stat-card:last-child .stat-delta").textContent = growth + "4 weeks";
     lineChart($("#trend"), { values: weeks, labels: labels, fmt: function (v, tip) { return tip ? "· " + num(v) + " inferences a day" : compact(v); }, label: "Inferences per day over the last 12 weeks", every: 2, h: 240 });
     $("#trendTable").innerHTML = srTable("Inferences per day, last 12 weeks", ["Week", "Inferences per day"], labels.map(function (l, i) { return [l, num(weeks[i])]; }));
     var SHORT = { "Predictive maintenance": "Maintenance", "Natural language": "Language", "Computer vision": "Vision", "Fleet telemetry": "Telemetry", Generative: "Generative" };
     bars($("#catBars"), CATEGORIES.map(function (c) {
       var all = ASSETS.filter(function (a) { return a.cat === c; }), p = all.filter(function (a) { return a.status === "Production"; }).length;
-      return { label: SHORT[c], total: all.length, parts: [{ v: p, c: "#2563eb" }, { v: all.length - p, c: "#a78bfa" }] };
+      return { label: SHORT[c], total: all.length, parts: [{ v: p, c: "#2563eb" }, { v: all.length - p, c: "#b6c8f0" }] };
     }), { fmt: function (v) { return v; } });
     var byPlant = PLANTS.map(function (p) { var t = 0; ASSETS.forEach(function (a) { t += plantSplit(a)[p] || 0; }); return { label: p, value: t }; }).sort(function (x, y) { return y.value - x.value; });
-    donut($("#usageDonut"), $("#usageLegend"), byPlant, function (v) { return compact(v) + "/day"; });
-    var tot = byPlant.reduce(function (s, r) { return s + r.value; }, 0);
-    $("#usageDonut .lbl").textContent = byPlant[0].label; $("#usageTop").textContent = Math.round(byPlant[0].value / tot * 100) + "%";
+    shares($("#usageShares"), byPlant, function (v) { return compact(v) + " a day"; });
     $("#topModels").innerHTML = prod.slice().sort(function (x, y) { return y.acc - x.acc; }).slice(0, 4).map(function (a) {
       return '<a class="conv-card" href="' + assetHref(a) + '"><span class="conv-left"><span class="conv-title">' + esc(a.name) + '</span><span class="conv-desc">' + a.acc + "% validation accuracy · " + compact(a.req) + " requests a day</span></span>" +
         '<span class="conv-right">' + badge(a.status) + '<span class="icon chev" aria-hidden="true">' + ICON.chev + "</span></span></a>";
@@ -814,7 +855,7 @@
         var done = p.state === "Completed";
         return '<article class="project-card"><div class="project-top"><div><h2 class="pc-title">' + esc(p.name) + "</h2><p>" + esc(p.desc) + "</p></div>" + '<span class="badge ' + STATE_BADGE[p.state] + '">' + esc(p.state) + "</span></div>" +
           '<div class="progress-row"><div class="top"><span class="name">' + esc(p.stage) + '</span><span class="pct">' + p.pct + '%</span></div><div class="progress-track" role="progressbar" aria-label="' + esc(p.name) + ' progress" aria-valuenow="' + p.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill' + (done ? " done" : "") + '" style="width:' + p.pct + '%"></div></div></div>' +
-          '<div class="project-footer"><div class="avatar-stack">' + p.team.map(function (n) { return AVATAR[n] ? '<span class="av" title="' + esc(n) + '" style="background-image:url(\'images/' + AVATAR[n] + '.svg\')"></span>' : '<span class="av initials" title="' + esc(n) + '">' + esc(initials(n)) + "</span>"; }).join("") +
+          '<div class="project-footer"><div class="avatar-stack">' + p.team.map(function (n) { return AVATAR[n] ? '<span class="av" title="' + esc(n) + '" style="background-image:url(\'images/people/' + AVATAR[n] + '.webp\')"></span>' : '<span class="av initials" title="' + esc(n) + '">' + esc(initials(n)) + "</span>"; }).join("") +
           '<span class="sr-only">Team: ' + esc(p.team.join(", ")) + "</span></div>" + '<span class="due-date">' + (done ? "Closed " : "Due ") + date(p.due) + "</span></div>" +
           '<a class="pc-link" href="' + assetHref(BY_ID[p.asset]) + '">' + esc(BY_ID[p.asset].name) + '<span class="icon" aria-hidden="true">' + ICON.chev + "</span></a></article>";
       }).join("") || '<div class="empty-state"><h2>No projects here yet</h2><p>Start a project to track a model from data validation to deployment.</p></div>';
@@ -825,7 +866,7 @@
     });
     // New-project drawer
     var drawer = $("#projDrawer"), form = $("#projForm"), opener, hideTimer;
-    $("#pDue").min = today();
+    $("#pDue").min = today(); $("#pDue").defaultValue = roll("2026-12-15");
     $("#pAsset").innerHTML = ASSETS.map(function (a) { return '<option value="' + a.id + '">' + esc(a.name) + "</option>"; }).join("");
     function open() { clearTimeout(hideTimer); opener = document.activeElement; drawer.hidden = false; document.body.classList.add("no-scroll"); requestAnimationFrame(function () { drawer.classList.add("on"); }); $("#pName").focus(); }
     function close() { drawer.classList.remove("on"); document.body.classList.remove("no-scroll"); hideTimer = setTimeout(function () { drawer.hidden = true; }, reduceMotion ? 0 : 260); if (opener) opener.focus(); }
@@ -852,24 +893,32 @@
 
   PAGES.profile = function () {
     var acts = [
-      ["Uploaded", "Battery Degradation Predictor v2.4", "battery-degradation", "Today, 09:12", "success", "Promoted to production"],
       ["Reviewed", "ADAS Lane Detection Engine", "adas-lane", "Yesterday", "warning", "Asked for the monsoon night audit"],
       ["Deployed", "Tata Customer Feedback Classifier", "feedback-classifier", "Mon", "success", "Rolled out to Lucknow"],
-      ["Commented on", "EV Battery Cost Optimizer", "cobalt-optimizer", "Oct 20", "info", "Shortlisted 2 of 4 chemistry scenarios"],
-      ["Reviewed", "Fleet Route Optimizer", "route-optimizer", "Oct 16", "neutral", "Left feedback on charging-stop edge cases"]
+      ["Uploaded", "Battery Degradation Predictor v2.4", "battery-degradation", short(roll("2026-10-21")), "success", "Promoted to production"],
+      ["Commented on", "EV Battery Cost Optimizer", "cobalt-optimizer", short(roll("2026-10-20")), "info", "Shortlisted 2 of 4 chemistry scenarios"],
+      ["Reviewed", "Fleet Route Optimizer", "route-optimizer", short(roll("2026-10-16")), "neutral", "Left feedback on charging-stop edge cases"]
     ];
     $("#activity").innerHTML = acts.map(function (x) {
       return '<li class="tl-item"><span class="tl-dot ' + x[4] + '" aria-hidden="true"></span><a class="conv-card" href="asset-detail.html?id=' + x[2] + '"><span class="conv-left"><span class="conv-title">' + esc(x[0]) + " " + esc(x[1]) +
         '</span><span class="conv-desc">' + esc(x[5]) + '</span></span><span class="conv-right"><span class="tl-when">' + esc(x[3]) + '</span><span class="icon chev" aria-hidden="true">' + ICON.chev + "</span></span></a></li>";
     }).join("");
+    var mine = ASSETS.filter(function (a) { return a.owner === "Eugene Sharma"; }), k = $$(".stat-val");
+    k[0].textContent = mine.length; k[1].textContent = mine.filter(function (a) { return a.status === "Production"; }).length;
+    k[3].textContent = (mine.reduce(function (s, a) { return s + a.acc; }, 0) / mine.length).toFixed(1) + "%";
     $("#watching").innerHTML = ["cobalt-optimizer", "adas-lane", "battery-degradation"].map(function (id) {
       var a = BY_ID[id];
-      return '<a class="suggest-card watch-card" href="' + assetHref(a) + '"><span class="watch-main"><span class="ref-glyph ' + CAT_CLASS[a.cat] + '" aria-hidden="true">' + ICON[a.cat] + '</span><span><span class="wn">' + esc(a.name) + '</span><span class="ws">' + a.acc + "% · v" + esc(a.ver) + "</span></span></span>" + badge(a.status) + "</a>";
+      return '<a class="suggest-card watch-card" href="' + assetHref(a) + '"><span class="watch-main">' + thumb(a) + '<span><span class="wn">' + esc(a.name) + '</span><span class="ws">' + a.acc + "% · v" + esc(a.ver) + "</span></span></span>" + badge(a.status) + "</a>";
     }).join("");
   };
 
   PAGES.settings = function () {
     var form = $("#settingsForm"), dirty = false, state = $("#saveState");
+    var fields = $$("input:not([type=password]), select", form);
+    fields.forEach(function (f) {
+      var v = prefs[f.type === "radio" ? f.name : f.id]; if (v === undefined) return;
+      if (f.type === "radio") f.checked = f.value === v; else if (f.type === "checkbox") f.checked = v; else f.value = v;
+    });
     form.addEventListener("input", function () { dirty = true; state.textContent = "Unsaved changes"; });
     $$('input[role="switch"]', form).forEach(function (s) { s.addEventListener("change", function () { toast(s.closest(".toggle-row").querySelector(".tt p").textContent + (s.checked ? ": on" : ": off")); }); });
     var pw = $("#fNew");
@@ -885,6 +934,8 @@
        [cur, $("#fPwdErr"), !!nw.value && !cur.value, "Enter your current password to set a new one."],
        [nw, $("#fNewErr"), !!nw.value && (nw.value.length < 10 || !/\d/.test(nw.value)), "Use at least 10 characters, including a number."]]);
       if (!ok) { state.textContent = "Check the highlighted fields"; return; }
+      fields.forEach(function (f) { if (f.type === "radio") { if (f.checked) prefs[f.name] = f.value; } else prefs[f.id] = f.type === "checkbox" ? f.checked : f.value; });
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (x) {}
       cur.value = ""; nw.value = ""; $("#pwMeter").style.width = "0";
       dirty = false; state.textContent = "Saved just now"; toast("Settings saved");
     });
