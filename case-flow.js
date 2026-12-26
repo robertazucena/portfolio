@@ -98,19 +98,19 @@ n n 0 1 Five clear|places to go,|not fifty links`,
       notes: ["One service open at a time, with a photo of the work", "Red means MUFG, or the next step", "The promise opens the site"]
     },
     "grab-employee-portal": {
-      say: "One front door in the morning, then the shortest way to the right card.",
+      say: "One front door in the morning, then the shortest way to the right thing.",
       flow: `a s 0 0 Start of the|working day
 b p 1 0 Home: to-dos|and news
 c q 2 0 Need|a thing?
 d p 3 0 Search, or tap|a filter @A
-e p 4 0 One card: a tool,|person or guide @B
+e p 4 0 One result: a tool,|person or guide @B
 f e 5 0 Open it and|get to work
 g p 2 1 Read the|newsroom
 n n 0 1 Open with|what they need|today`,
       links: "a>b, b>c, c>d Yes, d>e, e>f, c>g No, g>f",
-      A: ["Tools", `t 16 25 Grab\nl 90 20 40 1\nl 146 20 40 1\nl 202 20 40 1\no 452 20 10\nv 0 40 480 40\nH 16 80 Tools\nb 16 94 230 30\nt 30 115 Payslips, tickets…\nk 16 134 44 26 All\nc 66 134 78 26 My Team\nc 150 134 84 26 Learning\nc 240 134 58 26 Help\nb 16 176 142 110\no 40 200 11\nt 28 236 Personal\nl 28 252 110 2\nb 170 176 142 110\no 194 200 11\nt 182 236 Connections\nl 182 252 110 2\nb 324 176 142 110\no 348 200 11\nt 336 236 Journeys\nl 336 252 110 2`],
-      B: ["My Team", `t 14 30 My Team\nb 14 44 172 30\nt 26 64 Name or role\nk 14 84 40 26 All\nc 60 84 62 26 Design\nc 128 84 58 26 Ops\nb 14 126 172 150\no 44 158 18\nt 72 156 Sarah\nl 72 170 90 1\nc 26 192 66 24 Design\nk 26 234 148 30 See profile\nb 14 288 172 112\no 44 320 18\nl 72 316 90 2`],
-      notes: ["Group by task, not by department", "One card has to hold anything", "Same search and filters on every page"]
+      A: ["Tools", `t 16 25 Grab\nl 90 20 40 1\nl 146 20 40 1\nl 202 20 40 1\no 452 20 10\nv 0 40 480 40\nH 16 80 Tools\nb 16 94 230 30\nt 30 115 Payslips, tickets…\nk 16 134 44 26 All\nc 66 134 78 26 My Team\nc 150 134 84 26 Learning\nc 240 134 58 26 Help\nv 16 176 464 176\nt 16 200 My Grab\nl 16 214 90 2\no 160 196 9\nt 178 200 Personal\nl 178 212 110 1\no 326 196 9\nt 344 200 Connect\nl 344 212 100 1\no 160 242 9\nt 178 246 Journeys\nl 178 258 110 1\no 326 242 9\nt 344 246 Time off\nl 344 258 100 1`],
+      B: ["My Team", `t 14 30 My Team\nb 14 44 172 30\nt 26 64 Name or role\nk 14 84 40 26 All\nc 60 84 62 26 Design\nc 128 84 58 26 Ops\np 14 122 22 22\nt 44 132 Sarah\nl 44 142 80 1\nt 14 166 Profile →\np 14 176 172 110\nk 14 262 74 24 09:41\np 14 298 22 22\nt 44 308 Marcus\nl 44 318 70 1\np 14 332 22 22\nt 44 342 Aisha\nl 44 352 84 1\np 14 366 22 22\nt 44 376 James\nl 44 386 64 1`],
+      notes: ["Group by task, not by department", "Every item gets the same shape", "Same search and filters on every page"]
     },
     "sulyap": {
       say: "Many outlets go in, one short brief comes out, and an editor stands in between.",

@@ -2,68 +2,69 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grab Heroes Portal — My Team</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<title>Grab Heroes Portal: My Team</title>
+<link rel="stylesheet" href="styles.css?v=8">
+<script>try{var gpT=localStorage.getItem("gpTheme");if(gpT)document.documentElement.dataset.theme=gpT}catch(e){}</script>
 
+<a class="gp-skip" href="#main">Skip to content</a>
 <header class="gp-appnav">
 <meta name="robots" content="noindex, nofollow">
 <script src="frame-top.js"></script>
   <div class="gp-shell gp-appnav__inner">
     <div class="gp-appnav__left">
       <a href="index.html"><img class="gp-appnav__logo" src="assets/logo.png" alt="Grab"></a>
-      <nav>
+      <nav aria-label="Main">
         <ul class="gp-appnav__links">
           <li><a href="index.html" class="gp-appnav__item">Home</a></li>
           <li><a href="analytics.html" class="gp-appnav__item">Analytics</a></li>
-          <li><a href="team.html" class="gp-appnav__item is-active">My Team</a></li>
+          <li><a href="team.html" class="gp-appnav__item is-active" aria-current="page">My Team</a></li>
           <li><a href="resources.html" class="gp-appnav__item">Resources</a></li>
           <li><a href="tools.html" class="gp-appnav__item">Tools</a></li>
         </ul>
       </nav>
     </div>
     <div class="gp-appnav__right">
-      <div class="gp-appnav__search">
+      <a class="gp-appnav__search" href="tools.html#gpToolSearchInput">
         <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>Search anything...</span>
-      </div>
-      <div class="gp-appnav__user">
-        <span class="gp-appnav__badge">3<span class="gp-visually-hidden"> new notifications</span></span>
+        <span>Search tools</span></a>
+      <button class="gp-theme-toggle" type="button" aria-label="Switch between light and dark">
+  <svg class="gp-icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <svg class="gp-icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</button>
+      <a class="gp-appnav__user" href="index.html#gpTodo">
+        <span class="gp-appnav__badge">4<span class="gp-visually-hidden"> to-dos</span></span>
         <span class="gp-appnav__avatar"><span style="background:#00893d;color:#fff;width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">AY</span></span>
         <div class="gp-appnav__user-meta">
           <span class="gp-appnav__user-name">Alexander Yuan</span>
           <span class="gp-appnav__user-role">Operations Lead</span>
         </div>
-      </div>
-      <button class="gp-appnav__menu-btn" type="button">
+      </a>
+      <button class="gp-appnav__menu-btn" type="button" aria-expanded="false" aria-controls="gpMobileMenu">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        MENU
+        Menu
       </button>
     </div>
   </div>
-<div class="gp-mobile-menu" id="gpMobileMenu"><div class="gp-mobile-menu__inner"><a href="index.html" class="gp-appnav__item">Home</a><a href="analytics.html" class="gp-appnav__item">Analytics</a><a href="team.html" class="gp-appnav__item is-active">My Team</a><a href="resources.html" class="gp-appnav__item">Resources</a><a href="tools.html" class="gp-appnav__item">Tools</a></div></div>
+<div class="gp-mobile-menu" id="gpMobileMenu"><div class="gp-mobile-menu__inner"><a href="index.html" class="gp-appnav__item">Home</a><a href="analytics.html" class="gp-appnav__item">Analytics</a><a href="team.html" class="gp-appnav__item is-active" aria-current="page">My Team</a><a href="resources.html" class="gp-appnav__item">Resources</a><a href="tools.html" class="gp-appnav__item">Tools</a></div></div>
 </header>
-<div class="gp-hero-glow" aria-hidden="true"></div>
 
-<main class="gp-shell">
+<main id="main" class="gp-shell">
   <div class="gp-team-hero">
     <h1>My Team</h1>
     <p class="gp-team-hero__sub">Connect with colleagues, find expert partners, and collaborate seamlessly across Southeast Asia.</p>
     <label class="gp-team-search">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <input type="text" placeholder="Search by name, role, or department…">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" id="gpTeamSearch" aria-label="Search people" placeholder="Search by name, role, or department…">
     </label>
-    <div class="gp-team-chips">
-      <span class="gp-team-chip is-active">All</span>
-      <span class="gp-team-chip">Engineering</span>
-      <span class="gp-team-chip">Design</span>
-      <span class="gp-team-chip">Product</span>
-      <span class="gp-team-chip">Marketing</span>
-      <span class="gp-team-chip">Operations</span>
-      <span class="gp-team-chip">Finance</span>
+    <div class="gp-team-chips" role="group" aria-label="Filter">
+      <button type="button" class="gp-team-chip is-active" aria-pressed="true">All</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Engineering</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Design</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Analytics</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Product</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Marketing</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Operations</button>
+      <button type="button" class="gp-team-chip" aria-pressed="false">Finance</button>
     </div>
   </div>
 
@@ -75,88 +76,147 @@
   </div>
 
   <div class="gp-team-grid">
-    <div class="gp-team-card">
-      <div class="gp-team-card__head">
-        <span class="gp-team-avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#00893d"/><path d="M12 102Q13 68 50 66Q87 68 88 102Z" fill="#c9d6cf"/><ellipse cx="50" cy="45" rx="19" ry="21" fill="#e8b48a"/><path d="M29 40Q27 14 50 14Q73 14 71 40Q71 26 60 24Q57 32 50 30Q43 32 34 27Q31 32 29 40Z" fill="#3b2a20"/><path d="M29 40Q26 58 30 66L33 50Z" fill="#3b2a20"/><path d="M71 40Q74 58 70 66L67 50Z" fill="#3b2a20"/><ellipse cx="43" cy="46" rx="2.4" ry="3" fill="#2a2018"/><ellipse cx="57" cy="46" rx="2.4" ry="3" fill="#2a2018"/><path d="M44 56Q50 60 56 56" stroke="#7a4a33" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
-        <div><div class="gp-team-card__name">Sarah Chen</div><div class="gp-team-card__role">Senior Product Designer</div></div>
+    <article class="gp-team-card is-on" data-dept="Design" data-zone="Asia/Singapore">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-sarah-chen.webp" style="transform:scale(1.62);transform-origin:50% 10%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="true">Sarah Chen</button></h2>
+        <p class="gp-team-card__role">Senior Product Designer</p>
+        <p class="gp-team-card__loc">Design, Singapore</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Sarah Chen</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <span class="gp-team-tag">Design</span>
-      <span class="gp-team-card__loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>Singapore</span>
-      <div class="gp-team-card__foot"><span>View Profile</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div><div class="gp-team-card">
-      <div class="gp-team-card__head">
-        <span class="gp-team-avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#3b82c4"/><path d="M12 102Q13 68 50 66Q87 68 88 102Z" fill="#1e3a5f"/><path d="M43 72 L50 82 L57 72 L54 68 L46 68Z" fill="#f2f2f2"/><ellipse cx="50" cy="44" rx="19" ry="21" fill="#d99a6c"/><path d="M30 38Q28 16 50 15Q72 16 70 38Q66 24 50 24Q34 24 30 38Z" fill="#1c1c1c"/><ellipse cx="43" cy="45" rx="2.4" ry="3" fill="#241a12"/><ellipse cx="57" cy="45" rx="2.4" ry="3" fill="#241a12"/><path d="M44 55Q50 58 56 55" stroke="#8a5a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
-        <div><div class="gp-team-card__name">Marcus Rivera</div><div class="gp-team-card__role">Engineering Manager</div></div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-sarah-chen.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
       </div>
-      <span class="gp-team-tag">Engineering</span>
-      <span class="gp-team-card__loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>Jakarta</span>
-      <div class="gp-team-card__foot"><span>View Profile</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div><div class="gp-team-card">
-      <div class="gp-team-card__head">
-        <span class="gp-team-avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#8a5cf6"/><path d="M12 102Q13 68 50 66Q87 68 88 102Z" fill="#333333"/><ellipse cx="50" cy="45" rx="19" ry="21" fill="#b97a52"/><path d="M28 42Q25 12 50 12Q75 12 72 42Q70 22 50 22Q30 22 28 42Z" fill="#2a1a12"/><path d="M28 42Q24 62 29 70L33 52Z" fill="#2a1a12"/><path d="M72 42Q76 62 71 70L67 52Z" fill="#2a1a12"/><ellipse cx="43" cy="46" rx="2.4" ry="3" fill="#1c120c"/><ellipse cx="57" cy="46" rx="2.4" ry="3" fill="#1c120c"/><path d="M44 56Q50 59 56 56" stroke="#6b4128" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
-        <div><div class="gp-team-card__name">Aisha Patel</div><div class="gp-team-card__role">Data Scientist</div></div>
+    </article>
+    <article class="gp-team-card" data-dept="Engineering" data-zone="Asia/Jakarta">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-marcus-rivera.webp" style="transform:scale(1.72);transform-origin:49% 5%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">Marcus Rivera</button></h2>
+        <p class="gp-team-card__role">Engineering Manager</p>
+        <p class="gp-team-card__loc">Engineering, Jakarta</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Marcus Rivera</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <span class="gp-team-tag">Analytics</span>
-      <span class="gp-team-card__loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>Bangalore</span>
-      <div class="gp-team-card__foot"><span>View Profile</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div><div class="gp-team-card">
-      <div class="gp-team-card__head">
-        <span class="gp-team-avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f38522"/><path d="M12 102Q13 68 50 66Q87 68 88 102Z" fill="#bcd4e6"/><ellipse cx="50" cy="44" rx="19" ry="21" fill="#f0c8a0"/><path d="M31 36Q35 15 50 15Q65 15 69 36Q66 22 50 23Q34 22 31 36Z" fill="#1c1c1c"/><ellipse cx="43" cy="45" rx="2.4" ry="3" fill="#241a12"/><ellipse cx="57" cy="45" rx="2.4" ry="3" fill="#241a12"/><path d="M44 55Q50 58 56 55" stroke="#9a6a44" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
-        <div><div class="gp-team-card__name">James Tan</div><div class="gp-team-card__role">Product Manager</div></div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-marcus-rivera.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
       </div>
-      <span class="gp-team-tag">Product</span>
-      <span class="gp-team-card__loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>Singapore</span>
-      <div class="gp-team-card__foot"><span>View Profile</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div><div class="gp-team-card">
-      <div class="gp-team-card__head">
-        <span class="gp-team-avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#c4548a"/><path d="M12 102Q13 68 50 66Q87 68 88 102Z" fill="#d9c7b0"/><ellipse cx="50" cy="45" rx="19" ry="21" fill="#eec19b"/><path d="M29 39Q27 15 50 15Q73 15 71 39Q69 24 50 27Q31 24 29 39Z" fill="#2a2018"/><path d="M29 39Q25 60 31 68L34 50Z" fill="#2a2018"/><path d="M71 39Q75 60 69 68L66 50Z" fill="#2a2018"/><ellipse cx="43" cy="46" rx="2.4" ry="3" fill="#1c1610"/><ellipse cx="57" cy="46" rx="2.4" ry="3" fill="#1c1610"/><path d="M44 56Q50 59 56 56" stroke="#9a6a44" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
-        <div><div class="gp-team-card__name">Linh Nguyen</div><div class="gp-team-card__role">UX Researcher</div></div>
+    </article>
+    <article class="gp-team-card" data-dept="Analytics" data-zone="Asia/Kolkata">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-aisha-patel.webp" style="transform:scale(1.07);transform-origin:100% 68%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">Aisha Patel</button></h2>
+        <p class="gp-team-card__role">Data Scientist</p>
+        <p class="gp-team-card__loc">Analytics, Bangalore</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Aisha Patel</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <span class="gp-team-tag">Design</span>
-      <span class="gp-team-card__loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>Ho Chi Minh City</span>
-      <div class="gp-team-card__foot"><span>View Profile</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div><div class="gp-team-card">
-      <div class="gp-team-card__head">
-        <span class="gp-team-avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#2a9d8f"/><path d="M12 102Q13 68 50 66Q87 68 88 102Z" fill="#f5f5f5"/><ellipse cx="50" cy="44" rx="19" ry="21" fill="#f0c8a0"/><path d="M30 37Q33 15 50 15Q67 15 70 37Q67 23 50 24Q33 23 30 37Z" fill="#1c1c1c"/><ellipse cx="43" cy="45" rx="2.4" ry="3" fill="#241a12"/><ellipse cx="57" cy="45" rx="2.4" ry="3" fill="#241a12"/><path d="M44 55Q50 58 56 55" stroke="#9a6a44" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
-        <div><div class="gp-team-card__name">David Kim</div><div class="gp-team-card__role">Software Engineer</div></div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-aisha-patel.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
       </div>
-      <span class="gp-team-tag">Engineering</span>
-      <span class="gp-team-card__loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>Seoul</span>
-      <div class="gp-team-card__foot"><span>View Profile</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div>
+    </article>
+    <article class="gp-team-card" data-dept="Product" data-zone="Asia/Singapore">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-james-tan.webp" style="transform:scale(1.02);transform-origin:0% 0%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">James Tan</button></h2>
+        <p class="gp-team-card__role">Product Manager</p>
+        <p class="gp-team-card__loc">Product, Singapore</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of James Tan</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-james-tan.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
+      </div>
+    </article>
+    <article class="gp-team-card" data-dept="Design" data-zone="Asia/Ho_Chi_Minh">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-linh-nguyen.webp" style="transform:scale(1.55);transform-origin:50% 20%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">Linh Nguyen</button></h2>
+        <p class="gp-team-card__role">UX Researcher</p>
+        <p class="gp-team-card__loc">Design, Ho Chi Minh City</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Linh Nguyen</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-linh-nguyen.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
+      </div>
+    </article>
+    <article class="gp-team-card" data-dept="Engineering" data-zone="Asia/Seoul">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-david-kim.webp" style="transform:scale(1.02);transform-origin:0% 100%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">David Kim</button></h2>
+        <p class="gp-team-card__role">Software Engineer</p>
+        <p class="gp-team-card__loc">Engineering, Seoul</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of David Kim</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-david-kim.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
+      </div>
+    </article>
+    <article class="gp-team-card" data-dept="Finance" data-zone="Asia/Singapore">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-aditi-sharma.webp" style="transform:scale(1.80);transform-origin:50% 14%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">Aditi Sharma</button></h2>
+        <p class="gp-team-card__role">Finance Analyst</p>
+        <p class="gp-team-card__loc">Finance, Singapore</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Aditi Sharma</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-aditi-sharma.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
+      </div>
+    </article>
+    <article class="gp-team-card" data-dept="Operations" data-zone="Asia/Jakarta">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-prasetyo-utomo.webp" style="transform:scale(1.38);transform-origin:50% 23%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">Prasetyo Utomo</button></h2>
+        <p class="gp-team-card__role">Driver Operations Manager</p>
+        <p class="gp-team-card__loc">Operations, Jakarta</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Prasetyo Utomo</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-prasetyo-utomo.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
+      </div>
+    </article>
+    <article class="gp-team-card" data-dept="Marketing" data-zone="Asia/Kuala_Lumpur">
+      <div class="gp-team-card__body">
+        <span class="gp-team-card__face"><img src="assets/person-tan-mei-ling.webp" style="transform:scale(1.32);transform-origin:52% 30%" alt=""></span>
+        <h2 class="gp-team-card__name"><button type="button" aria-current="false">Tan Mei Ling</button></h2>
+        <p class="gp-team-card__role">Marketing Manager</p>
+        <p class="gp-team-card__loc">Marketing, Kuala Lumpur</p>
+        <button class="gp-text-btn" type="button">View profile<span class="gp-visually-hidden"> of Tan Mei Ling</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="gp-team-card__stage">
+        <img class="gp-team-card__pic" src="assets/person-tan-mei-ling.webp" width="1100" height="990" alt="">
+        <p class="gp-team-card__time"></p>
+      </div>
+    </article>
   </div>
-
-  <div class="gp-team-pagination">
-    <button aria-label="Previous">‹</button>
-    <span class="is-active">1</span><span>2</span><span>3</span><span class="gp-ellipsis">…</span><span>48</span>
-    <button aria-label="Next">›</button>
-  </div>
+  <p class="gp-team-count" id="gpTeamCount" aria-live="polite">Showing 9 of 2,847</p>
 
   <div class="gp-team-featured">
     <h2>Featured Teams</h2>
     <div class="gp-team-featured-grid">
       <div class="gp-team-team-card">
-      <div class="gp-team-team-card__head"><h3>Design Team</h3><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="gp-team-team-card__count">24 Active Members</div>
-      <div class="gp-team-team-card__foot">
-        <div class="gp-team-stack"><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#00893d"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#cbd5d1"/><ellipse cx="40" cy="36" rx="15" ry="17" fill="#e8b48a"/><path d="M24 33Q22 12 40 12Q58 12 56 33Q55 21 40 21Q25 21 24 33Z" fill="#3b2a20"/><path d="M24 33Q21 48 25 55L27 40Z" fill="#3b2a20"/><path d="M56 33Q59 48 55 55L53 40Z" fill="#3b2a20"/></svg></span><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#3b82c4"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#1e3a5f"/><ellipse cx="40" cy="35" rx="15" ry="17" fill="#d99a6c"/><path d="M25 31Q23 13 40 13Q57 13 55 31Q52 20 40 20Q28 20 25 31Z" fill="#1c1c1c"/></svg></span><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#8a5cf6"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#333333"/><ellipse cx="40" cy="36" rx="15" ry="17" fill="#b97a52"/><path d="M23 34Q21 10 40 10Q59 10 57 34Q55 18 40 20Q25 18 23 34Z" fill="#2a1a12"/><path d="M23 34Q20 50 25 56L27 42Z" fill="#2a1a12"/><path d="M57 34Q60 50 55 56L53 42Z" fill="#2a1a12"/></svg></span><span class="gp-team-more">+21</span></div>
-        <span>View Channel</span>
+        <h3>Design Team</h3>
+        <p class="gp-team-team-card__count">24 Active Members</p>
+        <div class="gp-team-team-card__foot"><div class="gp-team-stack"><img src="assets/person-sarah-chen.webp" alt=""><img src="assets/person-linh-nguyen.webp" alt=""><span class="gp-team-more">+22</span></div>
+        <button class="gp-text-btn" type="button" data-team="Design">View team<span class="gp-visually-hidden">: Design Team</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
-    </div><div class="gp-team-team-card">
-      <div class="gp-team-team-card__head"><h3>Engineering</h3><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="gp-team-team-card__count">86 Active Members</div>
-      <div class="gp-team-team-card__foot">
-        <div class="gp-team-stack"><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#f38522"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#bcd4e6"/><ellipse cx="40" cy="35" rx="15" ry="17" fill="#f0c8a0"/><path d="M26 29Q29 12 40 12Q51 12 54 29Q51 18 40 19Q29 18 26 29Z" fill="#1c1c1c"/></svg></span><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#2a9d8f"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#f5f5f5"/><ellipse cx="40" cy="35" rx="15" ry="17" fill="#f0c8a0"/><path d="M25 30Q27 12 40 12Q53 12 55 30Q52 19 40 20Q28 19 25 30Z" fill="#1c1c1c"/></svg></span><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#c4548a"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#d9c7b0"/><ellipse cx="40" cy="36" rx="15" ry="17" fill="#eec19b"/><path d="M23 32Q21 12 40 12Q59 12 57 32Q56 20 40 22Q24 20 23 32Z" fill="#2a2018"/><path d="M23 32Q20 47 25 54L27 40Z" fill="#2a2018"/><path d="M57 32Q60 47 55 54L53 40Z" fill="#2a2018"/></svg></span><span class="gp-team-more">+83</span></div>
-        <span>View Channel</span>
+      <div class="gp-team-team-card">
+        <h3>Engineering</h3>
+        <p class="gp-team-team-card__count">86 Active Members</p>
+        <div class="gp-team-team-card__foot"><div class="gp-team-stack"><img src="assets/person-marcus-rivera.webp" alt=""><img src="assets/person-david-kim.webp" alt=""><span class="gp-team-more">+84</span></div>
+        <button class="gp-text-btn" type="button" data-team="Engineering">View team<span class="gp-visually-hidden">: Engineering</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
-    </div><div class="gp-team-team-card">
-      <div class="gp-team-team-card__head"><h3>Product</h3><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="gp-team-team-card__count">32 Active Members</div>
-      <div class="gp-team-team-card__foot">
-        <div class="gp-team-stack"><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#3b82c4"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#1e3a5f"/><ellipse cx="40" cy="35" rx="15" ry="17" fill="#d99a6c"/><path d="M25 31Q23 13 40 13Q57 13 55 31Q52 20 40 20Q28 20 25 31Z" fill="#1c1c1c"/></svg></span><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#8a5cf6"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#333333"/><ellipse cx="40" cy="36" rx="15" ry="17" fill="#b97a52"/><path d="M23 34Q21 10 40 10Q59 10 57 34Q55 18 40 20Q25 18 23 34Z" fill="#2a1a12"/><path d="M23 34Q20 50 25 56L27 42Z" fill="#2a1a12"/><path d="M57 34Q60 50 55 56L53 42Z" fill="#2a1a12"/></svg></span><span><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#00893d"/><path d="M10 82Q10 58 40 56Q70 58 70 82Z" fill="#cbd5d1"/><ellipse cx="40" cy="36" rx="15" ry="17" fill="#e8b48a"/><path d="M24 33Q22 12 40 12Q58 12 56 33Q55 21 40 21Q25 21 24 33Z" fill="#3b2a20"/><path d="M24 33Q21 48 25 55L27 40Z" fill="#3b2a20"/><path d="M56 33Q59 48 55 55L53 40Z" fill="#3b2a20"/></svg></span><span class="gp-team-more">+29</span></div>
-        <span>View Channel</span>
+      <div class="gp-team-team-card">
+        <h3>Product</h3>
+        <p class="gp-team-team-card__count">32 Active Members</p>
+        <div class="gp-team-team-card__foot"><div class="gp-team-stack"><img src="assets/person-james-tan.webp" alt=""><span class="gp-team-more">+31</span></div>
+        <button class="gp-text-btn" type="button" data-team="Product">View team<span class="gp-visually-hidden">: Product</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
-    </div>
     </div>
   </div>
 </main>
@@ -166,28 +226,47 @@
     <div>
       <img class="gp-footer__brand-logo" src="assets/logo.png" alt="Grab">
       <p class="gp-footer__tagline">Forward Together</p>
-      <p class="gp-footer__addr">3 Media Close,<br>Singapore 138498</p>
+      <p class="gp-footer__address">3 Media Close,<br>Singapore 138498</p>
     </div>
     <div class="gp-footer__links">
-    <div class="gp-footer__col"><h4>About Grab</h4>
-      <a href="#">About Us</a><a href="#">Inside Grab</a><a href="#">Investor Relations</a><a href="#">Locations</a>
+    <div class="gp-footer__col">
+      <h3>Portal</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="team.html">My Team</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="tools.html">Tools</a></li>
+      </ul>
     </div>
-    <div class="gp-footer__col"><h4>News</h4>
-      <a href="#">What's New</a><a href="#">Newsroom</a><a href="#">People</a><a href="#">Business</a>
+    <div class="gp-footer__col">
+      <h3>Top actions</h3>
+      <ul>
+        <li><a href="tools.html#expense-claims">Expenses</a></li>
+        <li><a href="tools.html#connections">Connections</a></li>
+        <li><a href="tools.html#purchase-requests">Procurement</a></li>
+        <li><a href="tools.html#time-and-absence">Leave</a></li>
+      </ul>
     </div>
-    <div class="gp-footer__col"><h4>Top Actions</h4>
-      <a href="#">Travel</a><a href="#">Expenses</a><a href="#">Connections</a><a href="#">My Help</a>
-    </div>
-    <div class="gp-footer__col"><h4>Quick Links</h4>
-      <a href="#">Help Centre</a><a href="#">Developer Portal</a><a href="#">Open Positions</a>
+    <div class="gp-footer__col">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="tools.html#faq-center">Help Centre</a></li>
+        <li><a href="tools.html#it-support">IT support</a></li>
+        <li><a href="tools.html#ticketing-system">Issues &amp; Feedback</a></li>
+      </ul>
     </div>
     </div>
   </div>
+
   <img class="gp-footer__skyline" src="assets/skyline.webp" alt="">
   <div class="gp-footer__skyline-strip"></div>
+
   <div class="gp-shell gp-footer__legal">
-    <span>© Grab 2010 - 2024&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Confidential - Grab Internal</span>
-    <span><strong>Terms and Policies</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Privacy Notice</span>
+    <div class="gp-footer__legal-left">
+      <span>© Grab 2010 - 2024</span>
+      <span>Confidential - Grab Internal</span>
+    </div>
   </div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
