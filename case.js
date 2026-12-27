@@ -171,6 +171,8 @@ window.PortfolioCase = (() => {
   /* the next opening, right where it stands: its title is drafted again, then title and picture slide up and become the page */
   const fly = async (from, e, done) => {
     const hold = ev => ev.preventDefault(), held = ["wheel", "touchmove"]; held.forEach(t => addEventListener(t, hold, { passive: false })); /* the page behind stays put, or the two would part */
+    /* the project being left goes at the click, so the next title is drafted alone on plain white */
+    const old = [...from.parentElement.children, ...document.querySelectorAll(".toc, #bg")].filter(x => x && x !== from).map(x => x.animate({ opacity: [getComputedStyle(x).opacity, 0] }, { duration: 260, easing: "ease-out", fill: "both" }));
     await reach(from);
     const wait = 760, nav = document.getElementById("nav"), ease = { duration: 760, delay: wait, easing: "cubic-bezier(.65,0,.15,1)", fill: "both" }, q = (r, s) => r.querySelector(s), top = x => x.getBoundingClientRect().top;
     const box = document.createElement("div"); box.className = "k-fly"; box.inert = true; box.innerHTML = opening(e); document.body.append(box);
@@ -184,7 +186,7 @@ window.PortfolioCase = (() => {
     Loader.trace(q(box, ".k-ht"), wait - 40);
     setTimeout(() => {
       held.forEach(t => removeEventListener(t, hold));
-      done(); bar.cancel(); nav.classList.remove("is-hidden"); nav.animate({ opacity: [0, 1] }, 420);
+      done(); old.forEach(a => a.cancel()); bar.cancel(); nav.classList.remove("is-hidden"); nav.animate({ opacity: [0, 1] }, 420);
       const img = document.querySelector("#case .k-hero img");
       img?.parentElement.classList.add("in", "still"); /* already open: it slid in */
       Promise.race([img ? img.decode().catch(() => {}) : 0, new Promise(r => setTimeout(r, 900))]).then(() => box.animate({ opacity: [1, 0] }, 260).finished.then(() => box.remove()));
