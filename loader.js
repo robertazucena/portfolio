@@ -139,14 +139,17 @@ window.Loader = (() => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   const again = performance.getEntriesByType("navigation")[0]?.type === "reload"; /* a refresh is not an arrival: it gets the short version */
+  /* a fade always starts from what is on screen now, or a click during another fade would flash */
+  const main = () => document.querySelector("main:not([hidden])"), hold = () => root.style.setProperty("--o", getComputedStyle(main()).opacity);
   const close = (k, html, sub, first) => {
+    if (!first && !root.classList.contains("case-out")) hold();
     const id = ++run, full = first && !again; kind = k; glideMs = full ? 700 : 520;
     held.forEach(e => e.classList.remove("cl-wait"));
     box.classList.remove("done"); root.classList.add("case-out");
     if (!full) root.classList.add("cl-nav"); /* the header stays where it is from now on */
     [name, cap].forEach(e => e.getAnimations().forEach(a => a.cancel()));
     fillReset(); clearDraft(); name.innerHTML = `<span style="clip-path:inset(-20% 100% -20% 0)">${html}</span>`; cap.textContent = sub; dress(name, kind !== "case" && document.querySelector(TITLE.work)); dress(cap, kind !== "case" && document.querySelector(CAP.work));
-    const d = first ? 0 : 200, ms = full ? 2200 : 700, inked = full ? INK.sheet : INK.quick; /* the old page has faded by then */
+    const d = first ? 0 : 280, ms = full ? 2200 : 700, inked = full ? INK.sheet : INK.quick; /* the old page has faded by then */
     const go = first ? fonts() : Promise.resolve();
     risen = go.then(() => {
       if (id !== run) return;
@@ -155,7 +158,16 @@ window.Loader = (() => {
       cap.animate([{ opacity: 1, clipPath: "inset(-20% 100% -20% 0)" }, { opacity: 1, clipPath: "inset(-20% -2% -20% 0)" }], { duration: ms * (full ? .3 : .45), delay: d + ms * (full ? .2 : .05), easing: "cubic-bezier(.45,.05,.4,1)", fill: "both" }); /* lettered by hand, just ahead of the name */
       return name.firstChild.animate([{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% -2% -20% 0)" }], { duration: ms * inked, delay: d + ms * (1 - inked), easing: INKED, fill: "both" }).finished.catch(() => {});
     });
-    return wait(first ? 0 : 260).then(() => id === run);
+    /* the page changes only when the fade has really ended, however busy the browser is */
+    const out = first ? 0 : main().getAnimations().find(a => a.animationName === "pageOut")?.finished.catch(() => {});
+    return Promise.race([out, wait(first ? 0 : 900)]).then(() => id === run);
+  };
+  /* Back before the old page had gone: it comes back from where the fade was. True if there was a move to call off */
+  const cancel = () => {
+    if (!root.classList.contains("case-out") || !root.classList.contains("ready")) return false;
+    ++run; hold(); root.classList.remove("case-out"); box.classList.add("done");
+    [name, cap].forEach(e => e.getAnimations().forEach(a => a.cancel())); fillReset(); clearDraft(); name.innerHTML = "";
+    return true;
   };
 
   const inView = e => { const r = e && e.getBoundingClientRect(); return r && r.width && r.height && r.bottom > 0 && r.top < innerHeight; };
@@ -164,12 +176,12 @@ window.Loader = (() => {
   const open = () => {
     const id = run, title = document.querySelector(TITLE[kind]);
     held.forEach(e => e.classList.remove("cl-still")); held = [];
-    root.classList.remove("case-out"); box.classList.add("done"); fillEnd(); clearDraft(180);
+    root.style.setProperty("--o", 0); root.classList.remove("case-out"); box.classList.add("done"); fillEnd(); clearDraft(180);
     const ct = document.querySelector(CAP[kind]), top = kind === "home" ? hello() : null;
     if (inView(ct)) { held.push(ct); land(cap, ct, glideMs, () => id === run); } else if (top !== null) glide(cap, top.left - ink(cap).left, top.top - ink(name).top); else cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "both" });
     if (inView(title)) { held.push(title); land(name, title, glideMs, () => id === run); }
     else if (top !== null) glide(name, top.left - ink(name).left, top.top - ink(name).top);
     else name.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" });
   };
-  return { close, open, ready, trace };
+  return { close, open, cancel, ready, trace };
 })();
