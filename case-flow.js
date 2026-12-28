@@ -129,19 +129,19 @@ n n 0 1 Publishers|still deserve|the click`,
       notes: ["Say who reported it, right under the headline", "One event, one story. No repeats", "Signals first, story second"]
     },
     "courtly": {
-      say: "The shortest path from “I want to play” to a confirmed game, with or without friends.",
+      say: "The shortest path from “I want to play” to a game with enough players, whoever you start with.",
       flow: `a s 0 0 I want to|play tonight
 b q 1 0 Got a|group?
-c p 2 0 Find a|court nearby
-d p 3 0 Check it and|pick a time @A
-e p 4 0 Confirm|and pay @B
+c p 2 0 Find a court,|pick a time @A
+d p 3 0 Invite friends,|split the cost @B
+e p 4 0 Short of players?|Open the game
 f e 5 0 Game on
 g p 2 1 Join a game that|needs players
 n n 0 1 They don’t want|a court. They|want a game`,
       links: "a>b, b>c Yes, c>d, d>e, e>f, b>g No, g>f",
-      A: ["The court", `t 14 28 Courtly\nl 14 58 60 5\nv 96 0 96 300\np 112 16 206 116\nh 112 162 Downtown court\nt 112 184 4.8 stars · 1.2 km\nk 112 196 74 28 $25 / hr\nc 112 238 76 26 Parking\nc 194 238 84 26 Changing\nb 334 16 132 272\nt 346 40 Your booking\no 356 60 7\nv 363 60 392 60\no 399 60 7\nv 406 60 435 60\no 442 60 7\nt 346 96 Today\nt 346 118 7 to 8 pm\nv 346 134 454 134\nl 346 152 104 4\nt 346 230 $26.50\nk 346 244 108 32 Book now`],
-      B: ["Checkout", `t 14 30 Confirm\nb 14 44 172 54\nu 24 60\nu 60 60\nu 96 60\nb 132 60 16 16\nb 14 110 172 130\nt 26 134 Downtown, court A\nt 26 160 Sat, 3 Aug\nt 26 184 7 to 8 pm\nt 26 208 4 players\nb 14 252 172 54\nt 26 284 Card ending 4242\nt 14 334 Total $26.50\nk 14 348 172 36 Pay`],
-      notes: ["The price never changes place", "Free, chosen or booked: clear at a glance", "Show how many steps are left"]
+      A: ["The court", `t 14 28 COURTLY\nl 168 23 38 1\nl 224 23 38 1\nl 280 23 38 1\no 458 23 8\nv 0 44 480 44\np 14 58 296 82\nh 14 166 Downtown Sports Center\nt 14 187 4.8 stars · 1.2 km · $25 / hour\nt 14 222 Thursday evening\nc 14 234 68 30 6 PM\nk 90 234 68 30 7 PM\nc 166 234 68 30 8 PM\nc 242 234 68 30 9 PM\nb 326 58 140 232\nt 338 82 Your booking\no 348 102 7\nv 355 102 384 102\no 391 102 7\nv 398 102 427 102\no 434 102 7\nt 338 138 Thursday\nt 338 160 7 to 8 PM\nv 338 176 454 176\nl 338 194 104 3\nt 338 236 $22.75\nk 338 246 116 32 Continue`],
+      B: ["Checkout", `t 14 30 Check and pay\nb 14 44 172 54\nt 26 68 Downtown, Court C\nt 26 88 Thu, 7 to 8 PM\nt 14 126 Who’s playing\no 28 150 12\no 62 150 12\no 96 150 12\no 130 150 12\nb 14 176 172 40\nt 26 200 Split the cost\nk 152 187 22 18\nb 14 226 172 40\nt 26 250 Find players\nc 152 237 22 18\nb 14 276 172 40\nt 26 300 Card ending 4242\nt 14 338 Total $22.75\nk 14 350 172 36 Pay $22.75`],
+      notes: ["The full price is in view from the first tap", "Friends are faces, so inviting takes one tap", "Three steps, and you always know which one"]
     },
     "steady": {
       say: "Open it, read one sentence, and close it again. Everything else is optional.",
