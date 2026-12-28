@@ -1,7 +1,9 @@
 /* Home after the hero: video, featured work, leadership statement. The Work page is the same #work section with every project shown (script.js sets .at-work). */
 html:not(.at-work) :is(.x-card.wk,#workCount,.on-work),html.at-work :is(.all-work,.on-home){display:none}
 html.at-work #home>section:not(#work,#contact){display:none}
-html.at-work #work{padding-top:clamp(120px,13vw,180px)}
+/* the title stands exactly where a project title does: 43px is the "All work" link above that one */
+html.at-work #work{padding-top:calc(clamp(128px,13vw,190px) + 43px)}html.at-work #featured{display:none}
+html.at-work .on-work{display:block}html.at-work #work .sec-title{row-gap:clamp(18px,1.8vw,28px)}#work #workCount{grid-column:1/-1;color:var(--ink)}
 .btn.big{padding:15px 34px;font-size:17px}@media (max-width:600px){.btn.big{padding:15px 24px}#case .case-pos{display:none}}
 .all-work{display:flex;justify-content:center;margin-top:clamp(64px,7vw,112px)}
 
@@ -13,6 +15,9 @@ html.at-work #work{padding-top:clamp(120px,13vw,180px)}
 .say b{font-weight:500;color:var(--ink)}
 /* the opening fills the screen: headline at the top, role and button on the bottom edge */
 .intro{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:max(clamp(24px,3.4vw,48px),env(safe-area-inset-bottom))}
+.intro .intro-h{margin-top:clamp(36px,6vw,80px)}
+.intro .intro-d{max-width:40em;text-wrap:balance;margin-top:clamp(18px,1.8vw,28px)}.js:not(.ready) .intro-d{opacity:0}.js.ready .intro-d{animation:upIn .9s var(--ease) .6s both}
+@media (prefers-reduced-motion:reduce){.js .intro .intro-d{opacity:1;animation:none}}
 .intro .intro-foot{margin-top:auto;padding-top:clamp(32px,5vh,56px)}
 /* "See selected work" lands on the top of this section, with room above its heading (the scroll stops 70px above #featured) */
 html:not(.at-work) #work{position:relative;padding-top:clamp(120px,18vh,190px)}
@@ -21,7 +26,7 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 /* header icons: WhatsApp, and a speech bubble for "Let's talk" whose dots type on hover */
 .nav a.txt:is(.wa,.talk){place-content:center;width:44px;height:44px;padding:0;color:var(--ink)}
 .nav a.txt.talk{margin-right:-12px}
-.nav a.txt.wa{display:inline-grid;margin-right:0} /* stays in the header on phones too */
+.nav a.txt.wa{display:inline-grid;margin-right:0}@media (max-width:1080px){.nav .wa svg{width:30px;height:30px}} /* drawn as wide and as heavy as the menu icon beside it */ /* stays in the header on phones too */
 .nav a.txt.talk:after{left:11px;right:11px;bottom:4px}
 :is(.wa,.talk) svg{display:block}
 .talk .dot{stroke-width:2.1}
@@ -36,12 +41,10 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 :is(.btn,.back,.ch .act,.nav .txt):active{scale:.97}
 #case h2~p b,#case h2~* p b{font-weight:500} /* results in "What changed", as on the cards */
 
-/* headline: "complexity" untangles as "simple." lands (hero.js) */
-.intro-h.play .ln:nth-child(2){overflow:visible}
-.intro-h.play .ln:nth-child(2)>span{animation-name:upIn;animation-duration:.6s}
-.intro-h.play .it{transition:opacity .35s ease-out,translate .6s var(--ease)}
-.intro-h.wait .it{opacity:0;translate:0 .3em;transition:none}
-.intro-h .cx{cursor:default}
+/* headline: thin letters fill in from left to right (hero.js) */
+.intro-h .ln{overflow:visible}
+.intro-h.play .ln>span{animation-name:upIn;animation-duration:.6s}
+.intro-h.play{cursor:default;-webkit-tap-highlight-color:transparent}
 
 /* client logos open that client's project; the one you point at stays dark while the others step back */
 .clients a{display:block;padding:10px;margin:-10px}
@@ -103,9 +106,29 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
   .mobile-menu a{min-height:44px}
   .intro .clients a,.intro li>a[data-case]{display:inline-flex;align-items:center;min-height:44px}
 }
-/* open menu: nothing of the page shows through; in a sideways phone the links sit in two columns under the name */
-.mobile-menu{background:#fff}
-@media (max-height:500px){.mobile-menu{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;align-content:end;gap:4px 64px}}
+/* open menu: nothing of the page shows through. The links stand in the middle; six projects land under them like prints thrown on a table, none beside the links.
+   --x --y: where each one lies (y from the top, or from the band under the links), --r: its turn */
+.mobile-menu{background:#fff;--w:min(30vw,26svh);--band:27svh;padding:76px var(--gutter) var(--band);gap:0;visibility:hidden;overflow:hidden;transition:opacity .4s,visibility 0s .4s}
+.menu-open .mobile-menu{visibility:visible;transition:opacity .4s}
+.mm-links{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-block:auto;width:fit-content}
+.mm-shelf{display:none}
+.mobile-menu .mm-shelf a{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1/2;rotate:var(--r);translate:calc(50vw - var(--x) - 50%) 90svh;scale:.8}
+.menu-open .mobile-menu .mm-shelf a{translate:none;scale:1;transition:translate .95s cubic-bezier(.2,1.25,.35,1),rotate .95s cubic-bezier(.2,1.25,.35,1),scale .95s var(--ease);transition-delay:calc(.06s + var(--i)*.07s)}
+body:not(.menu-open) .mobile-menu .mm-shelf a{rotate:0deg}
+.menu-open .mobile-menu .mm-shelf a:is(:active,:focus-visible){scale:1.05;rotate:0deg;z-index:1;transition-duration:.25s;transition-delay:0s}
+.mm-shelf img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:6px;box-shadow:0 0 0 1px rgba(15,17,19,.08),0 18px 36px -10px rgba(15,17,19,.38)}
+.mm-shelf a:nth-child(1){--x:21vw;--y:calc(100svh - var(--band) + .04*var(--w));--r:6deg}
+.mm-shelf a:nth-child(2){--x:76vw;--y:calc(100svh - var(--band) + -.42*var(--w));--r:-8deg}
+.mm-shelf a:nth-child(3){--x:-8vw;--y:calc(100svh - var(--band) + .16*var(--w));--r:-12deg}
+.mm-shelf a:nth-child(4){--x:47vw;--y:calc(100svh - var(--band) + .1*var(--w));--r:-5deg}
+.mm-shelf a:nth-child(5){--x:5vw;--y:calc(100svh - var(--band) + .78*var(--w));--r:7deg}
+.mm-shelf a:nth-child(6){--x:60vw;--y:calc(100svh - var(--band) + .72*var(--w));--r:9deg}
+@media (max-width:1080px){.mm-shelf{display:block}}
+/* a sideways phone: links in two columns, three projects on the right where there is room */
+@media (max-height:500px){.mobile-menu{--band:0px}.mm-links{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:4px 64px}.mm-shelf{display:none}}
+@media (max-height:500px) and (min-width:800px) and (max-width:950px){.mm-links{column-gap:36px}.mobile-menu{--w:104px}.mm-shelf{display:block}.mm-shelf a:nth-child(-n+3){display:none!important}
+.mm-shelf a:nth-child(4){--x:73vw;--y:44svh;--r:-9deg}.mm-shelf a:nth-child(5){--x:85vw;--y:23svh;--r:8deg}.mm-shelf a:nth-child(6){--x:83vw;--y:62svh;--r:-5deg}}
+@media (prefers-reduced-motion:reduce){.mobile-menu .mm-shelf a,body:not(.menu-open) .mobile-menu .mm-shelf a{translate:none;scale:1;rotate:var(--r);transition:none!important}}
 
 /* case pages on phones and tablets: the live link sits right after the progress bar */
 .toc-live{display:none}
@@ -122,7 +145,7 @@ html:not(.at-work) #featured{position:absolute;top:70px;margin:0}
 html:is(.case-out,:has(#loader:not(.done))) .toc,.menu-open .toc.toc{opacity:0;pointer-events:none;transition-duration:.15s}
 
 /* project pages: the result, straight after the title */
-.k-hs .k-hl{display:grid;gap:clamp(10px,1vw,14px)}
+.k-hs .k-hl{align-self:flex-start;display:grid;gap:clamp(10px,1vw,14px)}
 .k-hl .k-won{font-weight:500;color:var(--ink)}
 
 /* section titles carry no margin; the content below brings its own space, the same as the Work cards (.x-grid) */

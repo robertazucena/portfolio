@@ -1,35 +1,43 @@
-/* Home headline: "complexity" arrives tangled and falls into order as "simple." lands.
-   Pointing at (or tapping) "complexity" loosens it again; pointing at "simple." puts it straight.
+/* Home headline: arrives in thin letters, then a wave of weight fills them in from left to right, ending on "people."
+   Letters near the pointer thin out and fill again; a tap sends the wave out from the finger.
    script.js calls h1._replay() on every return to Home. Reduced motion: the finished headline, no script. */
 (() => {
-  const h1 = document.querySelector(".intro-h"), word = h1 && h1.querySelector(".cx");
-  if (!word || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const simple = h1.querySelector(".it"), line = word.parentElement;
-  // where each letter of "complexity" sits when tangled: x and y in em, turn in degrees
-  const MESS = [[.16, -.1, -24], [-.12, .13, 18], [.1, -.12, 14], [-.2, .1, -32], [-.04, -.12, 34], [-.16, -.14, -20], [.14, .12, 30], [.2, -.1, -36], [-.18, .08, 24], [-.26, -.08, -18]];
-
+  const h1 = document.querySelector(".intro-h"), root = document.documentElement;
+  if (!h1 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const THIN = 100, FULL = 500, lines = [...h1.querySelectorAll(".ln>span")];
   h1.setAttribute("aria-label", h1.textContent.replace(/\s+/g, " ").trim());
-  const letters = [...word.textContent].map((c, i) => {
-    const e = document.createElement("span");
-    e.className = "lt"; e.textContent = c; e.setAttribute("aria-hidden", "true");
-    return { e, mess: MESS[i % MESS.length], goal: 0, p: [0, 0, 0], v: [0, 0, 0] };
-  });
-  word.replaceChildren(...letters.map(l => l.e));
+
+  /* every letter keeps the place it has in the finished headline, so nothing moves sideways while the weight changes */
+  const letters = [];
+  const split = () => {
+    const probe = h1.cloneNode(true); probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;width:max-content;max-width:none;font-size:200px;margin:0"; probe.classList.remove("play");
+    document.body.append(probe);
+    const sizes = w => { probe.style.fontWeight = w; return [...probe.querySelectorAll(".ln>span")].map(s => { const t = s.firstChild, r = document.createRange(); return [...t.data].map((c, i) => { r.setStart(t, i); r.setEnd(t, i + 1); const b = r.getBoundingClientRect(); return { c, l: b.left / 200, w: b.width / 200 }; }); }); };
+    const full = sizes(FULL), thin = sizes(THIN); probe.remove();
+    lines.forEach((line, n) => {
+      const words = []; let word;
+      full[n].forEach((a, i) => {
+        if (a.c === " ") { word = null; words.push(" "); return; }
+        if (!word) { word = document.createElement("span"); word.className = "w"; word.setAttribute("aria-hidden", "true"); words.push(word); }
+        const e = document.createElement("span"), next = full[n][i + 1]; e.className = "lt"; e.textContent = a.c;
+        e.style.width = ((next ? next.l - a.l : a.w)).toFixed(4) + "em"; word.append(e);
+        letters.push({ e, slack: (a.w - thin[n][i].w) / 2, v: 0, s: 0, goal: 0, shown: -1 });
+      });
+      line.replaceChildren(...words);
+    });
+  };
 
   let raf = 0, last = 0, timers = [];
-  const paint = l => { l.e.style.transform = `translate(${l.p[0].toFixed(4)}em,${l.p[1].toFixed(4)}em) rotate(${l.p[2].toFixed(2)}deg)`; };
+  const paint = l => {
+    const w = Math.round(THIN + (FULL - THIN) * l.v); if (w === l.shown) return;
+    l.shown = w; l.e.style.fontWeight = w; l.e.style.transform = l.v > .999 ? "" : `translateX(${(l.slack * (1 - l.v)).toFixed(4)}em)`; /* a thin letter stands in the middle of its place */
+  };
   const tick = now => {
-    let busy = false, left = Math.min(48, now - last) / 1000; last = now;
-    for (; left > 0; left -= .008) {
-      const dt = Math.min(.008, left);
-      for (const l of letters) for (let k = 0; k < 3; k++) { // spring with one small overshoot
-        l.v[k] += ((l.mess[k] * l.goal - l.p[k]) * 260 - l.v[k] * 20) * dt;
-        l.p[k] += l.v[k] * dt;
-      }
-    }
-    for (const l of letters) {
-      const moving = l.p.some((p, k) => { const s = k < 2 ? .0005 : .05; return Math.abs(l.mess[k] * l.goal - p) > s || Math.abs(l.v[k]) > s * 10; });
-      if (moving) busy = true; else { l.p = l.mess.map(m => m * l.goal); l.v = [0, 0, 0]; }
+    let busy = false; const dt = Math.min(48, now - last) / 1000; last = now;
+    for (const l of letters) { /* glides to its weight without overshoot, the same at any frame rate */
+      const k = 9, x = l.v - l.goal, c = l.s + k * x, f = Math.exp(-k * dt);
+      l.v = l.goal + (x + c * dt) * f; l.s = (l.s - k * c * dt) * f;
+      if (Math.abs(l.v - l.goal) < .002 && Math.abs(l.s) < .02) { l.v = l.goal; l.s = 0; } else busy = true;
       paint(l);
     }
     raf = busy ? requestAnimationFrame(tick) : 0;
@@ -37,27 +45,34 @@
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const after = (ms, f) => timers.push(setTimeout(f, ms));
-  const tangle = amount => { clear(); letters.forEach(l => l.goal = amount); run(); };
-  const settle = (step = 0) => { clear(); letters.forEach((l, i) => after(i * step, () => { l.goal = 0; run(); })); };
+  const aim = (l, goal) => { l.goal = goal; run(); };
 
-  const intro = () => { h1.classList.remove("wait"); settle(32); };
+  let waiting = true;
+  const wave = () => { waiting = false; clear(); letters.forEach((l, i) => after(i * 30, () => aim(l, 1))); };
   const prepare = () => {
-    clear(); cancelAnimationFrame(raf); raf = 0;
-    h1.classList.add("play", "wait");
-    letters.forEach(l => { l.goal = 1; l.p = [...l.mess]; l.v = [0, 0, 0]; paint(l); });
-    after(6000, intro); // in case the entrance never reports its start
+    clear(); cancelAnimationFrame(raf); raf = 0; waiting = true; h1.classList.add("play");
+    letters.forEach(l => { l.v = l.s = l.goal = 0; paint(l); });
+    after(6000, wave); /* in case the entrance never reports its start */
   };
-  line.addEventListener("animationstart", e => { if (e.target === line && h1.classList.contains("wait")) { clear(); after(650, intro); } });
+  h1.addEventListener("animationstart", e => { if (e.target === lines[0] && waiting && root.classList.contains("ready")) { clear(); after(420, wave); } }); /* not while the preloader still covers it */
   h1._replay = () => {
+    if (!letters.length) return;
     prepare();
-    const lines = h1.querySelectorAll(".ln>span");
     lines.forEach(s => s.style.animation = "none"); h1.offsetWidth; lines.forEach(s => s.style.animation = "");
   };
 
-  const ready = () => !h1.classList.contains("wait");
-  word.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && ready()) tangle(.7); });
-  word.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && ready()) { clear(); after(700, () => settle(24)); } });
-  simple.addEventListener("pointerenter", () => { if (ready()) settle(); });
-  word.addEventListener("click", () => { if (ready()) { tangle(1); after(650, () => settle(24)); } });
-  prepare();
+  /* how far every letter is from a point, in letter heights */
+  const far = e => { const em = parseFloat(getComputedStyle(h1).fontSize); return letters.map(l => { const r = l.e.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY) / em; }); };
+  const near = e => { if (waiting || e.pointerType !== "mouse") return; clear(); far(e).forEach((d, i) => aim(letters[i], d > 1.7 ? 1 : 1 - .5 * (1 + Math.cos(Math.PI * d / 1.7)))); };
+  h1.addEventListener("pointermove", near);
+  h1.addEventListener("pointerleave", () => { if (!waiting) letters.forEach(l => aim(l, 1)); });
+  h1.addEventListener("click", e => { if (waiting) return; clear(); far(e).forEach((d, i) => { after(d * 90, () => aim(letters[i], 0)); after(d * 90 + 260, () => aim(letters[i], 1)); }); });
+
+  /* the places are measured in the real font, whose stylesheet arrives on its own time; without it the headline simply stays as it is */
+  const font = (tries = 100) => document.fonts.load("500 40px Geist").catch(() => []).then(f => f.length || (tries ? new Promise(r => setTimeout(r, 60)).then(() => font(tries - 1)) : 0));
+  font().then(ok => {
+    if (!ok) return;
+    const late = root.classList.contains("ready"); split();
+    if (late) { letters.forEach(l => { l.v = l.goal = 1; paint(l); }); waiting = false; } else prepare(); /* already on show: leave it finished */
+  });
 })();

@@ -39,13 +39,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without holding up the first paint -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=202612311200">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css?v=202612301400">
 <link rel="stylesheet" href="work.css?v=202612311300">
-<link rel="stylesheet" href="home.css?v=202612270800">
-<link rel="stylesheet" href="case.css?v=202612291000">
+<link rel="stylesheet" href="home.css?v=202612301400">
+<link rel="stylesheet" href="case.css?v=202612291800">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://robertazucena.com/work/oracle-ai-email/","url":"https://robertazucena.com/work/oracle-ai-email/","name":"Oracle AI Email Generator","headline":"Oracle AI Email Generator, case study","description":"Create personalised email templates effortlessly. An AI platform that turns simple prompts into professional, ready-to-send HTML emails.","image":"https://robertazucena.com/assets/share/oracle-ai-email.jpg","inLanguage":"en","creator":{"@type":"Person","@id":"https://robertazucena.com/#person","name":"Robert Azucena","url":"https://robertazucena.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://robertazucena.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://robertazucena.com/work/"},{"@type":"ListItem","position":3,"name":"Oracle AI Email Generator","item":"https://robertazucena.com/work/oracle-ai-email/"}]}]}
 </script>
@@ -68,26 +68,36 @@
     <div class="nav-r">
       <a class="txt wa" href="https://wa.me/6589275568?text=Hi%20Robert!%20I%20found%20your%20portfolio%20and%20wanted%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
       <a class="txt talk" href="#contact" data-sec="contact" aria-label="Let’s talk" title="Let’s talk"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9A4.5 4.5 0 0 1 21 8.5v4a4.5 4.5 0 0 1-4.5 4.5H12l-4.5 3.5V17A4.5 4.5 0 0 1 3 12.5v-4A4.5 4.5 0 0 1 7.5 4Z"/><path class="dot" d="M8.5 10.5h.01"/><path class="dot" d="M12 10.5h.01"/><path class="dot" d="M15.5 10.5h.01"/></svg></a>
-      <button class="txt menu-btn" id="menuBtn" aria-expanded="false"><span>Menu</span><span>Close</span></button>
+      <button class="txt menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="work/" data-sec="work">Work</a>
-  <a href="#leadership" data-sec="leadership">Leadership</a>
-  <a href="#process" data-sec="process">Process</a>
-  <a href="#experience" data-sec="experience">Experience</a>
-  <a href="#contact" data-sec="contact">Let’s talk</a>
+  <nav class="mm-links" aria-label="Menu">
+    <a href="work/" data-sec="work">Work</a>
+    <a href="#leadership" data-sec="leadership">Leadership</a>
+    <a href="#process" data-sec="process">Process</a>
+    <a href="#experience" data-sec="experience">Experience</a>
+    <a href="#contact" data-sec="contact">Let’s talk</a>
+  </nav>
+  <div class="mm-shelf">
+    <a href="work/greed/" data-case="greed" aria-label="Greed case study" style="--i:0"><img src="assets/menu/greed.webp" alt="" width="360" height="720" loading="lazy" decoding="async" fetchpriority="low"></a>
+    <a href="work/vocanic/" data-case="vocanic" aria-label="Vocanic case study" style="--i:1"><img src="assets/menu/vocanic.webp" alt="" width="360" height="720" loading="lazy" decoding="async" fetchpriority="low"></a>
+    <a href="work/helion-energy/" data-case="helion-energy" aria-label="Helio Energy case study" style="--i:2"><img src="assets/menu/helion-energy.webp" alt="" width="360" height="720" loading="lazy" decoding="async" fetchpriority="low"></a>
+    <a href="work/kahera/" data-case="kahera" aria-label="Kahera case study" style="--i:3"><img src="assets/menu/kahera.webp" alt="" width="360" height="720" loading="lazy" decoding="async" fetchpriority="low"></a>
+    <a href="work/aztec/" data-case="aztec" aria-label="Aztec case study" style="--i:4"><img src="assets/menu/aztec.webp" alt="" width="360" height="720" loading="lazy" decoding="async" fetchpriority="low"></a>
+    <a href="work/aurora-airlines/" data-case="aurora-airlines" aria-label="Aurora Airlines case study" style="--i:5"><img src="assets/menu/aurora-airlines.webp" alt="" width="360" height="720" loading="lazy" decoding="async" fetchpriority="low"></a>
+  </div>
 </div>
 
 <main id="home" hidden>
   <!-- 01 INTRO -->
   <section class="intro wrap" id="top">
-    <p class="hello">Hello, I’m Robert.</p>
     <h1 class="intro-h">
-      <span class="ln"><span>I make AI useful</span></span>
-      <span class="ln"><span>and <span class="w cx">complexity</span> <span class="it">simple.</span></span></span>
+      <span class="ln"><span>Making technology</span></span>
+      <span class="ln"><span>work for people.</span></span>
     </h1>
+    <p class="intro-d">I bring together design, AI, and software development to turn complex ideas into meaningful digital experiences and real products. I enjoy exploring new ways to build, experiment, and solve problems through technology.</p>
     <ul class="logos clients" aria-label="Clients I have worked for">
       <li><a href="work/oracle-ai-email/" data-case="oracle-ai-email" aria-label="Oracle AI Email Generator case study"><img src="assets/logos/oracle.svg" alt="Oracle" width="135" height="17"></a></li>
       <li><a href="work/changi-oracle-cloud/" data-case="changi-oracle-cloud" aria-label="Changi Airport Group case study"><img src="assets/logos/changi.webp" alt="Changi Airport Group" width="126" height="34"></a></li>
@@ -98,10 +108,9 @@
     </ul>
     <div class="intro-foot">
       <dl class="facts">
-        <div><dt>Role</dt><dd>Senior UX &amp; Product Design Lead</dd></div>
         <div><dt>Previously</dt><dd>Senior Manager UI/UX Practice, Oracle, 2016&nbsp;to&nbsp;2026</dd></div>
         <div><dt>Based</dt><dd>Singapore / Manila</dd></div>
-        <div><dt>Available</dt><dd>Now, on site or remote</dd></div>
+        <div><dt>Team</dt><dd>Led around 30 people</dd></div>
       </dl>
       <div class="intro-cta">
         <a class="btn big" href="#featured" data-sec="featured">See selected work</a>
@@ -117,12 +126,13 @@
 
   <!-- 02 WORK -->
   <section class="sec wrap" id="work">
-    <div class="sec-top" id="featured"><span class="eyebrow num" id="workCount"></span></div>
+    <div class="sec-top" id="featured"></div>
     <div class="sec-title">
       <h2><span class="on-home">Enterprise AI, cloud and digital <span class="it">products.</span></span><span class="on-work">All work.</span></h2>
+      <p id="workCount">Projects across banking, insurance, aviation, energy, logistics, retail, health and enterprise AI.</p>
     </div>
     <div class="x-grid" id="workGrid"></div>
-    <p class="all-work"><a class="btn big" href="work/" data-sec="work">View all 23 projects</a></p>
+    <p class="all-work"><a class="btn big" href="work/" data-sec="work">View all projects</a></p>
 
   </section>
 
@@ -246,11 +256,11 @@
     <p>Contact: <a href="mailto:robertazucena@gmail.com">robertazucena@gmail.com</a></p>
   </section>
 </noscript>
-<script src="work.js?v=202612302000"></script>
+<script src="work.js?v=202612301600"></script>
 <script src="case-kits.js?v=202612311300"></script><script src="case-flow.js?v=202612311000"></script><script src="case.js?v=202612311400"></script>
-<script src="loader.js?v=202612311200"></script>
-<script src="hero.js?v=202612250100"></script>
+<script src="loader.js?v=202612291600"></script>
+<script src="hero.js?v=202612292300"></script>
 <script src="process.js?v=202612270800"></script>
-<script src="script.js?v=202612311200"></script>
+<script src="script.js?v=202612292200"></script>
 </body>
 </html>

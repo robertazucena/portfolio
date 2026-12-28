@@ -262,5 +262,4 @@ window.PortfolioWork = ({ M }) => {
   if (hovers) work.querySelectorAll(".x").forEach(pointer);
   drift = [...grid.querySelectorAll(".work-link")].map(el => ({ el, z: +el.dataset.z })); ask();
   setInterval(() => work.querySelectorAll("[data-z*='/']").forEach(b => { b.textContent = now(b.dataset.z); }), 3e4);
-  $("#workCount").textContent = M.length + " projects";
 };

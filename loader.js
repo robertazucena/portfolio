@@ -19,9 +19,9 @@ window.Loader = (() => {
     e.animate([{ transform: "translate3d(0,0,0)", opacity: 1 }, { transform: `translate3d(${px(b.left - a.left)}px,${px(b.top - a.top)}px,0)`, opacity: 1 }], { duration: ms, easing: "cubic-bezier(.65,0,.1,1)", fill: "both" })
       .finished.then(() => { if (!still()) return; to.classList.remove("cl-wait"); e.style.visibility = "hidden"; }, () => {});
   };
-  /* Home has no title with the name in it: it makes the same glide as "All work.", then gives its place to the greeting */
+  /* Home has no title with the name in it: it makes the same glide as "All work.", then gives its place to the headline */
   const glide = (e, x, y) => e.animate([{ transform: "none", opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0, offset: .85 }, { transform: `translate(${px(x)}px,${px(y)}px)`, opacity: 0 }], { duration: glideMs, easing: "cubic-bezier(.65,0,.1,1)", fill: "both" });
-  const hello = () => { const h = document.querySelector(".intro .hello"), r = h.getBoundingClientRect(), t = parseFloat((getComputedStyle(h).translate.split(" ")[1])) || 0; return r.height && r.bottom > 0 && r.top < innerHeight ? { left: r.left, top: r.top - t } : null; };
+  const headline = () => { const r = document.querySelector(".intro-h").getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight ? r : null; };
   /* the line under the name fills while the page gets ready, waits near the end if it is slow, and completes when it opens */
   const bar = box.querySelector(".cl-bar"), fill = bar.firstChild;
   const fillUp = (ms, delay) => { bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay, fill: "both" }); fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(.92)" }], { duration: ms, delay, easing: "cubic-bezier(.3,.1,.3,1)", fill: "both" }); };
@@ -135,7 +135,6 @@ window.Loader = (() => {
     on.name.firstChild.animate([{ clipPath: shut }, { clipPath: full }], { duration: ms * INK.quick, delay: ms * (1 - INK.quick), easing: INKED, fill: "forwards" });
     [on.board, on.ghost].forEach(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, delay: ms, fill: "forwards" }));
   };
-  const CAP = { work: "#workCount" };
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   const again = performance.getEntriesByType("navigation")[0]?.type === "reload"; /* a refresh is not an arrival: it gets the short version */
@@ -145,10 +144,10 @@ window.Loader = (() => {
     if (!first && !root.classList.contains("case-out")) hold();
     const id = ++run, full = first && !again; kind = k; glideMs = full ? 700 : 520;
     held.forEach(e => e.classList.remove("cl-wait"));
-    box.classList.remove("done"); root.classList.add("case-out");
+    box.classList.remove("done"); box.dataset.kind = k; root.classList.add("case-out");
     if (!full) root.classList.add("cl-nav"); /* the header stays where it is from now on */
     [name, cap].forEach(e => e.getAnimations().forEach(a => a.cancel()));
-    fillReset(); clearDraft(); name.innerHTML = `<span style="clip-path:inset(-20% 100% -20% 0)">${html}</span>`; cap.textContent = sub; dress(name, kind !== "case" && document.querySelector(TITLE.work)); dress(cap, kind !== "case" && document.querySelector(CAP.work));
+    fillReset(); clearDraft(); name.innerHTML = `<span style="clip-path:inset(-20% 100% -20% 0)">${html}</span>`; cap.textContent = sub; dress(name, kind !== "case" && document.querySelector(TITLE.work));
     const d = first ? 0 : 280, ms = full ? 2200 : 700, inked = full ? INK.sheet : INK.quick; /* the old page has faded by then */
     const go = first ? fonts() : Promise.resolve();
     risen = go.then(() => {
@@ -177,8 +176,8 @@ window.Loader = (() => {
     const id = run, title = document.querySelector(TITLE[kind]);
     held.forEach(e => e.classList.remove("cl-still")); held = [];
     root.style.setProperty("--o", 0); root.classList.remove("case-out"); box.classList.add("done"); fillEnd(); clearDraft(180);
-    const ct = document.querySelector(CAP[kind]), top = kind === "home" ? hello() : null;
-    if (inView(ct)) { held.push(ct); land(cap, ct, glideMs, () => id === run); } else if (top !== null) glide(cap, top.left - ink(cap).left, top.top - ink(name).top); else cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "both" });
+    const top = kind === "home" ? headline() : null;
+    if (top !== null) glide(cap, top.left - ink(cap).left, top.top - ink(name).top); else cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "both" });
     if (inView(title)) { held.push(title); land(name, title, glideMs, () => id === run); }
     else if (top !== null) glide(name, top.left - ink(name).left, top.top - ink(name).top);
     else name.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" });
