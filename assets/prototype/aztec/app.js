@@ -412,7 +412,7 @@
       const i = Math.min(3, Math.floor(p * 4));
       const lead = i ? 0 : clamp((vh * .7 - r.top) / vh);   // the first one starts before the phone locks in place
       const read = i ? (p * 4 - i) / .45 : lead + p * 4;
-      stepWords.forEach((ws, k) => { const n = k === i ? Math.max(i ? 1 : 0, Math.round(clamp(read) * ws.length)) : 0; ws.forEach((w, j) => w.classList.toggle('lit', j < n)); });
+      stepWords.forEach((ws, k) => { const n = p >= 1 ? ws.length : k === i ? Math.max(i ? 1 : 0, Math.round(clamp(read) * ws.length)) : 0; ws.forEach((w, j) => w.classList.toggle('lit', j < n)); });
       if (r.top < vh && r.bottom > 0) turnTo(i);
     }
 
