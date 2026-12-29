@@ -1,0 +1,75 @@
+/* Aztec motion: one feel for the website and the app, loaded last.
+   Press is instant, release springs back; things arrive from where they live and leave faster than they came. */
+:root {
+  --smooth: cubic-bezier(.32, .72, 0, 1);
+  --spring: cubic-bezier(.3, 1.2, .4, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, .115, .337, .558, .735, .858, .936, .98, 1.001, 1.01, 1.011, 1.009, 1.007, 1.005, 1.003, 1.001, 1); }
+}
+* { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, input, select { touch-action: manipulation; }
+
+/* press and hover: every control */
+.btn, .pill-btn, .round-btn, .guide, .next__card, .nav__burger, .calc__how button, .dict__see,
+.a-btn, .a-pill, .a-iconbtn, .side__nav a, .tabs a, .more, .qa__b, .pm__b, .ex__c, .seg button, .gd button, .start__list button, .docs li > :is(a, button), .as__row, .tbl__what, .bd button, .send__to button {
+  transition: transform .45s var(--spring), background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease, opacity .2s ease;
+}
+:is(.btn, .pill-btn, .round-btn, .guide, .next__card, .nav__burger, .calc__how button, .dict__see,
+.a-btn, .a-pill, .a-iconbtn, .side__nav a, .tabs a, .more, .qa__b, .pm__b, .ex__c, .seg button, .gd button, .start__list button, .docs li > :is(a, button), .as__row, .tbl__what, .bd button, .send__to button):active { transition-duration: .09s; }
+.send__to button:active, .bd button:active { transform: scale(.97); }
+/* gloss brightens smoothly; it no longer swaps to another picture */
+.btn--sky:hover, .tq .a-btn:not(.a-btn--ghost):hover, .tq .a-pill--sky:hover { background: var(--gloss); }
+.btn--glass:hover, .btn--ghost:hover, .pill-btn:hover, .tq .a-btn--ghost:hover, .tq .a-pill:not(.a-pill--sky, .a-pill--note):hover, .tq .a-iconbtn:hover { background: var(--gloss-2); }
+@media (hover: hover) {
+  .btn--sky:hover, .tq .a-btn:not(.a-btn--ghost):not(:disabled):hover, .tq .a-pill--sky:hover { filter: brightness(1.07); }
+  .btn--glass:hover, .btn--ghost:hover, .pill-btn:hover, .tq .a-btn--ghost:hover, .tq .a-pill:not(.a-pill--sky, .a-pill--note):hover, .tq .a-iconbtn:hover { filter: brightness(1.2); }
+}
+
+/* switches and sliding pills */
+.sw i, .wc__sw i, [role="switch"] i { transition: transform .45s var(--spring), width .25s var(--smooth); }
+.calc__thumb, .seg__thumb { transition: transform .5s var(--spring), width .5s var(--spring); }
+.calc__thumb.is-still, .seg__thumb.is-still { transition: none; }
+
+/* questions open and close at their real height */
+@supports selector(::details-content) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size .38s var(--smooth), opacity .25s ease, content-visibility .38s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* ── the app ── */
+.tq { --in-y: 10px; --in-t: .46s; --in-step: 26ms; }
+.tq .main { overflow-x: clip; }
+.view.is-entering [data-in], .view.is-entering [data-in-item], .sheet[open] .sheet__body > * { animation-timing-function: var(--smooth); }
+.view.is-entering [data-in-item] { animation-delay: calc((var(--i, 0) + 1) * var(--in-step) + var(--j, 0) * 16ms); }
+
+/* the highlight in the sidebar slides to the page you open */
+.side__pill { position: absolute; left: 18px; right: 18px; top: 0; height: 46px; border-radius: 6px; background: rgba(138, 212, 255, .15); transform: translateY(var(--y, 0)); transition: transform .5s var(--spring); pointer-events: none; }
+.side__pill.is-still { transition: none; }
+.side:has(.side__pill) .side__nav a { position: relative; }
+.side:has(.side__pill) .side__nav a.is-on { background: none; }
+.tabs .ic { transition: transform .45s var(--spring); }
+.tabs a.is-on .ic { transform: translateY(-1px) scale(1.12); }
+
+/* panels: up from the bottom on a phone (drag the top down to close), a soft grow on a computer */
+.tq .sheet { background: linear-gradient(#17326A, #102450); transform: translateY(100%); transition: transform .28s var(--smooth), opacity .2s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+.tq .sheet[open] { animation: none; transform: none; transition-duration: .5s, .25s, .5s, .5s; }
+.sheet:not([open]) { pointer-events: none; }
+.sheet::backdrop { opacity: 0; transition: opacity .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+.sheet[open]::backdrop { opacity: 1; }
+@starting-style {
+  .tq .sheet[open] { transform: translateY(100%); }
+  .sheet[open]::backdrop { opacity: 0; }
+}
+@media (max-width: 719px) {
+  .sheet__head { position: relative; touch-action: none; }
+  .sheet__head::before { content: ""; position: absolute; left: 50%; top: -10px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(220, 235, 255, .4); }
+}
+@media (min-width: 720px) {
+  .tq .sheet { transform: translateY(10px) scale(.97); opacity: 0; }
+  .tq .sheet[open] { transform: none; opacity: 1; transition-timing-function: var(--spring), ease, ease, ease; }
+  @starting-style { .tq .sheet[open] { transform: translateY(10px) scale(.97); opacity: 0; } }
+}
+.toast { transform: translateY(20px) scale(.97); transition: opacity .2s ease, transform .28s var(--smooth); }
+.toast.is-on { transform: none; transition: opacity .2s ease, transform .5s var(--spring); }

@@ -56,11 +56,17 @@
   const burger = $('[data-menu-toggle]');
   const menu = $('#menu');
   const menuOpen = () => burger.getAttribute('aria-expanded') === 'true';
-  function closeMenu() { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); menu.hidden = true; document.body.style.overflow = ''; }
+  function closeMenu() { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); document.body.style.overflow = '';
+    if (menu.hidden || reduced || !menu.animate) { menu.hidden = true; return; }
+    menu.inert = true;   // leaves with a short fade, quicker than it came
+    menu.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 200, easing: 'ease-out' }).onfinish = () => { menu.inert = false; if (!menuOpen()) menu.hidden = true; };
+  }
   burger.addEventListener('click', () => {
     const open = !menuOpen();
-    burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu'); }
+    if (!open) return closeMenu();
+    menu.getAnimations().forEach(a => a.playState === 'running' && a.cancel()); menu.inert = false;
+    menu.hidden = false; document.body.style.overflow = 'hidden';
     nav.classList.remove('is-hidden'); nav.classList.add('is-solid');
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen()) { closeMenu(); burger.focus(); } });
@@ -108,83 +114,26 @@
     });
   }
 
-  /* ── values coin: flat at rest; tilts toward the pointer only while you hover it ── */
-  if (!reduced && matchMedia('(pointer: fine)').matches) $$('.coin').forEach(coin => {
-    const area = coin;
-    area.addEventListener('pointermove', e => {
-      const r = coin.getBoundingClientRect();
-      const x = clamp((e.clientX - (r.left + r.width / 2)) / r.width, -.5, .5);
-      const y = clamp((e.clientY - (r.top + r.height / 2)) / r.height, -.5, .5);
-      coin.style.setProperty('--ry', (x * 28).toFixed(2) + 'deg');
-      coin.style.setProperty('--rx', (-y * 22).toFixed(2) + 'deg');
-    });
-    area.addEventListener('pointerleave', () => { coin.style.removeProperty('--ry'); coin.style.removeProperty('--rx'); });
+  /* ── section titles light up word by word as they come into view ── */
+  const lit = $$('#home ~ section .title').map(title => {
+    const text = title.textContent.trim();
+    title.setAttribute('data-words', ''); title.setAttribute('aria-label', text);
+    title.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    return { title, words: $$('.w', title), n: -1 };
   });
 
-  /* ── about: the statement lights up word by word ── */
-  const statement = $('[data-words]');
-  let words = [];
-  if (statement) {
-    const text = statement.textContent.trim();
-    statement.setAttribute('aria-label', text);
-    statement.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-    words = $$('.w', statement);
-  }
-
-  /* ── values dial ── */
-  const VALUES = [
-    ['Simplicity', 'Fewer steps, fewer screens, and nothing on the page that doesn’t need to be there.'],
-    ['Accessibility', 'Built for every level of experience, every screen size and every way people use a device.'],
-    ['Transparency', 'Costs, risks and terms shown up front, in words you don’t need to look up.'],
-    ['Innovation', 'New technology used where it makes money easier, not just to sound new.'],
-    ['Trust', 'We’ll launch only when security, licensing and safeguards are properly in place.']
-  ];
-  const dial = $('[data-dial]');
-  if (dial) {
-    const stops = $$('[role="radio"]', dial);
-    const center = $('.dial__center', dial);
-    const angles = [-90, -18, 54, 126, 198];
-    let idx = 0, turns = 0, auto = null, prevAngle = 0;
-    const set = (i, focus) => {
-      const prev = idx; idx = (i + 5) % 5;
-      stops.forEach((b, k) => { const on = k === idx; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
-      if (focus) stops[idx].focus();
-      // always turn clockwise, like a real dial
-      let target = angles[idx] + 90 + turns * 360;
-      if (target < prevAngle) { turns++; target += 360; }
-      prevAngle = target;
-      dial.style.setProperty('--k', target + 'deg');
-      dial.style.setProperty('--fill', ((idx + 1) / 5) * 100);
-      if (prev === idx && !focus) return;
-      center.classList.add('is-swap');
-      setTimeout(() => {
-        $('[data-dial-name]').textContent = VALUES[idx][0];
-        $('[data-dial-text]').textContent = VALUES[idx][1];
-        center.classList.remove('is-swap');
-      }, reduced ? 0 : 280);
-    };
-    const stopAuto = () => { clearInterval(auto); auto = null; };
-    stops.forEach((b, k) => {
-      b.addEventListener('click', () => { stopAuto(); set(k); });
-      b.addEventListener('keydown', e => {
-        const d = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0;
-        if (d) { e.preventDefault(); stopAuto(); set(idx + d, true); }
-      });
-    });
-    set(0);
-    if (!reduced) {
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting && auto === null) auto = setInterval(() => set(idx + 1), 3800);
-        else if (!en.isIntersecting && auto) stopAuto();
-      }, { threshold: .4 }).observe(dial);
-      dial.addEventListener('pointerenter', stopAuto);
-    }
-  }
+  /* ── values: point at one, or tap it, and it opens (on phones all five are open and the nearest one lights up) ── */
+  const vals = $$('.val'), wide = matchMedia('(min-width: 1101px)');
+  const pickVal = i => vals.forEach((v, k) => { v.classList.toggle('is-on', k === i); $('button', v).setAttribute('aria-expanded', !wide.matches || k === i); });
+  vals.forEach((v, i) => { v.addEventListener('pointerenter', e => { if (wide.matches && e.pointerType === 'mouse') pickVal(i); }); v.addEventListener('click', () => pickVal(i)); $('button', v).addEventListener('focus', () => { if (wide.matches) pickVal(i); }); });
+  if (vals.length) { pickVal(0); wide.addEventListener('change', () => pickVal(0)); }
 
   /* ── build: pinned phone turns through four screens ── */
   const build = $('[data-build]');
   const buildPhone = $('[data-build-phone]');
   const steps = $$('.step');
+  // all four stay readable; the one on the phone lights up word by word, like the section titles
+  const stepWords = steps.map(s => { $$('h3, p', s).forEach(el => { const t = el.textContent.trim(); el.innerHTML = t.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); }); return $$('.w', s); });
   const screens = $$('[data-scr]');
   let buildIdx = 0, turning = null;
   const showScreen = i => { screens.forEach((s, k) => s.classList.toggle('is-on', k === i)); };
@@ -192,6 +141,7 @@
     if (i === buildIdx) return;
     buildIdx = i;
     steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    $$('.build__nums b').forEach((b, k) => { b.classList.toggle('is-on', k === i); b.classList.toggle('is-past', k < i); });
     $$('[data-tabbar] span').forEach((t, k) => t.classList.toggle('is-on', k === [1, 3, 2, 4][i]));
     buildPhone.querySelector('.app').classList.toggle('is-flow', i === 2);   // Send is a full-screen flow: the tab bar steps aside
     if (reduced || !buildPhone.animate) return showScreen(i);
@@ -228,18 +178,26 @@
     // dictionary page: the entry fades out, the page changes, and fades back in
     const POS = ['noun', 'noun', 'noun', 'noun', 'noun', 'noun', 'abbreviation', 'abbreviation'];
     const word = $('[data-dict-word]', tr), pos = $('[data-dict-pos]', tr), no = $('[data-dict-no]', tr), nextB = $('[data-dict-next]', tr), nextW = $('[data-dict-next-word]', tr);
-    let fadeT, cur = 0, first = true;
+    const entry = $('.dict__entry', tr);
+    let turnA = null, cur = 0, first = true;
     const fill = i => {
       word.textContent = TERMS[i][0]; pos.textContent = POS[i]; no.textContent = 'p. ' + (i + 1) + ' of ' + TERMS.length;
       J.textContent = TERMS[i][1]; P.textContent = TERMS[i][2]; nextW.textContent = TERMS[(i + 1) % TERMS.length][0];
     };
+    // like a real book, every page is the same size: as tall as the longest entry, so nothing below ever jumps
+    const samePage = () => {
+      entry.style.minHeight = ''; let h = 0;
+      TERMS.forEach((_, i) => { fill(i); h = Math.max(h, entry.scrollHeight); });
+      fill(cur); entry.style.minHeight = Math.ceil(h) + 'px';
+    };
     const pick = i => {
-      cur = i;
+      const same = i === cur; cur = i;
       $$('button', box).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-      clearTimeout(fadeT);
-      if (first || reduced) { first = false; fill(i); return; }
-      tr.classList.add('is-fade');
-      fadeT = setTimeout(() => { fill(i); tr.classList.remove('is-fade'); }, 220);
+      if (first || reduced || !entry.animate) { first = false; return fill(i); }
+      if (same) return;
+      const from = getComputedStyle(entry).opacity; turnA && turnA.cancel();
+      turnA = entry.animate([{ opacity: from }, { opacity: 0 }], { duration: 110, easing: 'ease-out', fill: 'forwards' });
+      turnA.onfinish = () => { fill(cur); const out = turnA; turnA = entry.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.32, .72, 0, 1)' }); out.cancel(); };
     };
     nextB.addEventListener('click', () => pick((cur + 1) % TERMS.length));
     TERMS.forEach(([t], i) => {
@@ -248,7 +206,9 @@
       b.addEventListener('click', () => pick(i));
       box.append(b);
     });
-    pick(0);
+    pick(0); samePage();
+    let bookW = innerWidth; addEventListener('resize', () => { if (innerWidth !== bookW) { bookW = innerWidth; samePage(); } });
+    document.fonts && document.fonts.ready.then(samePage);
   }
 
   /* ── vision ruler ── */
@@ -260,7 +220,8 @@
     ruler.innerHTML = YEARS.map(y => `<span class="yr${y === 2027 ? ' yr--target' : ''}"><b>${y}</b></span>`).join('');
     yrs = $$('.yr', ruler);
   }
-  const stages = $$('[data-stage]');
+  const stages = $$('[data-stage]'), visionPin = $('[data-vision-pin]');
+  if (visionPin && !reduced) visionPin.classList.add('is-pinned');
 
   /* ── stats count up ── */
   const counters = $$('[data-count]');
@@ -361,21 +322,42 @@
     place(true); draw();
   }
 
-  /* ── learn carousel ── */
-  const gl = $('[data-guides]');
+  /* ── guides: the section holds still while you scroll and the cards travel past; the ruler below moves slower, for depth ── */
+  const gl = $('[data-guides]'), glPin = $('[data-learn-pin]');
+  let slideGuides = () => {};
   if (gl) {
-    const cards = $$('.guide', gl), prev = $('[data-gl-prev]'), next = $('[data-gl-next]'), count = $('[data-gl-count]');
-    const at = () => { const x = gl.scrollLeft; let k = 0, best = Infinity; cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - cards[0].offsetLeft - x); if (d < best) { best = d; k = i; } }); return k; };
-    const sync = () => { const k = at(), end = gl.scrollLeft + gl.clientWidth >= gl.scrollWidth - 4; count.textContent = `${end ? cards.length : k + 1} of ${cards.length}`; prev.disabled = gl.scrollLeft < 4; next.disabled = end; };
-    const go = d => { const k = Math.max(0, Math.min(cards.length - 1, at() + d)); gl.scrollTo({ left: cards[k].offsetLeft - cards[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' }); };
-    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
-    gl.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    gl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    sync();
+    const cards = $$('.guide', gl), prev = $('[data-gl-prev]'), next = $('[data-gl-next]'), count = $('[data-gl-count]'), last = cards.length - 1;
+    const gr = $('[data-guide-ruler]'), GW = 210;
+    gr.innerHTML = cards.map((_, i) => `<span class="yr"><b>${i + 1}</b></span>`).join(''); const marks = $$('.yr', gr);
+    let k = -1, travel = 0, go;
+    const mark = n => { if (n === k) return; k = n; count.textContent = `${k + 1} of ${cards.length}`; prev.disabled = k === 0; next.disabled = k === last; cards.forEach((c, i) => c.classList.toggle('is-on', i === k)); marks.forEach((m, i) => m.classList.toggle('is-on', i === k)); };
+    if (reduced) {   // no moving section: a plain sideways list
+      gl.addEventListener('scroll', () => requestAnimationFrame(() => mark(Math.round(gl.scrollLeft / (gl.scrollWidth - gl.clientWidth) * last))), { passive: true });
+      go = n => gl.scrollTo({ left: (gl.scrollWidth - gl.clientWidth) * n / last }); mark(0);
+    } else {
+      glPin.classList.add('is-pinned');
+      const measure = () => { travel = Math.max(0, cards[last].offsetLeft + cards[last].offsetWidth + cards[0].offsetLeft - document.documentElement.clientWidth); glPin.style.height = `calc(100svh + ${Math.round(travel)}px)`; slideGuides(); };
+      const room = () => glPin.offsetHeight - $('.learn__stick', glPin).offsetHeight;
+      slideGuides = () => {
+        const p = clamp(-glPin.getBoundingClientRect().top / (room() || 1));
+        gl.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`; gr.style.setProperty('--rx', (-p * last * GW).toFixed(1) + 'px');
+        mark(Math.round(p * last));
+      };
+      go = n => scrollTo({ top: glPin.getBoundingClientRect().top + scrollY + room() * n / last, behavior: 'smooth' });
+      cards.forEach((c, i) => c.addEventListener('focus', () => { if (c.matches(':focus-visible') && i !== k) go(i); }));
+      // a sideways swipe on a phone moves the cards too
+      let tx = 0, ty = 0, side = null;
+      gl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; side = null; }, { passive: true });
+      gl.addEventListener('touchmove', e => { const x = e.touches[0].clientX, dx = tx - x; if (side === null && Math.abs(dx) + Math.abs(ty - e.touches[0].clientY) > 8) side = Math.abs(dx) > Math.abs(ty - e.touches[0].clientY); if (side) { scrollBy({ top: dx * 1.3, behavior: 'instant' }); tx = x; } }, { passive: true });
+      new ResizeObserver(measure).observe(gl); addEventListener('resize', measure); measure();
+    }
+    prev.addEventListener('click', () => go(Math.max(0, k - 1))); next.addEventListener('click', () => go(Math.min(last, k + 1)));
+    gl.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); go(clamp(k + d, 0, last)); } });
   }
+  $('[data-top]').addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
   /* ── reveals ── */
-  const revealSel = '.head > *, .story__item, .values__copy, .values__list > *, .dial, .steps > li, .person, .stat, .principles li, .translator, .stages li, .promises > li, .join__copy > *, .flip, .foot__brand > *, .foot__cols > div, .foot__legal, .foot__base, .doc > *, .bento > *, .fees__list li, .calc, .guide, .next > *';
+  const revealSel = '.guides, .head > *, .story__item, .val, .steps > li, .person, .stat, .principles li, .translator, .stages li, .promises > li, .join__copy > *, .flip, .foot__brand > *, .foot__cols > div, .foot__base, .doc > *, .bento > *, .fees__list li, .calc, .next > *';
   $$(revealSel).forEach(el => el.setAttribute('data-reveal', ''));
   const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px', threshold: .06 });
   $$('[data-reveal]').forEach(el => {
@@ -409,12 +391,16 @@
       turn.style.setProperty('--arc', (64 - p * 54).toFixed(2));
     }
 
-    // statement words
-    if (words.length) {
-      const r = statement.getBoundingClientRect();
-      const p = clamp((vh * .85 - r.top) / (r.height + vh * .35));
-      const n = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('lit', i < n));
+    // titles: words light up between the lower edge and the middle of the screen
+    lit.forEach(t => {
+      const r = t.title.getBoundingClientRect(), n = Math.round(clamp((vh * .85 - r.top) / (r.height * .6 + vh * .35)) * t.words.length);
+      if (n !== t.n) { t.n = n; t.words.forEach((w, k) => w.classList.toggle('lit', k < n)); }
+    });
+
+    if (vals.length && !wide.matches) {
+      const mid = vh * .5; let best = 0, near = Infinity;
+      vals.forEach((v, i) => { const r = v.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < near) { near = d; best = i; } });
+      if (!vals[best].classList.contains('is-on')) pickVal(best);
     }
 
     // build (pinned)
@@ -424,13 +410,18 @@
       const p = clamp(-r.top / total);
       build.style.setProperty('--bp', p.toFixed(4));
       const i = Math.min(3, Math.floor(p * 4));
-      steps.forEach((s, k) => s.style.setProperty('--sp', k < i ? 1 : k === i ? (p * 4 - i).toFixed(3) : 0));
+      const lead = i ? 0 : clamp((vh * .7 - r.top) / vh);   // the first one starts before the phone locks in place
+      const read = i ? (p * 4 - i) / .45 : lead + p * 4;
+      stepWords.forEach((ws, k) => { const n = k === i ? Math.max(i ? 1 : 0, Math.round(clamp(read) * ws.length)) : 0; ws.forEach((w, j) => w.classList.toggle('lit', j < n)); });
       if (r.top < vh && r.bottom > 0) turnTo(i);
     }
 
+    slideGuides();
+
     // vision ruler: slides so 2027 reaches the needle
     if (ruler) {
-      const p = clamp(progressIn(ruler.parentElement) * 1.5 - .15);
+      const r = visionPin.getBoundingClientRect();
+      const p = clamp(-r.top / ((r.height - vh) * .88 || 1));   // the section holds still while the years travel, then rests on 2027
       const pos = p * (YEARS.indexOf(2027) * YW);   // px travelled
       if (!reduced) ruler.style.setProperty('--rx', (-pos).toFixed(1) + 'px');
       else ruler.style.setProperty('--rx', -(YEARS.indexOf(2027) * YW) + 'px');

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="app-ui.css">
 <link rel="stylesheet" href="web2.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -47,7 +48,6 @@
     <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7ZM12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
     <symbol id="i-cell" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.3-1.3A10.2 10.2 0 0 0 8 .6C5.2.6 2.6 1.7.7 3.5L2 4.8a8.4 8.4 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.5.7-4.7 1.8l1.3 1.3C5.5 6.5 6.7 6 8 6Zm0 3.4-2.1 2 2.1 2 2.1-2Z"/></symbol>
-    <symbol id="i-simple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
     <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14M12 14l-3 7M12 14l3 7"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -73,8 +73,6 @@
 <!-- Preloader: the same one on first load and on every page change. -->
 <div class="loader" aria-hidden="true">
   <div class="loader__mark">
-    <span class="loader__num" data-loader-count>000</span>
-    <span class="loader__num loader__num--fill" data-loader-count>000</span>
     <svg class="loader__logo" viewBox="0 0 1289 267"><use href="#i-logo"/></svg>
   </div>
 </div>
@@ -164,9 +162,6 @@
       </div>
     </div>
 
-    <div class="hero__foot">
-      <span class="hero__note">Previews show sample data. Aztec launches in 2027.</span>
-    </div>
   </section>
 
   <!-- B. ABOUT: who we are, the problem, what we do, then the values dial -->
@@ -174,7 +169,7 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <h2 id="about-title" class="title" data-words>Money apps talk in jargon. We don’t.</h2>
+          <h2 id="about-title" class="title">Money apps talk in jargon. We don’t.</h2>
         </div>
         <p class="head__intro">Aztec is one place for everyday payments, savings and cryptocurrency, made for people starting from zero.</p>
       </div>
@@ -194,29 +189,33 @@
         </article>
       </div>
 
-      <div class="values" data-dial>
-        <div class="values__copy">
-          <h3 class="sub">What guides us</h3>
-          <p>Five values we check every product decision against. Pick one to see what it means for you, or watch the dial turn through them.</p>
-          <div class="values__list" role="radiogroup" aria-label="Aztec values">
-            <button role="radio" aria-checked="true"><span class="v__ic"><svg class="ic"><use href="#i-simple"/></svg></span><span class="v__body"><b>Simplicity</b><small>Less to read, less to tap.</small><span class="v__more"><span><em>In practice</em>One home screen for cash, cards and crypto, with no menus hidden inside menus.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-access"/></svg></span><span class="v__body"><b>Accessibility</b><small>For first-timers and experts alike.</small><span class="v__more"><span><em>In practice</em>Large readable text, full screen-reader support and plain-English help on every screen.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-eye"/></svg></span><span class="v__body"><b>Transparency</b><small>Every cost, shown before you agree.</small><span class="v__more"><span><em>In practice</em>Fees, exchange rates and risk levels appear before you confirm a payment, never after.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-spark"/></svg></span><span class="v__body"><b>Innovation</b><small>New tools, only when they help.</small><span class="v__more"><span><em>In practice</em>Digital assets and spending insights sit beside everyday money, explained like everything else.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-lock"/></svg></span><span class="v__body"><b>Trust</b><small>Safety comes before speed.</small><span class="v__more"><span><em>In practice</em>We launch only once licensing, security reviews and customer protections are in place.</span></span></span></button>
-          </div>
+      <div class="values">
+        <div class="head head--split">
+          <h3 class="title">What guides us.</h3>
+          <p class="head__intro">Five values we check every product decision against, and what each one means in the app.</p>
         </div>
-        <div class="dial coin">
-          <span class="coin__edge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <div class="dial__ring" aria-hidden="true">
-            <svg viewBox="0 0 400 400"><circle class="dial__track" cx="200" cy="200" r="170"/><g data-dial-ticks></g><circle class="dial__arc" cx="200" cy="200" r="170" pathLength="100"/></svg>
-            <span class="dial__knob"><i></i></span>
-          </div>
-          <div class="dial__center" aria-live="polite">
-            <h4 class="dial__name" data-dial-name>Simplicity</h4>
-            <p class="dial__text" data-dial-text>Fewer steps, fewer screens, and nothing on the page that doesn’t need to be there.</p>
-          </div>
-        </div>
+        <ul class="vals" role="list">
+          <li class="val is-on">
+            <svg class="val__art val__art--simplicity" viewBox="0 0 120 120" aria-hidden="true"><g class="b"><circle cx="24" cy="24" r="9"/><circle cx="60" cy="24" r="9"/><circle cx="96" cy="24" r="9"/><circle cx="24" cy="60" r="9"/><circle cx="96" cy="60" r="9"/><circle cx="24" cy="96" r="9"/><circle cx="60" cy="96" r="9"/><circle cx="96" cy="96" r="9"/></g><circle class="a hero-dot" cx="60" cy="60" r="13"/></svg>
+            <div class="val__copy"><h4><button type="button">Simplicity</button></h4><div class="val__more"><div><p class="val__short">Less to read, less to tap.</p><p>One home screen for cash, cards and crypto, with no menus hidden inside menus.</p></div></div></div>
+          </li>
+          <li class="val">
+            <svg class="val__art val__art--accessibility" viewBox="0 0 120 120" aria-hidden="true"><circle class="b halo" cx="60" cy="60" r="50"/><circle class="a" cx="60" cy="33" r="9"/><path class="l arms" d="M32 51c18 6 38 6 56 0"/><path class="l" d="M60 55v18M60 73 48 95M60 73l12 22"/></svg>
+            <div class="val__copy"><h4><button type="button">Accessibility</button></h4><div class="val__more"><div><p class="val__short">For first-timers and experts alike.</p><p>Large readable text, full screen-reader support and plain-English help on every screen.</p></div></div></div>
+          </li>
+          <li class="val">
+            <svg class="val__art val__art--transparency" viewBox="0 0 120 120" aria-hidden="true"><path class="b" d="M8 60c14-24 32-36 52-36s38 12 52 36c-14 24-32 36-52 36S22 84 8 60Z"/><g class="iris"><circle class="a" cx="60" cy="60" r="21"/><circle class="c" cx="67" cy="53" r="6"/></g></svg>
+            <div class="val__copy"><h4><button type="button">Transparency</button></h4><div class="val__more"><div><p class="val__short">Every cost, shown before you agree.</p><p>Fees, exchange rates and risk levels appear before you confirm a payment, never after.</p></div></div></div>
+          </li>
+          <li class="val">
+            <svg class="val__art val__art--innovation" viewBox="0 0 120 120" aria-hidden="true"><g class="b"><rect x="16" y="16" width="40" height="40" rx="8"/><rect x="16" y="64" width="40" height="40" rx="8"/><rect x="64" y="64" width="40" height="40" rx="8"/></g><rect class="a piece" x="64" y="16" width="40" height="40" rx="8"/></svg>
+            <div class="val__copy"><h4><button type="button">Innovation</button></h4><div class="val__more"><div><p class="val__short">New tools, only when they help.</p><p>Digital assets and spending insights sit beside everyday money, explained like everything else.</p></div></div></div>
+          </li>
+          <li class="val">
+            <svg class="val__art val__art--trust" viewBox="0 0 120 120" aria-hidden="true"><path class="s" d="M40 56V40a20 20 0 0 1 40 0v16"/><rect class="b2" x="24" y="52" width="72" height="54" rx="12"/><circle class="c" cx="60" cy="75" r="7"/><path class="lc" d="M60 78v12"/></svg>
+            <div class="val__copy"><h4><button type="button">Trust</button></h4><div class="val__more"><div><p class="val__short">Safety comes before speed.</p><p>We launch only once licensing, security reviews and customer protections are in place.</p></div></div></div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -254,6 +253,7 @@
 
         <div class="build__stage" aria-hidden="true">
           <svg class="build__ring" viewBox="0 0 500 500"><circle class="br-track" cx="250" cy="250" r="230"/><circle class="br-arc" cx="250" cy="250" r="230" pathLength="100"/></svg>
+          <div class="build__nums"><b class="is-on">1</b><b>2</b><b>3</b><b>4</b></div>
           <div class="phone phone--build" data-build-phone>
             <div class="phone__screen">
               <div class="app">
@@ -482,44 +482,10 @@
     </div>
   </section>
 
-  <!-- PEOPLE: who we're designing for (personas, not customers) -->
-  <section class="sec people" aria-labelledby="people-title">
-    <div class="wrap head head--split">
-      <div>
-        <h2 id="people-title" class="title">Who we design for.</h2>
-      </div>
-      <p class="head__intro">Three made-up people we design around. They are not customers.</p>
-    </div>
-    <div class="people__row wrap" tabindex="0" role="group" aria-label="Three people we design for">
-      <article class="person">
-        <img src="media/persona-ferry.webp" alt="A man on an evening ferry looking at his phone, city lights behind him" loading="lazy">
-        <div class="person__body">
-          <span class="person__tag">The commuter</span>
-          <h3>&ldquo;I send money home every month. I just want to know the fee before I tap send.&rdquo;</h3>
-          <p class="person__fix">Aztec shows the total cost and arrival time on the same screen.</p>
-        </div>
-      </article>
-      <article class="person">
-        <img src="media/persona-subway.webp" alt="A woman sitting in a subway station looking at her phone" loading="lazy">
-        <div class="person__body">
-          <span class="person__tag">The curious first-timer</span>
-          <h3>&ldquo;Everyone talks about crypto. Nobody explains it without selling it.&rdquo;</h3>
-          <p class="person__fix">Every asset in Aztec comes with a plain explanation and its risk level.</p>
-        </div>
-      </article>
-      <article class="person">
-        <img src="media/persona-street.webp" alt="A man on a busy city street at night looking at his phone" loading="lazy">
-        <div class="person__body">
-          <span class="person__tag">The busy saver</span>
-          <h3>&ldquo;I don’t need more charts. I need one sentence that tells me how I’m doing.&rdquo;</h3>
-          <p class="person__fix">Insights in Aztec are written as short, clear sentences first.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <!-- LEARN: the five basics guides as a carousel; each opens in the app preview -->
   <section class="sec learn" id="learn" aria-labelledby="learn-title">
+    <div class="learn__pin" data-learn-pin>
+    <div class="learn__stick">
     <div class="wrap">
       <div class="head head--split">
         <div>
@@ -543,10 +509,65 @@
       <a class="guide" href="platform/index.html#learn"><small>Guide 9, 3 min</small><h3>How do I spot a scam?</h3><p>The warning signs, and what to do if something feels off.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
       <a class="guide" href="platform/index.html#learn"><small>Guide 10, 2 min</small><h3>How do I build a safety net?</h3><p>Money set aside for surprises, before anything else.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
     </div>
+    <div class="ruler ruler--guides" aria-hidden="true"><div class="ruler__track" data-guide-ruler></div><span class="ruler__needle"></span></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- PEOPLE: who we're designing for (personas, not customers) -->
+  <section class="sec people" aria-labelledby="people-title">
+    <div class="wrap head head--split">
+      <div>
+        <h2 id="people-title" class="title">Who we design for.</h2>
+      </div>
+      <p class="head__intro">Three made-up people we design around. They are not customers.</p>
+    </div>
+    <div class="people__row wrap" tabindex="0" role="group" aria-label="Three people we design for">
+      <article class="person">
+        <div class="person__body">
+          <span class="person__tag">The commuter</span>
+          <h3>&ldquo;I send money home every month. I just want to know the fee before I tap send.&rdquo;</h3>
+          <p class="person__fix">Aztec shows the total cost and arrival time on the same screen.</p>
+        </div>
+        <div class="ps" aria-hidden="true">
+          <div class="ps__top"><i class="ps__who">M</i><div><b>Maya Chen</b><small>@maya</small></div></div>
+          <p class="ps__big">$200.00</p>
+          <dl><div class="is-key"><dt>Fee</dt><dd>$0.00</dd></div><div><dt>Maya gets</dt><dd>$200.00</dd></div><div><dt>Arrives</dt><dd>In seconds</dd></div></dl>
+          <span class="ps__btn">Send $200.00</span>
+        </div>
+      </article>
+      <article class="person">
+        <div class="person__body">
+          <span class="person__tag">The curious first-timer</span>
+          <h3>&ldquo;Everyone talks about crypto. Nobody explains it without selling it.&rdquo;</h3>
+          <p class="person__fix">Every asset in Aztec comes with a plain explanation and its risk level.</p>
+        </div>
+        <div class="ps" aria-hidden="true">
+          <div class="ps__top"><i class="ps__btc">₿</i><div><b>Bitcoin</b><small>BTC</small></div><span class="ps__risk">High risk</span></div>
+          <svg class="ps__line" viewBox="0 0 300 84" preserveAspectRatio="none"><path class="fill" d="M0 62C22 56 34 70 54 60S86 34 108 40s30 24 52 18 26-34 48-36 32 20 52 12 26-22 40-24V84H0Z"/><path d="M0 62C22 56 34 70 54 60S86 34 108 40s30 24 52 18 26-34 48-36 32 20 52 12 26-22 40-24"/></svg>
+          <p class="ps__k">In plain words</p>
+          <p class="ps__say">Digital money that isn’t issued by a bank or government. Its price can rise or fall sharply in a single day.</p>
+        </div>
+      </article>
+      <article class="person">
+        <div class="person__body">
+          <span class="person__tag">The busy saver</span>
+          <h3>&ldquo;I don’t need more charts. I need one sentence that tells me how I’m doing.&rdquo;</h3>
+          <p class="person__fix">Insights in Aztec are written as short, clear sentences first.</p>
+        </div>
+        <div class="ps" aria-hidden="true">
+          <p class="ps__k">November so far</p>
+          <p class="ps__line2">You spent $136 less than in October.</p>
+          <div class="ps__bars"><i style="--h:70%"><b>Jul</b></i><i style="--h:88%"><b>Aug</b></i><i style="--h:78%"><b>Sep</b></i><i style="--h:100%"><b>Oct</b></i><i class="is-now" style="--h:82%"><b>Nov</b></i></div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- E. 2027 VISION: a ruler that slides to 2027 -->
   <section class="sec vision" id="vision" aria-labelledby="vision-title" data-vision>
+    <div class="vision__pin" data-vision-pin>
+    <div class="vision__stick">
     <div class="wrap head head--split">
       <div>
         <h2 id="vision-title" class="title">Opening in 2027.</h2>
@@ -564,6 +585,8 @@
       <li data-stage="1"><span class="stages__when">Before launch</span><h3>Getting the foundations right</h3><p>Licensing, security reviews and independent testing come first. No shortcuts.</p></li>
       <li data-stage="2"><span class="stages__when">2027</span><h3>Aztec, introduced</h3><p>The first Aztec experience opens to the public, starting with the people who joined early.</p></li>
     </ol>
+    </div>
+    </div>
   </section>
 
   <!-- F. WAITLIST: the form is a card; it turns into your founding member card -->
@@ -723,8 +746,7 @@
         <div><h2>Legal</h2><a href="#privacy">Privacy Policy</a><a href="#terms">Terms and Conditions</a></div>
       </nav>
     </div>
-    <p class="foot__legal">Aztec is in development and does not yet offer any financial service. Product previews use sample data, not real balances or live prices. Nothing on this site is financial advice. Cryptocurrency is volatile and you could lose money. Statistics: World Bank Global Findex Database 2025; S&amp;P Global FinLit Survey (2014).</p>
-    <p class="foot__base">&copy; 2026 Aztec. All rights reserved.</p>
+    <div class="foot__base"><p>&copy; 2026 Aztec. All rights reserved.</p><button type="button" class="foot__up" data-top>Back to top<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
   </div>
 </footer>
 

@@ -42,7 +42,7 @@
   transition: opacity .55s var(--ease), visibility 0s .55s;
 }
 html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; }
-/* while the counter runs, only the navy, the pattern and the counter are on screen;
+/* while the logo builds, only the navy, the pattern and the logo are on screen;
    when it finishes the page fades in on the same background (first load and every page change) */
 .js:has(.loader:not(.is-done)) body > :not(.bgfx, .loader, script) { opacity: 0 !important; }
 .js:has(.loader.is-done) body > :not(.bgfx, .loader, script) { animation: pageIn .6s var(--ease) backwards; }
@@ -56,11 +56,7 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; }
 .loader.is-swap { transition: opacity .3s var(--ease), visibility 0s; }
 .loader__mark { position: relative; display: grid; place-items: center; transition: transform .7s var(--ease), opacity .5s var(--ease); }
 .loader__mark > * { grid-area: 1 / 1; }
-/* the big counter: a faint outline-weight base, and a sky copy that fills from the bottom as it counts */
-.loader__num { font: 600 clamp(60px, 13.6vw, 172px)/.8 var(--display); letter-spacing: -.07em; font-variant-numeric: tabular-nums; color: rgba(160, 200, 255, .07); user-select: none; }
-.loader__num--fill { color: rgba(138, 212, 255, .24); clip-path: inset(calc(100% - var(--p, 0) * 1%) 0 0 0); }
-.loader__logo { position: relative; width: clamp(50px, 6.5vw, 82px); height: auto; }
-.loader.is-run .loader__num { animation: numIn .6s var(--ease) both; }
+.loader__logo { position: relative; width: clamp(132px, 15vw, 216px); height: auto; }
 /* logo build (preloader only): the Z pops in, flips once, then the A and "tec" slide out from behind it */
 .lgo path { transform-box: fill-box; transform-origin: 50% 50%; }
 .loader.is-run .lgo .lg-q { animation: lgZ 1s linear both; }
@@ -79,7 +75,6 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; }
 @keyframes lgTec { from { opacity: 0; transform: translateX(-28%); } }
 @media (prefers-reduced-motion: reduce) { .lgo path { animation: none !important; } }
 .loader.is-done .loader__mark { transform: scale(1.06); opacity: 0; }
-@keyframes numIn { from { opacity: 0; transform: translateY(24px); } }
 
 /* behind every page (website + app): night navy with the woven triangle pattern, just visible (media/pattern-web.png, white lines on transparent) */
 .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--navy); }

@@ -235,7 +235,16 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
   if (saved.hidden) startEl.hidden = true;
   drawStart();
-  $('[data-start-hide]').addEventListener('click', () => { saved.hidden = true; save(); startEl.hidden = true; toast('Getting started is hidden. It’s always in Learn.'); });
+  $('[data-start-hide]').addEventListener('click', () => { saved.hidden = true; save(); fold(startEl); toast('Getting started is hidden. It’s always in Learn.'); });
+
+  /* ── app motion: motion.css holds the rest ── */
+  const SMOOTH = 'cubic-bezier(.32, .72, 0, 1)';
+  const fold = el => {   // a panel you dismiss closes up instead of vanishing
+    if (reduced || !el.animate) { el.hidden = true; return; }
+    el.style.overflow = 'hidden';
+    el.animate([{ height: el.offsetHeight + 'px', opacity: 1 }, { height: 0, paddingBlock: 0, marginBottom: 0, opacity: 0 }], { duration: 320, easing: SMOOTH }).onfinish = () => { el.hidden = true; el.style.overflow = ''; };
+  };
+  const settle = els => { if (!reduced) els.slice(0, 14).forEach((el, i) => el.animate && el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 14, easing: SMOOTH, fill: 'backwards' })); };
 
   /* ── toast ── */
   const toastEl = $('[data-toast]'); let toastT;
@@ -256,6 +265,16 @@
   dlg.addEventListener('close', () => { opener && opener.focus && opener.focus(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   $('[data-close]').addEventListener('click', close);
+  // on a phone, pull the panel down by its top to close it: a short pull or a quick flick is enough
+  const grip = $('.sheet__head', dlg); let pull = null;
+  grip.addEventListener('pointerdown', e => { if (innerWidth >= 720 || pull || e.target.closest('button')) return; pull = { id: e.pointerId, y: e.clientY, t: e.timeStamp, d: 0 }; grip.setPointerCapture(e.pointerId); dlg.style.transition = 'none'; });
+  grip.addEventListener('pointermove', e => { if (!pull || e.pointerId !== pull.id) return; const d = e.clientY - pull.y; pull.d = d > 0 ? d : d / 6; dlg.style.transform = `translateY(${pull.d}px)`; });
+  const drop = e => {
+    if (!pull || e.pointerId !== pull.id) return;
+    const { d, t } = pull; pull = null; void dlg.offsetWidth; dlg.style.transition = dlg.style.transform = '';
+    if (e.type === 'pointerup' && d > 12 && (d > dlg.offsetHeight * .28 || d / (e.timeStamp - t) > .5)) close();
+  };
+  ['pointerup', 'pointercancel'].forEach(k => grip.addEventListener(k, drop));
 
   const sendSheet = (w = 0) => {
     let who = typeof w === 'number' ? w : 0, amt = '25';
@@ -557,7 +576,7 @@
     const g = e.target.closest('[data-guide]'); if (g) return guideSheet(+g.dataset.guide);
     if (e.target.closest('[data-clear]')) { search.value = ''; filterAll(); search.focus(); return; }
     const f = e.target.closest('[data-filter] [data-f]');
-    if (f) { const grp = f.closest('[data-filter]'); filters[grp.dataset.filter] = f.dataset.f; $$('[data-f]', grp).forEach(b => b.setAttribute('aria-pressed', b === f)); return filterAll(); }
+    if (f) { const grp = f.closest('[data-filter]'); filters[grp.dataset.filter] = f.dataset.f; $$('[data-f]', grp).forEach(b => b.setAttribute('aria-pressed', b === f)); filterAll(); return settle($$('[data-q]:not([hidden])', views[grp.dataset.filter])); }
     const a = e.target.closest('[data-asset]'); if (a) { location.hash = 'asset/' + MARKET[+a.dataset.asset].sym.toLowerCase(); return; }
     const to = e.target.closest('[data-send-to]'); if (to) return sendSheet(+to.dataset.sendTo);
     if (e.target.closest('[data-autosave]')) return setAutosave(e.target.closest('[data-autosave]').getAttribute('aria-checked') !== 'true');
@@ -971,13 +990,23 @@
   /* ── router: #dashboard, #wallet, #payments, #explore, #asset/btc, #activity, #insights, #learn, #card, #fees ── */
   const views = Object.fromEntries($$('[data-view]').map(v => [v.dataset.view, v]));
   let current = null;
+  /* one highlight slides between the sidebar links */
+  const side = $('.side'), pill = document.createElement('span');
+  pill.className = 'side__pill is-still'; pill.setAttribute('aria-hidden', 'true'); side.prepend(pill);
+  const placePill = (n, still) => {
+    const a = $(`[data-nav="${n}"]`, side); pill.hidden = !a; if (!a || !a.offsetHeight) return;
+    pill.classList.toggle('is-still', !!still || reduced);
+    pill.style.setProperty('--y', a.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop + 'px');
+    if (still) requestAnimationFrame(() => pill.classList.remove('is-still'));
+  };
+  addEventListener('resize', () => placePill(current === 'asset' ? 'explore' : current, true));
   const show = name => {
     Object.entries(views).forEach(([k, v]) => { v.hidden = k !== name; });
     const navName = name === 'asset' ? 'explore' : name;
     $$('[data-nav]').forEach(a => { const on = a.dataset.nav === navName; a.classList.toggle('is-on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     document.title = (name === 'dashboard' ? 'Dashboard' : views[name].querySelector('h1').textContent) + ' – Aztec preview';
     current = name;
-    placeAll(true);
+    placeAll(true); placePill(navName);
   };
   const ITEMS = '.pf__dial, .pf__legend li, .qa__b, .as__row, .ins__sum, .ins__cats li, .tip, .tbl tbody tr, .start__list li, .gd li, .faq details, .kv > div, .sets .wc__row, .row-btn, .dev li, .docs li, .terms > div, .safe li, .wc__card, .wc__row, .wc__lim, .goal__v, .goal .a-meter, .wb__v, .wb__acts > *, .ex__top, .ex__chart, .out-row > *, .prof__head, .prof__cta, .pr li, .cu li, .bd li, .xp li, .ft li, .wk__b, .io__sum > div, .pm__b, .adc__chart, .ado__v, .cd__card, .lim, .vc__slot > *';
   /* chrome: sidebar, top bar and tab bar items step in once after the first load */
@@ -1000,7 +1029,7 @@
     });
     v.classList.remove('is-entering'); void v.offsetWidth; v.classList.add('is-entering');
   };
-  let curArg = '';
+  let curArg = '', trip = 0, listY = 0;
   const route = (first = false) => {
     const [id, arg = ''] = location.hash.slice(1).split('/');
     const name = views[id] ? id : 'dashboard';
@@ -1008,12 +1037,21 @@
     if (name === current && arg === curArg) return;
     curArg = arg;
     if (dlg.open) close();
-    loader.classList.add('is-swap'); AztecLoader.run();
-    setTimeout(() => {
+    // like an app: no loading screen between pages. The old page steps out, the new one is already there.
+    // Opening an asset slides in from the right; going back slides the other way and returns to your place in the list.
+    const was = current, push = name === 'asset' && was === 'explore' ? 1 : name === 'explore' && was === 'asset' ? -1 : 0, my = ++trip;
+    if (push === 1) listY = scrollY;
+    const swap = () => {
+      if (my !== trip) return;
       if (name === 'asset') drawAsset(arg);
-      show(name); scrollTo(0, 0); $('#main').focus({ preventScroll: true });
-      setTimeout(() => { loader.classList.add('is-done'); loader.classList.remove('is-swap'); enter(views[name]); }, reduced ? 0 : 200);
-    }, AztecLoader.SWAP_MS);
+      show(name); scrollTo({ top: push === -1 ? listY : 0, behavior: 'instant' }); $('#main').focus({ preventScroll: true });
+      const v = views[name]; v.getAnimations().forEach(a => a.cancel());
+      if (push && !reduced && v.animate) { v.classList.remove('is-entering'); v.animate([{ opacity: 0, transform: `translateX(${push * 48}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: SMOOTH }); }
+      else enter(v);
+    };
+    const old = views[was];
+    if (reduced || !old.animate) return swap();
+    old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: push ? `translateX(${push * -24}px)` : 'none' }], { duration: 110, easing: 'ease-out', fill: 'forwards' }).onfinish = e => { swap(); e.target.cancel(); };
   };
   addEventListener('hashchange', () => route());
 

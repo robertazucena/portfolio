@@ -791,7 +791,7 @@ const SPEC = {
   az: { slug: "aztec", dir: "aztec", home: "index.html", kit: {
     hero: { photo: "blue", pos: "50% 50%", small: "46% 50%", alt: "The Aztec website on a laptop, in a deep blue studio" },
     pale: "#E6F1FA",
-    tiles: [["Sky", "#8AD4FF"], ["Night navy", "#0B1C42"], ["Evening blue", "#1F54A6"], ["Lilac", "#B9A8FF"], ["Blue", "#5E8CFF"]],
+    tiles: [["Sky", "#8AD4FF"], ["Night navy", "#0B1C42"], ["Evening blue", "#2560BA"], ["Lilac", "#B9A8FF"], ["Blue", "#5E8CFF"]],
     intro: ["Aztec is a finance brand planned for 2027. It is made for people who find money apps confusing.", "I designed the brand, the website and a working preview of the app, then built all three."],
     shots: [{ bit: "words" }, ["assets/prototype/aztec/media/persona-street.webp", "People on a city street in the evening, in the brand’s navy"], { phone: "phone-insights", alt: "The month’s spending on a phone", pale: 1 }, ["tablet", "The dashboard on a tablet, on a marble table"]],
     story: [
@@ -801,7 +801,7 @@ const SPEC = {
         [["tab-site", "Website"], ["tab-dash", "Dashboard"], ["tab-asset", "Bitcoin"]],
         [["tab-pay", "Payments"], ["tab-card", "Card"], ["tab-ins", "Insights"]]]],
       ["The fee comes first", ["Pick what you want to do and a receipt prints the exact cost. You see it before you confirm, every time."], "pair", [{ bit: "receipt", cap: "The receipt, before you confirm" }, { phone: "phone-fees", alt: "The list of planned fees on a phone", pale: 1, cap: "Every planned fee, on one page" }]],
-      ["Type and colour", ["One clear typeface for everything Aztec explains. Jargon gets a code-style face, so it looks as foreign as it sounds.", "Sky blue always means go. Only the things you can press are glossy, so you know where to tap."], "tiles"],
+      ["Type and colour", ["One clear typeface for everything Aztec explains. Jargon gets a code-style face, so it looks as foreign as it sounds.", "Sky blue always means go. Only the things you can press are glossy, so you know where to tap.", "Panels are see-through, so one woven pattern and one evening sky run behind the website, the phone and the app."], "tiles"],
       ["What changed", ["Explaining a fee or a risk in one plain sentence did more for trust than any illustration. The hardest part was cutting words, not adding them."], "pair", [{ bit: "dial", cap: "All your money, in one dial" }, { phone: "phone-learn", alt: "Ten short guides on a phone", pale: 1, cap: "Ten short guides, for starting from zero" }]]],
     logoAlt: "Aztec", night: 1, css: "core.css app-ui.css platform/platform.css styles.css web2.css",
     fix: ".r u{color:#B8C6DE}[data-in],[data-in-item],[data-reveal]{opacity:1!important;animation:none!important;transform:none!important}.dict__page{transform:none!important;margin:0;border-radius:6px}.tape{width:100%;margin:0}.panel{backdrop-filter:none}.r .a-btn{width:auto;min-width:112px;padding:0 22px}.a-tcard__logo .lg-t{fill:#fff}.calc__thumb{width:calc((100% - 16px)/3)!important}",
