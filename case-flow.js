@@ -170,8 +170,8 @@ g e 5 0 Talk to an|engineer
 n n 0 1 Show the|evidence. Skip|the sales talk`,
       links: "a>b, b>c, c>g Yes, c>d No, d>e, e>f, f>g",
       A: ["One case, before and after", `t 16 25 ON Engineers\nl 170 20 40 1\nl 226 20 40 1\nc 402 8 62 26 Contact\nv 0 42 480 42\nh 16 74 Cable termination, 22 kV\nb 16 88 216 124\nz M26 150C50 110 70 180 96 150S140 176 160 134 200 180 222 146\nz M26 176C60 150 90 200 120 176S180 196 222 172\nt 16 234 Before: abnormal\nb 248 88 216 124\nz M258 182Q360 176 454 182\nz M258 188Q360 184 454 188\nt 248 234 After: quiet\nv 16 252 464 252\nl 16 270 420 2`],
-      B: ["Field cases", `t 14 30 Field cases\nk 14 44 40 26 All\nc 60 44 62 26 Cables\nc 128 44 58 26 Gear\nb 14 84 172 168\np 24 94 152 84\nc 92 100 78 24 Critical\nt 26 202 Cable lug, 22 kV\nl 26 218 140 2\nb 14 264 172 136\np 24 274 152 84\nc 78 280 92 24 Preventive\nl 26 376 140 2`],
-      notes: ["Same scale on both charts, or it proves nothing", "Found, fixed, measured again. Always in that order", "Tag how serious it was"]
+      B: ["Field cases", `t 14 30 Field cases\nk 14 44 40 26 All\nc 60 44 62 26 Cables\nc 128 44 58 26 Gear\np 14 84 172 92\nt 14 196 Cable lug, 22 kV\nt 14 216 Fixed the next day\nl 14 230 130 1\np 14 250 172 92\nt 14 362 Transformer\nt 14 382 Fixed on site`],
+      notes: ["Same scale on both charts, or it proves nothing", "Found, fixed, measured again. Always in that order", "Show the fault itself, then say how it ended"]
     },
     "oracle-autonomous-db": {
       say: "One claim at a time. People move on when they are ready, not when the page scrolls.",

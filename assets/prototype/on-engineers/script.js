@@ -10,7 +10,8 @@
 })();
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var firstVisit = !sessionStorage.getItem('oe_visited');
+  var seen = document.documentElement.classList.contains('seen');
+  try { sessionStorage.setItem('oe_visited','1'); } catch(e){}
 
   /* ---------- preloader ---------- */
   var pl = document.getElementById('preloader');
@@ -24,7 +25,7 @@
     setTimeout(function(){ pl.style.display='none'; }, 780);
   }
   if(pl){
-    if(!reduced){
+    if(!reduced && !seen){ /* the loader shows once, on arrival */
       var count = pl.querySelector('.pl-count b');
       var bar = pl.querySelector('.pl-bar i');
       var n = 0;
@@ -65,65 +66,31 @@
   /* ---------- page wipe transition ---------- */
   var wipe = document.getElementById('pagewipe');
   if(wipe){
-    if(!firstVisit || sessionStorage.getItem('oe_wiping')){
-      wipe.classList.add('enter');
+    if(sessionStorage.getItem('oe_wiping')){
       requestAnimationFrame(function(){
         requestAnimationFrame(function(){
-          wipe.classList.remove('enter');
+          document.documentElement.classList.remove('wiping');
           wipe.classList.add('leave');
         });
       });
       sessionStorage.removeItem('oe_wiping');
     }
-    document.querySelectorAll('a[href$=".html"]').forEach(function(a){
+    document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function(a){
       var href = a.getAttribute('href');
       if(!href || href.indexOf('http') === 0 || a.target === '_blank') return;
       a.addEventListener('click', function(e){
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; /* new tab still works */
         e.preventDefault();
-        sessionStorage.setItem('oe_visited','1');
         sessionStorage.setItem('oe_wiping','1');
         wipe.classList.remove('leave');
         wipe.classList.add('enter');
-        setTimeout(function(){ window.location.href = href; }, 620);
+        setTimeout(function(){ window.location.href = href; }, reduced ? 0 : 420);
       });
     });
   }
 
-  /* ---------- custom cursor: diagnostic targeting reticle ---------- */
-  var cur = document.getElementById('cur'), ring = document.getElementById('curring'), label = document.getElementById('curlabel');
-  if(cur && ring && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var mx=0,my=0,rx=0,ry=0;
-    window.addEventListener('mousemove', function(e){
-      mx=e.clientX; my=e.clientY;
-      cur.style.left=mx+'px'; cur.style.top=my+'px';
-      if(label){ label.style.left=mx+'px'; label.style.top=my+'px'; }
-    });
-    function loop(){ rx += (mx-rx)*0.24; ry += (my-ry)*0.24; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); }
-    loop();
-    document.querySelectorAll('a,button,.xrow,.cf').forEach(function(el){
-      el.addEventListener('mouseenter', function(){
-        ring.classList.add('hovered');
-        cur.classList.add('hovered');
-        if(label){
-          var txt = (el.textContent||'').trim().replace(/\s+/g,' ');
-          if(txt.length > 28) txt = txt.slice(0,26)+'\u2026';
-          label.textContent = txt ? ('\u2192 ' + txt.toUpperCase()) : 'READY TO TURN';
-          label.classList.add('show');
-        }
-      });
-      el.addEventListener('mouseleave', function(){
-        ring.classList.remove('hovered');
-        cur.classList.remove('hovered');
-        if(label) label.classList.remove('show');
-      });
-      el.addEventListener('click', function(){
-        ring.classList.remove('clank');
-        void ring.offsetWidth; /* restart the animation on repeat clicks */
-        ring.classList.add('clank');
-        setTimeout(function(){ ring.classList.remove('clank'); }, 420);
-      });
-    });
-  }
+  /* Back button: the page can return with the cover still down */
+  window.addEventListener('pageshow', function(e){ if(e.persisted && wipe){ wipe.classList.remove('enter'); wipe.classList.add('leave'); sessionStorage.removeItem('oe_wiping'); } });
 
   /* ---------- mobile nav: hamburger + slide-in menu ---------- */
   var navburger = document.getElementById('navburger');
@@ -185,37 +152,16 @@
   document.querySelectorAll('.reveal, .reveal-scale').forEach(function(el){ io.observe(el); });
   if(!pl || pl.style.display === 'none'){ runEntrance(); }
 
-  /* ---------- expertise row image peek ---------- */
-  var peek = document.getElementById('xpeek');
-  var xlist = document.querySelector('.xlist');
-  if(peek && xlist && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    xlist.querySelectorAll('.xrow').forEach(function(row){
-      row.addEventListener('mouseenter', function(){
-        var src = row.getAttribute('data-img');
-        if(src){ peek.querySelector('img').src = src; peek.classList.add('show'); }
-      });
-      row.addEventListener('mouseleave', function(){ peek.classList.remove('show'); });
+  /* ---------- case filter (Case studies, and the grid on ASA services) ---------- */
+  var chips = document.querySelectorAll('.chip-filter .cf');
+  var cards = document.querySelectorAll('.case-grid .case-card, .proj-grid .proj-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', c === chip); });
+      var key = chip.getAttribute('data-filter');
+      cards.forEach(function(card){ card.classList.toggle('hide', key !== 'all' && card.getAttribute('data-cat') !== key); });
     });
-    xlist.addEventListener('mousemove', function(e){ peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; });
-  }
-
-  /* ---------- case study chip filter ---------- */
-  var caseGrid = document.querySelector('.case-grid');
-  if(caseGrid){
-    var caseChips = document.querySelectorAll('.chip-filter .cf');
-    var caseCards = caseGrid.querySelectorAll('.case-card');
-    caseChips.forEach(function(chip){
-      chip.addEventListener('click', function(){
-        caseChips.forEach(function(c){ c.classList.remove('active'); });
-        chip.classList.add('active');
-        var key = chip.getAttribute('data-filter') || 'all';
-        caseCards.forEach(function(card){
-          var show = key === 'all' || card.getAttribute('data-cat') === key;
-          card.classList.toggle('hide', !show);
-        });
-      });
-    });
-  }
+  });
 
   /* ---------- ASA video gallery: click a technique, swap the video ---------- */
   var vgList = document.getElementById('vgList');
@@ -223,11 +169,11 @@
     var vgVideo = document.getElementById('vgVideo');
     var vgSource = document.getElementById('vgSource');
     vgList.querySelectorAll('.vg-row').forEach(function(row){
+      row.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); row.click(); } });
       row.addEventListener('click', function(){
         var src = row.getAttribute('data-video');
         if(!src || !vgVideo || !vgSource) return;
-        vgList.querySelectorAll('.vg-row').forEach(function(r){ r.classList.remove('active'); });
-        row.classList.add('active');
+        vgList.querySelectorAll('.vg-row').forEach(function(r){ r.classList.toggle('active', r === row); r.setAttribute('aria-pressed', r === row); });
         if(vgSource.getAttribute('src') !== src){
           vgSource.setAttribute('src', src);
           vgVideo.load();
