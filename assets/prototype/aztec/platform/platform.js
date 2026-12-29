@@ -171,12 +171,14 @@
     li.innerHTML = `<i style="background:${p.color}"></i><span><b>${p.name}</b><small>${p.plain}</small></span><span class="pf__amt"><b>${money(p.value)}</b><small>${Math.round(pct)}%</small></span>`;
     legend.append(li);
   });
-  const focusPart = id => { pf.dataset.focus = id || ''; $$('li', legend).forEach(li => li.classList.toggle('is-dim', !!id && li.dataset.part !== id)); };
+  const share = id => { const p = SAMPLE.parts.find(x => x.id === id) || SAMPLE.parts[0]; $('[data-pf-pct]').textContent = Math.round(p.value / TOTAL * 100) + '%'; $('[data-pf-name]').textContent = p.name; };
+  share();
+  const focusPart = id => { share(id); pf.dataset.focus = id || ''; $$('li', legend).forEach(li => li.classList.toggle('is-dim', !!id && li.dataset.part !== id)); };
   $$('li', legend).forEach(li => {
     ['pointerenter', 'focus'].forEach(t => li.addEventListener(t, () => focusPart(li.dataset.part)));
     ['pointerleave', 'blur'].forEach(t => li.addEventListener(t, () => focusPart(null)));
   });
-  $('[data-pf-total]').textContent = money(TOTAL);
+  { const [whole, cents] = money(TOTAL).split('.'); $('[data-pf-total]').innerHTML = `${whole}<span>.${cents}</span>`; }
 
   /* ── digital assets ── */
   $('[data-assets]').innerHTML = SAMPLE.assets.map((a, k) => `
@@ -1008,7 +1010,7 @@
     current = name;
     placeAll(true); placePill(navName);
   };
-  const ITEMS = '.pf__dial, .pf__legend li, .qa__b, .as__row, .ins__sum, .ins__cats li, .tip, .tbl tbody tr, .start__list li, .gd li, .faq details, .kv > div, .sets .wc__row, .row-btn, .dev li, .docs li, .terms > div, .safe li, .wc__card, .wc__row, .wc__lim, .goal__v, .goal .a-meter, .wb__v, .wb__acts > *, .ex__top, .ex__chart, .out-row > *, .prof__head, .prof__cta, .pr li, .cu li, .bd li, .xp li, .ft li, .wk__b, .io__sum > div, .pm__b, .adc__chart, .ado__v, .cd__card, .lim, .vc__slot > *';
+  const ITEMS = '.pf__lead > *, .pf__dial, .pf__legend li, .qa__b, .as__row, .ins__sum, .ins__cats li, .tip, .tbl tbody tr, .start__list li, .gd li, .faq details, .kv > div, .sets .wc__row, .row-btn, .dev li, .docs li, .terms > div, .safe li, .wc__card, .wc__row, .wc__lim, .goal__v, .goal .a-meter, .wb__v, .wb__acts > *, .ex__top, .ex__chart, .out-row > *, .prof__head, .prof__cta, .pr li, .cu li, .bd li, .xp li, .ft li, .wk__b, .io__sum > div, .pm__b, .adc__chart, .ado__v, .cd__card, .lim, .vc__slot > *';
   /* chrome: sidebar, top bar and tab bar items step in once after the first load */
   $$('.side__logo, .side__nav a, .side__foot > *, .top > *, .tabs a').forEach((el, i, all) => {
     el.setAttribute('data-chrome', '');

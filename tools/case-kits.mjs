@@ -810,7 +810,7 @@ const SPEC = {
     font: "Familjen+Grotesk:wght@400;500;600;700&family=Sometype+Mono:wght@400;500;600", family: "Familjen Grotesk", main: "#0B1C42", deep: "#10264F", tint: "#E6F1FA", chip: [".seg button", ""],
     stats: [["12", "Pages in the app preview, each with working controls"], ["8", "Money terms put into plain English"], ["0", "Surprise fees: every cost is shown before you confirm"]],
     book: [0, 2, 1, 4, [3, 12], [5, 12]],
-    brand: ["Navy, one sky blue, and a Z that catches the light.", "assets/prototype/aztec/media/logo.svg", ["bg:assets/prototype/aztec/media/persona-ferry.webp", "bg:assets/prototype/aztec/media/persona-subway.webp"]],
+    brand: ["Navy, one sky blue, and a Z that catches the light.", "assets/prototype/aztec/media/logo.svg", ["bg:assets/case/aztec-cards.webp", "bg:assets/case/aztec-cards.webp"]],
     system: "Sky blue always means go. Everything else stays calm and navy.",
     typeNote: "Familjen Grotesk for everything, from amounts to explanations. Jargon is set in a code-style face, so it looks as foreign as it sounds.", spaceNote: "Even steps, so numbers never crowd each other.", cornerNote: "Panels and buttons share one small corner. Only cards, coins and switches keep their real shape.", iconNote: "Simple outlines on a 24px grid, each with a word beside it.",
     whole: ["d5", "Card"] },

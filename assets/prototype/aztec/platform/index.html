@@ -119,13 +119,14 @@
         <div class="grid">
           <!-- the turn: portfolio dial -->
           <section class="pf" aria-labelledby="pf-title">
-            <div class="pf__dial" data-pf>
-              <svg viewBox="0 0 320 320" aria-hidden="true"><g data-pf-ticks></g><g data-pf-arcs></g></svg>
-              <div class="pf__c">
-                <h2 id="pf-title" class="pf__k">Total value</h2>
-                <strong class="pf__v" data-pf-total>$4,280.50</strong>
-                <span class="a-badge" data-pf-delta>+$42.10 this week</span>
-              </div>
+            <div class="pf__lead">
+              <h2 id="pf-title" class="pf__k">Total value</h2>
+              <strong class="pf__v" data-pf-total>$4,280.50</strong>
+              <span class="a-badge" data-pf-delta>+$42.10 this week</span>
+            </div>
+            <div class="pf__dial" data-pf aria-hidden="true">
+              <svg viewBox="0 0 320 320"><g data-pf-ticks></g><g data-pf-arcs></g></svg>
+              <div class="pf__c"><b data-pf-pct></b><small data-pf-name></small></div>
             </div>
             <ul class="pf__legend" data-pf-legend></ul>
           </section>
