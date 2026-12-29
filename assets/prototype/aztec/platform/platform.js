@@ -19,7 +19,7 @@
       { id: 'savings', name: 'Savings', value: 919.00, color: '#5E8CFF', plain: 'Money you’ve set aside for later.' }
     ],
     assets: [
-      { sym: 'BTC', name: 'Bitcoin', glyph: '₿', cls: 'btc', amount: '0.0097 BTC', value: 620.00, price: 64210.40, week: 2.4, risk: 'High',
+      { sym: 'BTC', name: 'Bitcoin', glyph: '₿', cls: 'btc', amount: '0.00966 BTC', value: 620.00, price: 64210.40, week: 2.4, risk: 'High',
         plain: 'Digital money that isn’t issued by a bank or government. You can own a small part of one.',
         wrong: 'Its price can rise or fall sharply in a single day. Only put in what you could afford to lose.' },
       { sym: 'ETH', name: 'Ethereum', glyph: 'Ξ', cls: 'eth', amount: '0.12 ETH', value: 310.40, price: 2586.70, week: -1.8, risk: 'High',
@@ -741,7 +741,7 @@
       { in: false, who: 'Jon Park', i: 'J', amt: 30.00, note: 'Concert tickets', when: '2 days ago', state: 'open' }
     ],
     repeat: [
-      { id: 'rent', what: 'Rent to Harbour Homes', icon: 'i-home', cls: 'd', amt: 950.00, every: 'Monthly on the 1st', day: 1, on: true },
+      { id: 'rent', what: 'Rent to Harbour Homes', icon: 'i-home', cls: 'd', amt: 450.00, every: 'Monthly on the 1st', day: 1, on: true },
       { id: 'save', what: 'Rainy day fund', icon: 'i-star', cls: 'c', amt: 50.00, every: 'Every Friday', weekly: 5, on: true },
       { id: 'power', what: 'City Power', icon: 'i-bank', cls: 'b', amt: 88.00, every: 'Monthly on the 12th. The amount can change', day: 12, on: true },
       { id: 'phone', what: 'Cell Mobile', icon: 'i-cell', cls: 'a', amt: 35.00, every: 'Monthly on the 18th', day: 18, on: true }

@@ -12,7 +12,7 @@
   --ice: #EAF3FF;
 
   --text: #EAF1FF;
-  --muted: #9EB0CC;
+  --muted: #B3C2DB;
   --faint: rgba(234, 241, 255, .5);
   --line: rgba(160, 200, 255, .12);
   --line-strong: rgba(160, 200, 255, .24);
@@ -21,9 +21,9 @@
   --on-sky: #06142E;
   --glow: rgba(138, 212, 255, .5);
 
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Sora", "Manrope", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Familjen Grotesk", system-ui, sans-serif;
+  --mono: "Sometype Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --wrap: 1280px;
   --pad: clamp(20px, 4vw, 48px);
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -38,11 +38,11 @@
 /* ── preloader ────────────────────────────────────────── */
 .loader {
   position: fixed; inset: 0; z-index: 250; display: grid; place-items: center; pointer-events: none;
-  background: transparent;   /* the prism + pattern (.bgfx) show through, so load and page read as one */
+  background: transparent;   /* the navy and pattern (.bgfx) show through, so load and page read as one */
   transition: opacity .55s var(--ease), visibility 0s .55s;
 }
 html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; }
-/* while the counter runs, only the prism, the pattern and the counter are on screen;
+/* while the counter runs, only the navy, the pattern and the counter are on screen;
    when it finishes the page fades in on the same background (first load and every page change) */
 .js:has(.loader:not(.is-done)) body > :not(.bgfx, .loader, script) { opacity: 0 !important; }
 .js:has(.loader.is-done) body > :not(.bgfx, .loader, script) { animation: pageIn .6s var(--ease) backwards; }
@@ -81,18 +81,6 @@ html:not(.js) .loader, .loader.is-done { opacity: 0; visibility: hidden; }
 .loader.is-done .loader__mark { transform: scale(1.06); opacity: 0; }
 @keyframes numIn { from { opacity: 0; transform: translateY(24px); } }
 
-/* the prism: a fixed layer behind every page (website + platform); CSS mesh until (or instead of) WebGL */
-.bgfx {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(45% 55% at 75% 40%, rgba(138, 212, 255, .35), transparent 70%),
-    radial-gradient(40% 50% at 90% 75%, rgba(40, 100, 230, .5), transparent 70%),
-    radial-gradient(55% 60% at 55% 15%, rgba(28, 77, 210, .4), transparent 70%),
-    radial-gradient(60% 60% at 15% 85%, rgba(14, 33, 82, .9), transparent 70%),
-    var(--navy);
-}
-.bgfx canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s var(--ease); }
-.bgfx canvas.is-live { opacity: 1; }
-/* a faint woven triangle pattern over the prism (media/pattern-web.png, white lines on transparent);
-   soft-light keeps it near invisible on dark navy and lets it surface only where the bands are lit */
-.bgfx::after { content: ""; position: absolute; inset: 0; background: url(media/pattern-web.png) 0 0 / 400px 400px repeat; mix-blend-mode: soft-light; opacity: .16; }
+/* behind every page (website + app): night navy with the woven triangle pattern, just visible (media/pattern-web.png, white lines on transparent) */
+.bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--navy); }
+.bgfx::after { content: ""; position: absolute; inset: 0; background: url(media/pattern-web.png) 0 0 / 400px 400px repeat; opacity: .035; }

@@ -1,0 +1,60 @@
+/* Aztec's finish, shared by the website and the app (December 2026): dark, with the good parts of Web 2.0.
+   A lighter navy, one straight evening-sky fade that stays put while you scroll, gloss only on things you press, a starburst and a reflection. */
+:root {
+  --navy: #0B1C42; --navy-2: #10264F; --navy-3: #1A3A78; --muted: #CAD7EC; --faint: #CAD7EC;
+  --line: rgba(160, 200, 255, .17); --line-strong: rgba(160, 200, 255, .32);
+  --evening: linear-gradient(#1F54A6, #16407F 45%, #0B1C42);
+  --panel: linear-gradient(#17326A, #122956);
+  --gloss: linear-gradient(#C4EAFF, #8AD4FF 50%, #6CC3F6 50%, #97DAFF); --gloss-hi: linear-gradient(#E0F4FF, #ABE1FF 50%, #8CD3FB 50%, #B5E5FF);
+  --gloss-2: linear-gradient(#2C4F92, #1F3D78 50%, #193469 50%, #23437F); --gloss-2-hi: linear-gradient(#3860AC, #284B8F 50%, #21417E 50%, #2D5296);
+}
+html { background: var(--navy); }
+
+/* the evening sky: pinned to the window, so it stays put behind every section and every app page */
+.bgfx { inset: 0 0 auto; height: 100vh; height: 100lvh; background: var(--evening); }
+.bgfx::after { display: none; }
+.nav.is-solid { background: var(--evening) 0 0 / 100% 100vh no-repeat; }
+
+/* the phone screens are the same app, so they get the same sky, panels and gloss */
+.app { --a-bg: #0B1C42; --a-surface: #17326A; --a-surface-2: #23437F; --a-line: rgba(160, 200, 255, .2); --a-muted: #CAD7EC; background: var(--evening); }
+.phone__screen { background: #0B1C42; }
+.app .a-card { background: var(--panel); border-color: #2C4C88; box-shadow: inset 0 1px 0 rgba(200, 228, 255, .16); }
+.app .a-tabs { background: linear-gradient(#1D4482, #15366C); }
+.app .a-btn:not(.a-btn--ghost), .app .a-actions:not(.a-actions--3) span:first-child i { background: var(--gloss); color: #06224A; }
+.app .a-btn--ghost, .app .a-pill:not(.a-pill--note), .app .a-iconbtn:not(.a-iconbtn--clear), .app .a-actions--3 i, .app .a-actions span:not(:first-child) i { background: var(--gloss-2); }
+
+/* gloss belongs to things you press */
+.btn--sky, .calc__thumb, .seg__thumb, .tq .a-btn:not(.a-btn--ghost), .tq .a-pill--sky { background: var(--gloss); border: 1px solid #C4EAFF; border-color: #C4EAFF #5CB4E8 #4AA3DA; color: #06224A; }
+.btn--sky:hover, .tq .a-btn:not(.a-btn--ghost):hover, .tq .a-pill--sky:hover { background: var(--gloss-hi); }
+.btn--glass, .btn--ghost, .pill-btn, .tq .a-btn--ghost, .tq .a-pill:not(.a-pill--sky, .a-pill--note), .tq .a-iconbtn { background: var(--gloss-2); border: 1px solid #4A70B5; border-color: #5B82C8 #3B60A4 #30528F; color: #fff; }
+.btn--glass:hover, .btn--ghost:hover, .pill-btn:hover, .tq .a-btn--ghost:hover, .tq .a-pill:not(.a-pill--sky, .a-pill--note):hover, .tq .a-iconbtn:hover { background: var(--gloss-2-hi); border-color: #8AD4FF; }
+.pill-btn--warn { color: #FFD3A0; border-color: #C08A52; }
+
+/* panels: one step lighter than the page, lit from the top edge */
+.bx, .calc, .guide, .next__card, .form, .stages li, .tq .panel, .tq .pf, .tq .qa__b, .tq .tip--panel { background: var(--panel); border-color: #2C4C88; box-shadow: inset 0 1px 0 rgba(200, 228, 255, .16); }
+.stages li.is-on { background: linear-gradient(#1F4A92, #183A75); border-color: #8AD4FF; }
+.tq { --glass: #142C5C; --glass-line: rgba(160, 200, 255, .2); --a-surface: #17326A; --a-line: rgba(160, 200, 255, .18); --a-muted: #CAD7EC; }
+
+/* the starburst */
+.yearcard { overflow: visible; display: grid; place-items: center; width: 74px; height: 74px; padding: 0; border-radius: 0; font-weight: 700; font-size: 18px; color: #3B2500; transform: rotate(-10deg); box-shadow: none;
+  background: linear-gradient(#FFE27A, #FFC21F); clip-path: polygon(50% 0, 58% 11%, 69% 4%, 73% 17%, 86% 14%, 85% 28%, 97% 31%, 90% 42%, 100% 50%, 90% 58%, 97% 69%, 85% 72%, 86% 86%, 73% 83%, 69% 96%, 58% 89%, 50% 100%, 42% 89%, 31% 96%, 27% 83%, 14% 86%, 15% 72%, 3% 69%, 10% 58%, 0 50%, 10% 42%, 3% 31%, 15% 28%, 14% 14%, 27% 17%, 31% 4%, 42% 11%); }
+.kicker, .hero__desc, .nav__links a { color: #EAF1FF; }
+.turn__ticks line { stroke: rgba(220, 238, 255, .4); } .turn__ticks line.is-major { stroke: rgba(220, 238, 255, .8); }
+.hero__foot { justify-content: flex-start; border: 0; position: relative; z-index: 1; color: #DCE7F8; }
+.phone { box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+@media (min-width: 1101px) { .phone--hero { transform: rotateY(var(--ry, -12deg)) rotateX(var(--rx, 4deg)); -webkit-box-reflect: below 6px linear-gradient(transparent 82%, rgba(255, 255, 255, .26)); } }
+
+/* the dictionary is a paper book with a yellow marker */
+.dict__page { background: #FFFDF4; box-shadow: -10px 0 0 -4px #E9E3CC, -18px 0 0 -8px #CFC6A6, 0 24px 40px -28px rgba(0, 0, 0, .7); }
+.dict__tabs button { background: #24457F; color: #EAF1FF; } .dict__tabs button[aria-pressed="true"] { background: #FFE27A; color: #06142E; }
+
+/* the app's bars */
+.tq .top { background: linear-gradient(#2458A8, #1A458A 50%, #163C7B 50%, #1B4788); border-bottom: 1px solid #0B1C42; box-shadow: inset 0 1px 0 rgba(200, 228, 255, .3); }
+.tq .side { background: #0F2450; }
+.tq .tabs.a-tabs { background: linear-gradient(#1D4482, #15366C); }
+
+/* the logo reads its colours from where it sits: dark letters on the sky-blue card */
+.lg-t { fill: var(--logo-t, #fff); } .lg-q { fill: var(--logo-q, #8AD4FF); }
+.a-tcard:not(.a-tcard--navy, .a-tcard--virt), .mini-card, .member { --logo-t: #06224A; --logo-q: #1565B8; }
+.a-tabs span:not(.is-on) { color: #CAD7EC; }
+::placeholder { color: #CAD7EC !important; opacity: 1; }

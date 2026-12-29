@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aztec | Money, Made Simple.</title>
-<meta name="description" content="Aztec is a new way to experience digital finance. From digital payments to cryptocurrency, we're making financial technology easier to understand, access and use. Join the waitlist for 2027.">
-<meta name="theme-color" content="#050C1F">
+<meta name="description" content="Aztec is one app for cash, cards and crypto that shows the fee and the risk in plain English before you tap. Join the waitlist for 2027.">
+<meta name="theme-color" content="#1F54A6">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Sometype+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="core.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="app-ui.css">
+<link rel="stylesheet" href="web2.css">
 </head>
 <body>
 
@@ -64,8 +65,8 @@
   </defs>
 </svg>
 
-<!-- The prism: one moving mesh behind every page (mesh.js) -->
-<div class="bgfx" aria-hidden="true"><canvas data-mesh></canvas></div>
+<!-- plain navy with the woven pattern, behind every page (core.css) -->
+<div class="bgfx" aria-hidden="true"></div>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -82,7 +83,7 @@
   <a class="nav__logo" href="#home" aria-label="Aztec home"><svg viewBox="0 0 1289 267" aria-hidden="true"><use href="#i-logo"/></svg></a>
   <nav class="nav__links" aria-label="Main">
     <a href="#about">About</a>
-    <a href="#products">What we're building</a>
+    <a href="#products">What we’re building</a>
     <a href="#security">Security</a>
     <a href="#fees">Fees</a>
     <a href="#vision">2027</a>
@@ -96,15 +97,15 @@
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
-    <a href="#about"><small>01</small>About</a>
-    <a href="#products"><small>02</small>What we're building</a>
-    <a href="#security"><small>03</small>Security</a>
-    <a href="#why"><small>04</small>Why Aztec</a>
-    <a href="#fees"><small>05</small>Fees</a>
-    <a href="#learn"><small>06</small>Learn</a>
-    <a href="#vision"><small>07</small>2027</a>
-    <a href="#waitlist"><small>08</small>Join the waitlist</a>
-    <a href="platform/index.html"><small>09</small>Preview the app</a>
+    <a href="#about">About</a>
+    <a href="#products">What we’re building</a>
+    <a href="#security">Security</a>
+    <a href="#why">Why Aztec</a>
+    <a href="#fees">Fees</a>
+    <a href="#learn">Learn</a>
+    <a href="#vision">2027</a>
+    <a href="#waitlist">Join the waitlist</a>
+    <a href="platform/index.html">Preview the app</a>
   </nav>
 </div>
 
@@ -113,19 +114,18 @@
 <!-- ═════════════════════════ HOME ═════════════════════════ -->
 <div class="view" data-view="home">
 
-  <!-- A. HERO: the turn ring and the app, over the page-wide prism -->
+  <!-- A. HERO: the turn ring and the app -->
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="hero__inner">
       <div class="hero__copy">
         <p class="kicker">Introducing Aztec <span class="yearcard">2027</span></p>
         <h1 id="hero-title" class="hero__title"><span class="line"><span>Money,</span></span><span class="line"><span>Made Simple.</span></span></h1>
-        <p class="hero__sub">A new way to experience digital finance.</p>
-        <p class="hero__desc">From digital payments to cryptocurrency, we're making financial technology easier to understand, access, and use.</p>
+        <p class="hero__sub">One app for cash, cards and crypto.</p>
+        <p class="hero__desc">Aztec shows the fee and the risk in plain English before you tap.</p>
         <div class="hero__ctas">
           <a class="btn btn--sky" href="#about">Discover Aztec <svg class="ic"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--glass" href="#waitlist">Join the Waitlist</a>
+          <a class="btn btn--glass" href="#waitlist">Join the waitlist</a>
         </div>
       </div>
 
@@ -161,14 +161,10 @@
             </div>
           </div>
         </div>
-
-        <div class="chip chip--a" aria-hidden="true"><span class="chip__ic"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Sent to Maya</b><small>$25.00 &middot; arrives today</small></span></div>
-        <div class="chip chip--b" aria-hidden="true"><span class="chip__ic chip__ic--ghost"><svg class="ic"><use href="#i-info"/></svg></span><span><b>Network fee, explained</b><small>The small cost to process it</small></span></div>
       </div>
     </div>
 
     <div class="hero__foot">
-      <span class="scrollcue" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 13v14M14 21l6 6 6-6"/></svg>Scroll to turn</span>
       <span class="hero__note">Previews show sample data. Aztec launches in 2027.</span>
     </div>
   </section>
@@ -178,25 +174,21 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="label"><span>01</span>About Aztec</p>
-          <h2 id="about-title" class="title" data-words>Making digital finance accessible to everyone.</h2>
+          <h2 id="about-title" class="title" data-words>Money apps talk in jargon. We don’t.</h2>
         </div>
-        <p class="head__intro">Aztec is a new digital finance company. We're building one simple place to manage, access and understand your money, from everyday payments to cryptocurrency.</p>
+        <p class="head__intro">Aztec is one place for everyday payments, savings and cryptocurrency, made for people starting from zero.</p>
       </div>
 
       <div class="story">
         <article class="story__item">
-          <span class="story__k">The problem</span>
-          <h3 class="sub">Money moved online. The tools didn't get easier.</h3>
+          <h3 class="sub">Money moved online. The tools didn’t get easier.</h3>
           <p>Banking apps are crowded, crypto apps speak in jargon, and fees, networks and risks are rarely explained in plain words.</p>
         </article>
         <article class="story__item">
-          <span class="story__k">What it costs people</span>
           <h3 class="sub">Some stay away. Others jump in blind.</h3>
-          <p>Without clear information, people either miss out on useful tools or sign up for things they don't fully understand.</p>
+          <p>Without clear information, people either miss out on useful tools or sign up for things they don’t fully understand.</p>
         </article>
         <article class="story__item">
-          <span class="story__k">What Aztec does</span>
           <h3 class="sub">Products that explain themselves.</h3>
           <p>Clear words, honest numbers, and every cost and risk shown before we ask you to do anything.</p>
         </article>
@@ -207,11 +199,11 @@
           <h3 class="sub">What guides us</h3>
           <p>Five values we check every product decision against. Pick one to see what it means for you, or watch the dial turn through them.</p>
           <div class="values__list" role="radiogroup" aria-label="Aztec values">
-            <button role="radio" aria-checked="true"><span class="v__n">01</span><span class="v__ic"><svg class="ic"><use href="#i-simple"/></svg></span><span class="v__body"><b>Simplicity</b><small>Less to read, less to tap.</small><span class="v__more"><span><em>In practice</em>One home screen for cash, cards and crypto, with no menus hidden inside menus.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__n">02</span><span class="v__ic"><svg class="ic"><use href="#i-access"/></svg></span><span class="v__body"><b>Accessibility</b><small>For first-timers and experts alike.</small><span class="v__more"><span><em>In practice</em>Large readable text, full screen-reader support and plain-English help on every screen.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__n">03</span><span class="v__ic"><svg class="ic"><use href="#i-eye"/></svg></span><span class="v__body"><b>Transparency</b><small>Every cost, shown before you agree.</small><span class="v__more"><span><em>In practice</em>Fees, exchange rates and risk levels appear before you confirm a payment, never after.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__n">04</span><span class="v__ic"><svg class="ic"><use href="#i-spark"/></svg></span><span class="v__body"><b>Innovation</b><small>New tools, only when they help.</small><span class="v__more"><span><em>In practice</em>Digital assets and spending insights sit beside everyday money, explained like everything else.</span></span></span></button>
-            <button role="radio" aria-checked="false"><span class="v__n">05</span><span class="v__ic"><svg class="ic"><use href="#i-lock"/></svg></span><span class="v__body"><b>Trust</b><small>Safety comes before speed.</small><span class="v__more"><span><em>In practice</em>We launch only once licensing, security reviews and customer protections are in place.</span></span></span></button>
+            <button role="radio" aria-checked="true"><span class="v__ic"><svg class="ic"><use href="#i-simple"/></svg></span><span class="v__body"><b>Simplicity</b><small>Less to read, less to tap.</small><span class="v__more"><span><em>In practice</em>One home screen for cash, cards and crypto, with no menus hidden inside menus.</span></span></span></button>
+            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-access"/></svg></span><span class="v__body"><b>Accessibility</b><small>For first-timers and experts alike.</small><span class="v__more"><span><em>In practice</em>Large readable text, full screen-reader support and plain-English help on every screen.</span></span></span></button>
+            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-eye"/></svg></span><span class="v__body"><b>Transparency</b><small>Every cost, shown before you agree.</small><span class="v__more"><span><em>In practice</em>Fees, exchange rates and risk levels appear before you confirm a payment, never after.</span></span></span></button>
+            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-spark"/></svg></span><span class="v__body"><b>Innovation</b><small>New tools, only when they help.</small><span class="v__more"><span><em>In practice</em>Digital assets and spending insights sit beside everyday money, explained like everything else.</span></span></span></button>
+            <button role="radio" aria-checked="false"><span class="v__ic"><svg class="ic"><use href="#i-lock"/></svg></span><span class="v__body"><b>Trust</b><small>Safety comes before speed.</small><span class="v__more"><span><em>In practice</em>We launch only once licensing, security reviews and customer protections are in place.</span></span></span></button>
           </div>
         </div>
         <div class="dial coin">
@@ -221,9 +213,8 @@
             <span class="dial__knob"><i></i></span>
           </div>
           <div class="dial__center" aria-live="polite">
-            <span class="dial__num" data-dial-num>01 / 05</span>
             <h4 class="dial__name" data-dial-name>Simplicity</h4>
-            <p class="dial__text" data-dial-text>Fewer steps, fewer screens, and nothing on the page that doesn't need to be there.</p>
+            <p class="dial__text" data-dial-text>Fewer steps, fewer screens, and nothing on the page that doesn’t need to be there.</p>
           </div>
         </div>
       </div>
@@ -234,10 +225,9 @@
   <section class="sec build" id="products" aria-labelledby="products-title">
     <div class="wrap head head--split">
       <div>
-        <p class="label"><span>02</span>What we're building</p>
-        <h2 id="products-title" class="title">One simple home for your digital money.</h2>
+        <h2 id="products-title" class="title">Four things, one app.</h2>
       </div>
-      <div class="head__intro"><p>Four planned product areas, shown on one phone. None of them are available yet. Scroll to turn through them.</p><a class="link-app" href="platform/index.html">Try the dashboard preview<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <div class="head__intro"><p>None of them are available yet. Scroll to see each one on the phone.</p><a class="link-app" href="platform/index.html">Try the dashboard preview<svg class="ic"><use href="#i-arrow"/></svg></a></div>
     </div>
     <div class="build__pin" data-build>
     <div class="build__sticky">
@@ -245,19 +235,19 @@
 
         <ol class="steps" role="list">
           <li class="step is-on" data-step="0">
-            <span class="step__n">01</span>
+
             <div><h3>Digital Wallet</h3><p>A simpler way to understand and manage digital money. Everything you hold, in one clear view.</p></div>
           </li>
           <li class="step" data-step="1">
-            <span class="step__n">02</span>
+
             <div><h3>Digital Assets</h3><p>Making cryptocurrency easier to discover and understand, with the explanation right beside the price.</p></div>
           </li>
           <li class="step" data-step="2">
-            <span class="step__n">03</span>
+
             <div><h3>Payments</h3><p>Exploring simpler digital payment experiences: who, how much, what it costs and when it arrives.</p></div>
           </li>
           <li class="step" data-step="3">
-            <span class="step__n">04</span>
+
             <div><h3>Financial Insights</h3><p>Helping people understand their money through clear information and short, useful insights.</p></div>
           </li>
         </ol>
@@ -279,9 +269,9 @@
                   <div class="a-dots"><i class="is-on"></i><i></i><i></i></div>
                   <div class="a-actions a-actions--3"><span><i><svg class="ic"><use href="#i-snow"/></svg></i>Freeze</span><span><i><svg class="ic"><use href="#i-eye"/></svg></i>Show details</span><span><i><svg class="ic"><use href="#i-gear"/></svg></i>Settings</span></div>
                   <div class="a-card">
-                    <div class="a-card__head"><b>Monthly limit</b><small>$640.20 of $1,000</small></div>
-                    <div class="a-meter"><i style="--w:64%"></i></div>
-                    <small class="a-note">You can change this any time. We'll tell you at 80%.</small>
+                    <div class="a-card__head"><b>Monthly limit</b><small>$1,842.30 of $3,000</small></div>
+                    <div class="a-meter"><i style="--w:61%"></i></div>
+                    <small class="a-note">You can change this any time. We’ll tell you at 80%.</small>
                   </div>
                   <div class="a-card">
                     <div class="a-row"><span class="a-ico a-ico--d"><svg class="ic"><use href="#i-bag"/></svg></span><span class="a-row__t"><b>Corner Market</b><small>Today, 18:20 &middot; Card</small></span><span class="a-row__v"><b class="">&minus;$32.15</b></span></div>
@@ -301,7 +291,7 @@
                     <span class="a-chart__tip" style="left:75%">$63,880 &middot; Thu</span>
                   </div>
                   <div class="a-seg"><span>1D</span><span class="is-on">1W</span><span>1M</span><span>1Y</span><span>All</span></div>
-                  <div class="a-card a-explain"><span class="a-ico a-ico--sky"><svg class="ic"><use href="#i-info"/></svg></span><span><b>In plain words</b><p>Digital money that isn't issued by a bank or government. You can own a small part of one.</p></span></div>
+                  <div class="a-card a-explain"><span class="a-ico a-ico--sky"><svg class="ic"><use href="#i-info"/></svg></span><span><b>In plain words</b><p>Digital money that isn’t issued by a bank or government. You can own a small part of one.</p></span></div>
                   <div class="a-card">
                     <div class="a-card__head"><b>How much it moves</b><small class="is-warn">High</small></div>
                     <div class="a-risk"><i></i><i></i><i class="is-on"></i></div>
@@ -339,7 +329,6 @@
               </div>
             </div>
           </div>
-          <span class="build__count" data-build-count>01</span>
         </div>
       </div>
     </div>
@@ -351,10 +340,9 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="label"><span>03</span>Security</p>
-          <h2 id="security-title" class="title">Protected by design.</h2>
+          <h2 id="security-title" class="title">Safety you can try.</h2>
         </div>
-        <p class="head__intro">Safety features are on from day one, built into every screen and explained in plain words. Try them below.</p>
+        <p class="head__intro">These five are on from day one. The controls below work, so go ahead.</p>
       </div>
       <div class="bento">
         <article class="bx bx--wide">
@@ -388,7 +376,7 @@
         <article class="bx">
           <div class="bx__copy"><h3>A second check on big payments.</h3><p>Over $500, we ask once more with a code only you receive.</p></div>
           <div class="bx__demo">
-            <button type="button" class="code-demo" data-code aria-label="Play the code check again">
+            <button type="button" class="code-demo" data-code>
               <small>Send $750.00 to Jon Park</small>
               <span class="code-demo__boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <span class="code-demo__ok"><svg class="ic"><use href="#i-check"/></svg>Confirmed</span>
@@ -410,15 +398,13 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="label"><span>04</span>Why it matters</p>
-          <h2 id="scale-title" class="title">Digital money is everywhere. <span class="hl">Understanding it isn't.</span></h2>
+          <h2 id="scale-title" class="title">Most people have an account. Few were taught how money works.</h2>
         </div>
-        <p class="head__intro">More people can reach financial services than ever before. Far fewer get a clear explanation of what they're using.</p>
       </div>
       <div class="scale__grid">
-        <div class="stat"><strong><span data-count="1.4" data-dec="1">1.4</span><em>billion</em></strong><p>adults around the world still have no account at a bank or mobile money provider.</p><cite>World Bank, Global Findex 2021</cite></div>
-        <div class="stat"><strong><span data-count="76">76</span><em>%</em></strong><p>of adults worldwide now have an account, up from 51% in 2011. Access is growing fast.</p><cite>World Bank, Global Findex 2021</cite></div>
-        <div class="stat"><strong><span data-count="1">1</span><em>in 3</em></strong><p>adults worldwide understand basic financial ideas like interest, inflation and spreading risk.</p><cite>S&amp;P Global FinLit Survey</cite></div>
+        <div class="stat"><strong><span data-count="1.3" data-dec="1">1.3</span><em>billion</em></strong><p>adults still lack access to financial services.</p><cite>World Bank, Global Findex 2025</cite></div>
+        <div class="stat"><strong><span data-count="79">79</span><em>%</em></strong><p>of adults worldwide now have an account, up from 51% in 2011.</p><cite>World Bank, Global Findex 2025</cite></div>
+        <div class="stat"><strong><span data-count="1">1</span><em>in 3</em></strong><p>adults worldwide understand basic financial ideas like interest, inflation and spreading risk.</p><cite>S&amp;P Global FinLit Survey, 2014</cite></div>
       </div>
     </div>
   </section>
@@ -426,24 +412,15 @@
   <!-- D. WHY AZTEC: principles + plain-English translator -->
   <section class="sec why" id="why" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="head head--split">
+      <div class="why__grid">
+        <div class="head">
         <div>
-          <p class="label"><span>05</span>Why Aztec</p>
-          <h2 id="why-title" class="title">Finance that explains itself.</h2>
+          <h2 id="why-title" class="title">Jargon in, plain English out.</h2>
         </div>
-        <p class="head__intro">Five principles every Aztec screen is held to, and a translator that shows what they mean in practice.</p>
+        <p class="head__intro">Look up a word other apps leave unexplained. This is how Aztec would put it.</p>
       </div>
 
-      <div class="why__grid">
-        <ul class="principles" role="list">
-          <li><h3>Designed for everyday people</h3><p>No finance degree needed. If you can send a message, you can use Aztec.</p></li>
-          <li><h3>Less complicated</h3><p>Payments, digital assets and insights in one home, without ten menus in between.</p></li>
-          <li><h3>Clear, understandable information</h3><p>Every term, fee and risk explained right where you see it.</p></li>
-          <li><h3>A modern approach</h3><p>Designed mobile-first, for how people actually move money today.</p></li>
-          <li><h3>Accessible and transparent</h3><p>Readable, keyboard and screen-reader friendly, with costs shown before you commit.</p></li>
-        </ul>
-
-        <!-- the plain-English dictionary: one page per term, with thumb-index tabs down the edge -->
+      <!-- the plain-English dictionary: one page per term, with thumb-index tabs down the edge -->
         <div class="translator dict" data-translator>
           <div class="dict__page">
             <div class="dict__meta"><span>The plain-English translator</span><span data-dict-no>p. 1</span></div>
@@ -465,7 +442,6 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="label"><span>06</span>Fees</p>
           <h2 id="fees-title" class="title">Every fee, before you pay it.</h2>
         </div>
         <p class="head__intro">These are the fees we plan to launch with. The app always shows the exact amount before you confirm.</p>
@@ -510,16 +486,15 @@
   <section class="sec people" aria-labelledby="people-title">
     <div class="wrap head head--split">
       <div>
-        <p class="label"><span>07</span>Who it's for</p>
-        <h2 id="people-title" class="title">Built for people finance forgot to explain things to.</h2>
+        <h2 id="people-title" class="title">Who we design for.</h2>
       </div>
-      <p class="head__intro">Illustrative personas we design around. They are not customers or endorsements.</p>
+      <p class="head__intro">Three made-up people we design around. They are not customers.</p>
     </div>
-    <div class="people__row wrap">
+    <div class="people__row wrap" tabindex="0" role="group" aria-label="Three people we design for">
       <article class="person">
         <img src="media/persona-ferry.webp" alt="A man on an evening ferry looking at his phone, city lights behind him" loading="lazy">
         <div class="person__body">
-          <span class="person__tag">Persona &middot; The commuter</span>
+          <span class="person__tag">The commuter</span>
           <h3>&ldquo;I send money home every month. I just want to know the fee before I tap send.&rdquo;</h3>
           <p class="person__fix">Aztec shows the total cost and arrival time on the same screen.</p>
         </div>
@@ -527,7 +502,7 @@
       <article class="person">
         <img src="media/persona-subway.webp" alt="A woman sitting in a subway station looking at her phone" loading="lazy">
         <div class="person__body">
-          <span class="person__tag">Persona &middot; The curious first-timer</span>
+          <span class="person__tag">The curious first-timer</span>
           <h3>&ldquo;Everyone talks about crypto. Nobody explains it without selling it.&rdquo;</h3>
           <p class="person__fix">Every asset in Aztec comes with a plain explanation and its risk level.</p>
         </div>
@@ -535,8 +510,8 @@
       <article class="person">
         <img src="media/persona-street.webp" alt="A man on a busy city street at night looking at his phone" loading="lazy">
         <div class="person__body">
-          <span class="person__tag">Persona &middot; The busy saver</span>
-          <h3>&ldquo;I don't need more charts. I need one sentence that tells me how I'm doing.&rdquo;</h3>
+          <span class="person__tag">The busy saver</span>
+          <h3>&ldquo;I don’t need more charts. I need one sentence that tells me how I’m doing.&rdquo;</h3>
           <p class="person__fix">Insights in Aztec are written as short, clear sentences first.</p>
         </div>
       </article>
@@ -548,7 +523,6 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="label"><span>08</span>Learn</p>
           <h2 id="learn-title" class="title">Start from zero. We’ll explain.</h2>
         </div>
         <div class="learn__side">
@@ -558,16 +532,16 @@
       </div>
     </div>
     <div class="guides" data-guides tabindex="0" aria-label="Guides">
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-coins"/></svg></span><small>Guide 1, 3 min</small><h3>What is cryptocurrency?</h3><p>Money that exists only in digital form, with no bank in charge, and why its price moves so much.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-card"/></svg></span><small>Guide 2, 3 min</small><h3>What is a digital wallet?</h3><p>Where your money lives in an app, and what keeps it yours.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-spark"/></svg></span><small>Guide 3, 2 min</small><h3>What are digital assets?</h3><p>Crypto, stablecoins, and why you can own a small part of one.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-send"/></svg></span><small>Guide 4, 2 min</small><h3>How do digital payments work?</h3><p>What happens between pressing Send and the money arriving.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-shield"/></svg></span><small>Guide 5, 3 min</small><h3>What are the risks of investing in crypto?</h3><p>Price swings, scams and missing protections, said plainly.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-chart"/></svg></span><small>Guide 6, 2 min</small><h3>What is inflation?</h3><p>Why the same money buys a little less each year.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-plus"/></svg></span><small>Guide 7, 3 min</small><h3>How does interest work?</h3><p>What you earn on savings, and what you pay when you borrow.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-swap"/></svg></span><small>Guide 8, 2 min</small><h3>What does spreading risk mean?</h3><p>Why it’s safer not to put everything in one place.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-info"/></svg></span><small>Guide 9, 3 min</small><h3>How do I spot a scam?</h3><p>The warning signs, and what to do if something feels off.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
-      <a class="guide" href="platform/index.html#learn"><span class="guide__ic"><svg class="ic"><use href="#i-lock"/></svg></span><small>Guide 10, 2 min</small><h3>How do I build a safety net?</h3><p>Money set aside for surprises, before anything else.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 1, 3 min</small><h3>What is cryptocurrency?</h3><p>Money that exists only in digital form, with no bank in charge, and why its price moves so much.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 2, 3 min</small><h3>What is a digital wallet?</h3><p>Where your money lives in an app, and what keeps it yours.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 3, 2 min</small><h3>What are digital assets?</h3><p>Crypto, stablecoins, and why you can own a small part of one.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 4, 2 min</small><h3>How do digital payments work?</h3><p>What happens between pressing Send and the money arriving.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 5, 3 min</small><h3>What are the risks of investing in crypto?</h3><p>Price swings, scams and missing protections, said plainly.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 6, 2 min</small><h3>What is inflation?</h3><p>Why the same money buys a little less each year.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 7, 3 min</small><h3>How does interest work?</h3><p>What you earn on savings, and what you pay when you borrow.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 8, 2 min</small><h3>What does spreading risk mean?</h3><p>Why it’s safer not to put everything in one place.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 9, 3 min</small><h3>How do I spot a scam?</h3><p>The warning signs, and what to do if something feels off.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      <a class="guide" href="platform/index.html#learn"><small>Guide 10, 2 min</small><h3>How do I build a safety net?</h3><p>Money set aside for surprises, before anything else.</p><span class="guide__go">Read in the preview<svg class="ic"><use href="#i-arrow"/></svg></span></a>
     </div>
   </section>
 
@@ -575,10 +549,9 @@
   <section class="sec vision" id="vision" aria-labelledby="vision-title" data-vision>
     <div class="wrap head head--split">
       <div>
-        <p class="label"><span>09</span>Our 2027 vision</p>
-        <h2 id="vision-title" class="title">The future of money should be easier to understand.</h2>
+        <h2 id="vision-title" class="title">Opening in 2027.</h2>
       </div>
-      <p class="head__intro">In 2027 we'll introduce Aztec to the world. Until then, our work is to make every part of it simpler, safer and clearer than what people are used to, and to launch only when it's ready.</p>
+      <p class="head__intro">Before then, every part has to be simple, safe and clear. We launch when it’s ready.</p>
     </div>
 
     <div class="ruler" aria-hidden="true">
@@ -587,28 +560,20 @@
     </div>
 
     <ol class="stages wrap" role="list">
-      <li data-stage="0"><span class="stages__when">Now</span><h3>Designing with people</h3><p>We're shaping the product with early waitlist members, testing what's confusing and fixing it.</p></li>
+      <li data-stage="0"><span class="stages__when">Now</span><h3>Designing with people</h3><p>We’re shaping the product with early waitlist members, testing what’s confusing and fixing it.</p></li>
       <li data-stage="1"><span class="stages__when">Before launch</span><h3>Getting the foundations right</h3><p>Licensing, security reviews and independent testing come first. No shortcuts.</p></li>
       <li data-stage="2"><span class="stages__when">2027</span><h3>Aztec, introduced</h3><p>The first Aztec experience opens to the public, starting with the people who joined early.</p></li>
     </ol>
-
-    <ul class="promises wrap" role="list">
-      <li>Explain before we ask</li>
-      <li>Show every cost up front</li>
-      <li>Never ask for your wallet keys</li>
-      <li>Launch responsibly</li>
-    </ul>
   </section>
 
   <!-- F. WAITLIST: the form is a card; it turns into your founding member card -->
   <section class="sec join" id="waitlist" aria-labelledby="waitlist-title">
     <div class="wrap join__grid">
       <div class="join__copy">
-        <p class="label"><span>10</span>Early access</p>
         <h2 id="waitlist-title" class="title">Be among the first to try Aztec.</h2>
-        <p class="lead">Join the waitlist and we'll let you know when early access opens. It's free and takes ten seconds.</p>
+        <p class="lead">Join the waitlist and we’ll let you know when early access opens. It’s free and takes about a minute.</p>
         <ul class="ticks" role="list">
-          <li>Early access invitations before 2027</li>
+          <li>An invitation before the public launch</li>
           <li>Occasional product updates, never spam</li>
           <li>A say in what we build next</li>
         </ul>
@@ -625,7 +590,7 @@
 
               <div class="wz">
                 <fieldset class="wz__step is-on" data-step="0">
-                  <legend class="wz__q"><span>01</span>What should we call you?</legend>
+                  <legend class="wz__q">What should we call you?</legend>
                   <div class="field">
                     <label for="f-name">Full name</label>
                     <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name" placeholder="Alex Rivera">
@@ -634,7 +599,7 @@
                 </fieldset>
 
                 <fieldset class="wz__step" data-step="1">
-                  <legend class="wz__q"><span>02</span>Where can we reach you<b data-wz-first></b>?</legend>
+                  <legend class="wz__q">Where can we reach you<b data-wz-first></b>?</legend>
                   <div class="field">
                     <label for="f-email">Email address</label>
                     <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="e-email h-email" placeholder="you@example.com">
@@ -644,7 +609,7 @@
                 </fieldset>
 
                 <fieldset class="wz__step" data-step="2">
-                  <legend class="wz__q"><span>03</span>Where are you joining from?</legend>
+                  <legend class="wz__q">Where are you joining from?</legend>
                   <div class="field">
                     <label for="f-country">Country</label>
                     <div class="select"><select id="f-country" name="country" autocomplete="country" required aria-describedby="e-country h-country"><option value="">Choose your country</option></select></div>
@@ -654,7 +619,7 @@
                 </fieldset>
 
                 <fieldset class="wz__step" data-step="3">
-                  <legend class="wz__q"><span>04</span>Check your details</legend>
+                  <legend class="wz__q">Check your details</legend>
                   <dl class="review">
                     <div><dt>Name</dt><dd data-rv="name"></dd><button type="button" class="review__edit" data-goto="0">Edit<span class="sr-only"> name</span></button></div>
                     <div><dt>Email</dt><dd data-rv="email"></dd><button type="button" class="review__edit" data-goto="1">Edit<span class="sr-only"> email</span></button></div>
@@ -672,7 +637,7 @@
                 <button class="btn btn--ghost wz-back" type="button" data-wz-back hidden><svg class="ic"><use href="#i-chevl"/></svg>Back</button>
                 <button class="btn btn--sky wz-next" type="submit"><span data-wz-label>Continue</span> <svg class="ic"><use href="#i-arrow"/></svg></button>
               </div>
-              <p class="form__fine">Press Enter to continue. We only use your name, email and country to manage the waitlist, and we don't sell your data.</p>
+              <p class="form__fine">Press Enter to continue. We only use your name, email and country to manage the waitlist, and we don’t sell your data.</p>
             </form>
           </div>
 
@@ -683,7 +648,7 @@
               <div class="member__mid"><small>Member</small><b data-done-name>Your name</b></div>
               <div class="member__bot"><span><small>Country</small><b data-done-country>-</b></span><span><small>Since</small><b>2027</b></span></div>
             </div>
-            <p class="done__text">You're on the list. We'll email <b data-done-email></b> when early access opens.</p>
+            <p class="done__text">You’re on the list. We’ll email <b data-done-email></b> when early access opens.</p>
             <button class="btn btn--ghost btn--sm" type="button" data-reset>Add another person</button>
           </div>
         </div>
@@ -705,11 +670,11 @@
     <h2>What we collect</h2>
     <p>When you join the waitlist we collect your full name, email address and country. Nothing else. We never ask for bank details, card numbers, government ID or wallet keys on this site.</p>
     <h2>Why we collect it</h2>
-    <p>To manage the waitlist, invite you to early access, and send occasional updates about Aztec's launch, only with your consent.</p>
+    <p>To manage the waitlist, invite you to early access, and send occasional updates about Aztec’s launch, only with your consent.</p>
     <h2>Your choices</h2>
     <p>You can unsubscribe from any email, and ask us to see, correct or delete your details at any time.</p>
     <h2>Sharing</h2>
-    <p>We don't sell your personal data. We'll only share it with service providers that help us run the waitlist, under contract and for that purpose alone.</p>
+    <p>We don’t sell your personal data. We’ll only share it with service providers that help us run the waitlist, under contract and for that purpose alone.</p>
     <a class="btn btn--ghost" href="#home">Back to home</a>
   </article>
 </div>
@@ -736,7 +701,7 @@
     <p class="label"><span>Contact</span>Aztec</p>
     <h1 class="title">Talk to Aztec.</h1>
     <p class="lead">Official contact channels will open ahead of our 2027 introduction. Until then, the best way to hear from us is the waitlist.</p>
-    <p class="safe"><svg class="ic"><use href="#i-lock"/></svg>Aztec will never message you asking for passwords, card numbers or wallet keys. If someone does, it isn't us.</p>
+    <p class="safe"><svg class="ic"><use href="#i-lock"/></svg>Aztec will never message you asking for passwords, card numbers or wallet keys. If someone does, it isn’t us.</p>
     <div class="doc__ctas"><a class="btn btn--sky" href="#waitlist">Join the waitlist</a><a class="btn btn--ghost" href="#home">Back to home</a></div>
   </article>
 </div>
@@ -745,19 +710,11 @@
 
 <!-- G. FOOTER -->
 <footer class="foot">
-  <div class="foot__glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
         <a class="foot__logo" href="#home" aria-label="Aztec home"><svg viewBox="0 0 1289 267" aria-hidden="true"><use href="#i-logo"/></svg></a>
-        <p>A new way to experience digital finance. Arriving 2027.</p>
-        <div class="social" aria-label="Social media, coming soon">
-          <span class="social__btn" role="img" aria-label="X, coming soon" title="Coming soon"><svg class="ic"><use href="#i-x"/></svg></span>
-          <span class="social__btn" role="img" aria-label="LinkedIn, coming soon" title="Coming soon"><svg class="ic"><use href="#i-in"/></svg></span>
-          <span class="social__btn" role="img" aria-label="Instagram, coming soon" title="Coming soon"><svg class="ic"><use href="#i-ig"/></svg></span>
-          <span class="social__btn" role="img" aria-label="YouTube, coming soon" title="Coming soon"><svg class="ic"><use href="#i-yt"/></svg></span>
-          <small>Official accounts coming soon</small>
-        </div>
+        <p>One app for cash, cards and crypto. Arriving 2027.</p>
       </div>
       <nav class="foot__cols" aria-label="Footer">
         <div><h2>Company</h2><a href="#about">About</a><a href="#vision">Our Vision</a><a href="#contact">Contact</a></div>
@@ -766,7 +723,7 @@
         <div><h2>Legal</h2><a href="#privacy">Privacy Policy</a><a href="#terms">Terms and Conditions</a></div>
       </nav>
     </div>
-    <p class="foot__legal">Aztec is in development and does not yet offer any financial service. Product previews use sample data, not real balances or live prices. Nothing on this site is financial advice. Cryptocurrency is volatile and you could lose money. Statistics: World Bank Global Findex Database 2021; S&amp;P Global FinLit Survey (2014).</p>
+    <p class="foot__legal">Aztec is in development and does not yet offer any financial service. Product previews use sample data, not real balances or live prices. Nothing on this site is financial advice. Cryptocurrency is volatile and you could lose money. Statistics: World Bank Global Findex Database 2025; S&amp;P Global FinLit Survey (2014).</p>
     <p class="foot__base">&copy; 2026 Aztec. All rights reserved.</p>
   </div>
 </footer>
@@ -776,7 +733,7 @@
      (entries are saved in this browser only). See README.md. */
   window.AZTEC_CONFIG = { waitlistEndpoint: '' };
 </script>
-<script src="core.js"></script><script src="mesh.js"></script>
+<script src="core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

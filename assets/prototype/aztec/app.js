@@ -127,7 +127,7 @@
   if (statement) {
     const text = statement.textContent.trim();
     statement.setAttribute('aria-label', text);
-    statement.innerHTML = text.split(' ').map(w => `<span class="w${/everyone/.test(w) ? ' hl' : ''}" aria-hidden="true">${w}</span>`).join(' ');
+    statement.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
     words = $$('.w', statement);
   }
 
@@ -158,7 +158,6 @@
       if (prev === idx && !focus) return;
       center.classList.add('is-swap');
       setTimeout(() => {
-        $('[data-dial-num]').textContent = `0${idx + 1} / 05`;
         $('[data-dial-name]').textContent = VALUES[idx][0];
         $('[data-dial-text]').textContent = VALUES[idx][1];
         center.classList.remove('is-swap');
@@ -187,14 +186,12 @@
   const buildPhone = $('[data-build-phone]');
   const steps = $$('.step');
   const screens = $$('[data-scr]');
-  const buildCount = $('[data-build-count]');
   let buildIdx = 0, turning = null;
   const showScreen = i => { screens.forEach((s, k) => s.classList.toggle('is-on', k === i)); };
   const turnTo = i => {
     if (i === buildIdx) return;
     buildIdx = i;
     steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    buildCount.textContent = String(i + 1).padStart(2, '0');
     $$('[data-tabbar] span').forEach((t, k) => t.classList.toggle('is-on', k === [1, 3, 2, 4][i]));
     buildPhone.querySelector('.app').classList.toggle('is-flow', i === 2);   // Send is a full-screen flow: the tab bar steps aside
     if (reduced || !buildPhone.animate) return showScreen(i);
